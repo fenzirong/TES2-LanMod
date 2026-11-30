@@ -28,3 +28,6 @@ workshop/TES2LanMod.dll
 .dumptmp/
 il_full.txt
 ilreport/
+
+# ---- installer test scaffold (dummy 0-byte game exe names) ----
+package/testinstall_*/
