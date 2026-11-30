@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 离线编译校验工程：不引用游戏 / BepInEx 的真实 DLL，用桩顶替。
+       只为验证 src/ 能否编译通过；不产出可运行 mod。
+
+       要点：
+         1. src 采用递归包含（旧写法 ..\src\*.cs 只覆盖顶层，会漏掉
+            src\PhotonServer\PhotonLiteServer.cs，而 src\Plugin.cs 直接调用它，
+            于是 CS0103 报错 —— 这是本工程此前的失败原因）。
+         2. ExitGamesPhotonStubs.cs 提供 Protocol16 / StreamBuffer 等最小桩，
+            保证无游戏文件也能校验 PhotonLiteServer.cs。
+         3. 想拿真实 Photon3Unity3D.dll 校验时：-p:UseRealPhoton=true
+            （会自动引用 $(PhotonDll) 并移除桩文件，避免重复类型）。 -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>StubCheck</AssemblyName>
+    <RootNamespace>TES2.LanMod</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>CS0649;CS0169;CS0414;CS0618;CS0162;CA1416;SYSLIB0014</NoWarn>
+
+    <!-- 默认用桩（完全离线、结果确定）；true 则改用真实 Photon DLL -->
+    <UseRealPhoton Condition="'$(UseRealPhoton)' == ''">false</UseRealPhoton>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 递归包含 src 下所有 .cs（含 src\PhotonServer\PhotonLiteServer.cs） -->
+    <Compile Include="..\src\**\*.cs" />
+    <Compile Include="Stubs.cs" />
+    <Compile Include="ExitGamesPhotonStubs.cs" />
+  </ItemGroup>
+
+  <!-- 可选：用真实 Photon3Unity3D.dll 做校验（默认关闭） -->
+  <ItemGroup Condition="'$(UseRealPhoton)' == 'true' and Exists('$(PhotonDll)')">
+    <Compile Remove="ExitGamesPhotonStubs.cs" />
+    <Reference Include="Photon3Unity3D">
+      <HintPath>$(PhotonDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

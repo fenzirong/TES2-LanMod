@@ -1,0 +1,122 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    ============================================================================
+    TES2LanMod-Setup —— 单文件独立安装器（Cecil 内联版）
+
+    * net472：Windows 10 / 11 自带 .NET Framework 4.7.2+，零运行时安装。
+    * 产物只有一个 TES2LanMod-Setup.exe，不依赖任何 sidecar DLL：
+        - Payload.LanModLoader.dll     loader 的注入目标（net35）
+        - Payload.TES2LanMod.Core.dll  游戏内局域网核心（net35）
+        - Payload.Mono.Cecil.dll       注入引擎（构建时从 NuGet 拷到输出目录的那份）
+      Mono.Cecil 由 Installer 里的 AssemblyResolve 从自身资源加载，
+      所以 exe 拷到任何空目录都能独立跑。
+
+    * 构建前置：先 Release 构建 loader / core，再构建本工程。
+        dotnet build loader\LanModLoader\LanModLoader.csproj -c Release
+        dotnet build core\TES2LanMod.Core.csproj          -c Release
+        dotnet build package\TES2LanMod.Setup.csproj      -c Release
+    ============================================================================
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>TES2LanMod-Setup</AssemblyName>
+    <RootNamespace>TES2LanMod.Setup</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+
+    <!-- 输出目录就是 bin\Release\，不要多一层 net472\ -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+    <!-- 只编译 Installer.cs，别把 package 目录里其它东西卷进来 -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+
+    <!-- 单文件：不要 pdb，不要 .exe.config 绑定重定向 -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>false</GenerateBindingRedirectsOutputType>
+
+    <NoWarn>CS0169;CS0649;CS0414;CS0219</NoWarn>
+
+    <Product>TES2 LanMod Setup</Product>
+    <AssemblyTitle>TES2 LanMod Setup</AssemblyTitle>
+    <Company>TES2LanMod</Company>
+    <Version>2.0.0</Version>
+    <FileVersion>2.0.0.0</FileVersion>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <NeutralLanguage>zh-Hans</NeutralLanguage>
+  </PropertyGroup>
+
+  <!-- ======================= 被嵌入的三个载荷 ======================= -->
+  <PropertyGroup>
+    <Tes2LoaderDll>$(MSBuildThisFileDirectory)..\loader\LanModLoader\bin\$(Configuration)\LanModLoader.dll</Tes2LoaderDll>
+    <Tes2CoreDll>$(MSBuildThisFileDirectory)..\core\bin\$(Configuration)\TES2LanMod.Core.dll</Tes2CoreDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Installer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 注入器 payload：作为托管资源整块塞进 exe -->
+    <EmbeddedResource Include="$(Tes2LoaderDll)">
+      <LogicalName>Payload.LanModLoader.dll</LogicalName>
+      <Visible>false</Visible>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(Tes2CoreDll)">
+      <LogicalName>Payload.TES2LanMod.Core.dll</LogicalName>
+      <Visible>false</Visible>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 与 tools\InjectBootstrap 保持同一版本（本机 NuGet 缓存里 0.11.5） -->
+    <PackageReference Include="Mono.Cecil" Version="0.11.5" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- ================= 载荷存在性检查（构建前就报清楚） ================= -->
+  <Target Name="Tes2CheckPayloads" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(Tes2LoaderDll)')"
+           Text="缺少 $(Tes2LoaderDll)。请先执行：dotnet build loader\LanModLoader\LanModLoader.csproj -c $(Configuration)" />
+    <Error Condition="!Exists('$(Tes2CoreDll)')"
+           Text="缺少 $(Tes2CoreDll)。请先执行：dotnet build core\TES2LanMod.Core.csproj -c $(Configuration)" />
+    <Message Importance="high" Text="Tes2Payload: loader=$(Tes2LoaderDll)" />
+    <Message Importance="high" Text="Tes2Payload: core=$(Tes2CoreDll)" />
+  </Target>
+
+  <!-- ============ 把 Mono.Cecil.dll 从 Copy-Local 集合里捞出来嵌入 ============
+       ResolveReferences 之后 @(ReferenceCopyLocalPaths) 才有值。
+       钩子必须早于 SplitResourcesByCulture：该 target 在 PrepareResources 依赖链里先跑，
+       负责给每条 EmbeddedResource 打上 Type=Non-Resx / WithCulture=false；
+       晚于它追加的条目拿不到这些元数据，_GenerateCompileInputs 会把它过滤掉，
+       于是 csc 根本不带 /resource —— 构建"成功"但 exe 里没有 Cecil。 -->
+  <Target Name="Tes2EmbedCecil" BeforeTargets="SplitResourcesByCulture" DependsOnTargets="ResolveReferences">
+    <ItemGroup>
+      <Tes2CecilSidecar Include="@(ReferenceCopyLocalPaths)"
+                        Condition="'%(Filename)' == 'Mono.Cecil' and '%(Extension)' == '.dll'" />
+      <EmbeddedResource Include="@(Tes2CecilSidecar)">
+        <LogicalName>Payload.Mono.Cecil.dll</LogicalName>
+        <Type>Non-Resx</Type>
+        <WithCulture>false</WithCulture>
+        <Visible>false</Visible>
+      </EmbeddedResource>
+    </ItemGroup>
+    <Error Condition="'@(Tes2CecilSidecar)' == ''"
+           Text="没能从 ReferenceCopyLocalPaths 里找到 Mono.Cecil.dll，无法内联注入引擎。" />
+    <Message Importance="high" Text="Tes2Payload: cecil=@(Tes2CecilSidecar)" />
+  </Target>
+
+  <!-- ============ 构建后清掉 sidecar，保证输出目录只有那一个 exe ============ -->
+  <Target Name="Tes2CleanSidecars" AfterTargets="Build">
+    <ItemGroup>
+      <Tes2StaleSidecar Include="$(OutDir)Mono.Cecil*.dll;$(OutDir)*.pdb;$(OutDir)*.exe.config" />
+    </ItemGroup>
+    <Delete Files="@(Tes2StaleSidecar)" ContinueOnError="true" />
+    <Message Importance="high" Text="Tes2SingleFile: $(OutDir)$(AssemblyName).exe" />
+  </Target>
+</Project>

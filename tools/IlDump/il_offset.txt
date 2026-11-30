@@ -1,0 +1,19 @@
+﻿=== ExitGames.Client.Photon.EnetPeer::CalculateInitialOffset() ===
+  .local 0 Int32
+  IL_0000: ldarg.0      
+  IL_0001: ldfld        System.Boolean ExitGames.Client.Photon.EnetPeer::datagramEncryptedConnection
+  IL_0006: brfalse.s    IL_000A
+  IL_0008: ldc.i4.5     
+  IL_0009: ret          
+  IL_000A: ldc.i4.s     12
+  IL_000C: stloc.0      
+  IL_000D: ldarg.0      
+  IL_000E: call         System.Boolean ExitGames.Client.Photon.PeerBase::get_crcEnabled()
+  IL_0013: brfalse.s    IL_0019
+  IL_0015: ldloc.0      
+  IL_0016: ldc.i4.4     
+  IL_0017: add          
+  IL_0018: stloc.0      
+  IL_0019: ldloc.0      
+  IL_001A: ret          
+

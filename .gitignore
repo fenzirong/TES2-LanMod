@@ -1,0 +1,30 @@
+# ---- build outputs ----
+bin/
+obj/
+.build/
+dist/
+package/payload_*/
+package/unpack_verify/
+
+# ---- IDE / user state ----
+*.user
+.vs/
+.vscode/
+
+# ---- logs ----
+*.log
+
+# ---- installer payload (copyrighted game DLLs / unpacked BepInEx) ----
+package/payload.bin
+package/.payloadpath
+
+# ---- workshop staging (game-derived DLLs & BepInEx archives) ----
+workshop/*.zip
+workshop/TES2LanMod.dll
+
+# ---- misc build junk ----
+*.bak
+*.round*
+.dumptmp/
+il_full.txt
+ilreport/

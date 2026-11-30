@@ -1,0 +1,110 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ============================================================
+       The Escapists 2 - LAN Co-op Mod
+       Target: Unity Mono / .NET 3.5 / BepInEx 5 (net35)
+       用真实的游戏 DLL + BepInEx DLL 编译（部署用这个工程）
+
+       GameDir / ManagedDir / BepInExDir 由仓库根目录的
+       Directory.Build.props 统一发现，这里不再硬编码。
+       优先级：-p:GameDir=... 高于 $env:TES2_GAME_DIR 高于 Steam 常见路径 高于 .build
+       ============================================================ -->
+
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <AssemblyName>TES2LanMod</AssemblyName>
+    <RootNamespace>TES2.LanMod</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <Version>0.1.0</Version>
+    <Product>The Escapists 2 LAN Co-op Mod</Product>
+    <Company>local</Company>
+    <NoWarn>CS0649;CS0169;CS0414;CS0618</NoWarn>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <DebugType>portable</DebugType>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+
+  <!-- 只编 src/：显式白名单，默认通配全部关掉。
+       这样任何子目录（tools/ stubcheck/ test/ server/ core/ loader/ package/
+       dist/ workshop/ .build/ bin/ obj/）里的 .cs 都不会被顺手编进来，
+       包括各子工程 obj 里生成的 AssemblyInfo.cs，避免重复类型污染。 -->
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+  </ItemGroup>
+
+  <!-- 双重保险：即使将来有人把默认通配打开，这些目录也永远不参与编译 -->
+  <ItemGroup>
+    <Compile Remove="tools\**" />
+    <Compile Remove="stubcheck\**" />
+    <Compile Remove="test\**" />
+    <Compile Remove="server\**" />
+    <Compile Remove="core\**" />
+    <Compile Remove="loader\**" />
+    <Compile Remove="workshop\**" />
+    <Compile Remove="package\**" />
+    <Compile Remove="dist\**" />
+    <Compile Remove=".build\**" />
+    <Compile Remove="bin\**" />
+    <Compile Remove="obj\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- BepInEx 5 core（路径来自 Directory.Build.props） -->
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCoreDir)BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- HarmonyX (BepInEx 5 自带) -->
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCoreDir)0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Photon：复用其 Protocol16 做协议序列化。
+         必须 Private=false，游戏已从 Managed 加载，plugins 里再放一份会类型冲突 -->
+    <Reference Include="Photon3Unity3D">
+      <HintPath>$(PhotonDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Unity -->
+    <Reference Include="UnityEngine">
+      <HintPath>$(UnityEngineDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- 游戏本体：本项目全部走反射，默认不引用。
+         如果你要写强类型的 Patch，取消下面这段注释。 -->
+    <!--
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(Tes2ManagedDir)Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    -->
+  </ItemGroup>
+
+  <!-- net35 参考程序集：没装 .NET Framework 3.5 开发包的机器上需要，首次 restore 联网 -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Message Importance="low" Text="GameDir    = $(GameDir)" />
+    <Message Importance="low" Text="ManagedDir = $(ManagedDir)" />
+    <Message Importance="low" Text="BepInExDir = $(BepInExDir)" />
+    <Error Condition="!Exists('$(BepInExCoreDir)BepInEx.dll')"
+           Text="找不到 BepInEx.dll：$(BepInExCoreDir)BepInEx.dll。请先给游戏装 BepInEx 5，或用 -p:GameDir=&quot;你的路径&quot; / 环境变量 TES2_GAME_DIR 指定目录。" />
+    <Error Condition="!Exists('$(PhotonDll)')"
+           Text="找不到 Photon3Unity3D.dll：$(PhotonDll)。请检查 GameDir / ManagedDir（可用 -p:Tes2EchoPaths=true 回显）。" />
+  </Target>
+
+  <Target Name="Deploy" AfterTargets="Build" Condition="'$(DeployMod)' == 'true'">
+    <MakeDir Directories="$(BepInExDir)plugins\TES2LanMod" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BepInExDir)plugins\TES2LanMod" />
+    <Message Text="已部署到 $(BepInExDir)plugins\TES2LanMod" Importance="high" />
+  </Target>
+
+</Project>

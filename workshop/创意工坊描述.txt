@@ -1,0 +1,118 @@
+[h1]TES2 零云服 · 局域网联机 Mod[/h1]
+[b]《The Escapists 2》本地联机补丁 —— 内嵌 Photon 兼容服务端，无需外部服务器、无需 BepInEx[/b]
+
+[hr][/hr]
+
+[h2]这个 Mod 是做什么的[/h2]
+《The Escapists 2》的联机原本完全依赖 exitgames 云服（Photon Cloud）。
+本 Mod 在游戏进程内[b]内嵌一个与 Photon 协议兼容的本地服务端[/b]，把游戏的联机流量在本地接管：
+创建房间、浏览房间、加入房间、房间内事件广播全部走你自己的机器与局域网，
+[b]不连任何外部服务器，不需要额外安装 Photon Server，也不需要 BepInEx / Harmony / Doorstop[/b]。
+
+一个安装器，三个文件落地，双击即用。
+
+[hr][/hr]
+
+[h2]核心功能[/h2]
+[list]
+[*][b]游戏内可拖拽面板[/b]：按住标题栏即可拖动，位置自动夹在屏幕内，不会跑到屏幕外找不回来。
+[*][b][code]F6[/code] 一键收起 / 展开[/b]：面板收起后变成一个圆形悬浮球，随时点开；再次按 [code]F6[/code] 还原面板。
+[*][b]一键模组启停开关[/b]：面板上的开关关闭后即刻[b]恢复原版联机行为[/b]（游戏重新走官方云服），不卸载、不重启也能随时切回来。
+[*][b]创建房间 + 浏览局域网房间[/b]：房主建房后，同一局域网内的玩家可直接在游戏内房间列表里看到并加入。
+[*][b]原生 DH 加密握手[/b]：复用游戏自带的 Photon Diffie-Hellman 加密实现完成密钥协商，加密房间与 [code]RpcSecure[/code] 等原生能力照常工作。
+[*][b]零配置起步[/b]：不做任何设置也能单机自测（[code]127.0.0.1[/code]）；要联机只需填房主的局域网 IP。
+[/list]
+
+[hr][/hr]
+
+[h2]重要提示：请下载安装器，不要在创意工坊里直接订阅安装[/h2]
+[b]《The Escapists 2》的创意工坊只支持加载地图，不支持执行代码，也不会自动加载 DLL。[/b]
+也就是说，即使把 Mod 文件传上创意工坊，Steam 也只会把它们同步到 [code]workshop\content\641990\[/code] 目录下，
+游戏不会执行其中任何一个 DLL —— 这个限制来自游戏本身，与 Mod 无关。
+
+所以请按下面的方式安装：
+
+[list]
+[*][b]第 1 步[/b]：下载独立单文件安装器
+[url=https://github.com/fenzirong/TES2-LanMod/releases/latest]下载 TES2LanMod-Setup.exe[/url]
+[*][b]第 2 步[/b]：双击 [code]TES2LanMod-Setup.exe[/code]。安装器会自动定位 Steam 库里的《The Escapists 2》；有多个库或自定义路径时，会让你选择或手动指定游戏根目录。
+[*][b]第 3 步[/b]：装完直接启动游戏，进「浏览游戏」即可看到本地房间列表。
+[/list]
+
+[b]整个安装过程约 10 秒，不需要解压，也不需要先装任何运行库（Windows 自带 .NET 即可）。[/b]
+
+[hr][/hr]
+
+[h2]三步安装[/h2]
+[list]
+[*][b]①[/b] 下载并双击 [code]TES2LanMod-Setup.exe[/code]
+[*][b]②[/b] 确认安装路径（自动识别 Steam 库，通常点一次确认即可）
+[*][b]③[/b] 启动游戏 → 进「浏览游戏」→ 建房或被加入
+[/list]
+
+[b]一键卸载[/b]：再次运行 [code]TES2LanMod-Setup.exe --uninstall[/code]（或在安装器界面选择卸载）。
+安装器会按安装清单精确删除自己写入的文件，并[b]自动还原原版 [code]Assembly-CSharp.dll[/code][/b]，游戏回到未安装状态。
+
+[hr][/hr]
+
+[h2]联机怎么填 IP[/h2]
+面板里的「服务器 IP」决定你连谁：
+
+[list]
+[*][b]单机自测 / 同机多开[/b]：填 [code]127.0.0.1[/code]（按 [code]F8[/code] 一键填入），本机内嵌服务端直接接管。
+[*][b]房主（开房的人）[/b]：面板 IP 保持 [code]127.0.0.1[/code] 即可，房间建在本机内嵌服务端上。
+[*][b]加入的玩家[/b]：填[b]房主的局域网 IP[/b]，例如 [code]192.168.1.23[/code]，端口默认 [code]5055[/code]（可在 ini 里改）。
+[*]想免手填：在游戏根目录放一个 [code]tes2_lanmod.ini[/code]，把 [code]ServerIp[/code] 写成房主 IP，启动即自动指向。
+[/list]
+
+[b]局域网前提[/b]：两台机器在同一网段、能互相 ping 通；房主防火墙需放行游戏进程（首次启动弹窗时选「允许」）。
+跨公网（异地联机）不在默认支持范围内，建议先用 ZeroTier / Tailscale 之类的工具把两台机器组成同一虚拟局域网，再按上面的方式填对方的虚拟 IP。
+
+[hr][/hr]
+
+[h2]配置文件 tes2_lanmod.ini（可选）[/h2]
+不写这个文件也能用，全部走默认值。需要自定义时，在[b]游戏根目录[/b]新建 [code]tes2_lanmod.ini[/code]：
+
+[code]
+; 全部为可选键，key=value 形式；# 或 ; 开头为注释
+ServerIp=127.0.0.1        ; 要连接的服务器地址；加入方改成房主的局域网 IP
+ServerPort=5055           ; 内嵌服务端端口 / 连接端口
+AppId=YOUR_APP_ID         ; PUN AppId，一般不用改
+[/code]
+
+别名同样可用：[code]host[/code] / [code]ip[/code] / [code]address[/code] 等价于 [code]ServerIp[/code]，
+[code]port[/code] 等价于 [code]ServerPort[/code]，[code]app[/code] / [code]applicationid[/code] 等价于 [code]AppId[/code]。
+值可以带引号；写错的行会被跳过并记日志，不会导致游戏起不来。
+
+[hr][/hr]
+
+[h2]快捷键[/h2]
+[list]
+[*][code]F6[/code] —— 面板 ↔ 圆形悬浮球 互切
+[*][code]F7[/code] —— 按当前 IP 直接连接
+[*][code]F8[/code] —— 把 IP 输入框填回本机 [code]127.0.0.1[/code]
+[/list]
+
+[hr][/hr]
+
+[h2]版权与安全声明[/h2]
+[list]
+[*]本 Mod [b]不包含任何游戏本体的版权文件[/b]：不含 [code]TheEscapists2.exe[/code]、不含原始资源、不含任何破解或授权绕过内容。安装器里打包的只有本 Mod 自己的程序集与新写入的配置。
+[*]安装时会在本地[b]自动备份原版 [code]Assembly-CSharp.dll[/code][/b]（备份留在游戏目录，文件名带备份标记），修改只发生在你自己的机器上。
+[*]支持[b]一键还原[/b]：卸载或还原操作会用备份覆盖回去，反复安装 / 卸载不会累积残留。
+[*]不修改、不上传、不收集任何玩家数据；本地服务端只监听你自己的端口，不对公网开放。
+[*]请在[b]正版游戏[/b]上使用；联机双方建议使用相同版本的 Mod，避免协议不一致。
+[/list]
+
+[hr][/hr]
+
+[h2]常见问题[/h2]
+[list]
+[*][b]装了但没反应？[/b] 确认安装器选中的是「含 [code]TheEscapists2_Data[/code] 的那一层」游戏根目录；装完重启一次游戏。
+[*][b]房间列表是空的？[/b] 先确认房主已经建好房、双方在同一网段；加入方 IP 要填房主的局域网 IP（不是 [code]127.0.0.1[/code]）。
+[*][b]想彻底回到原版？[/b] 跑一次卸载；也可以先用面板上的启停开关关掉 Mod 验证效果。
+[*][b]游戏更新后失效？[/b] 游戏更新会替换 [code]Assembly-CSharp.dll[/code]，重新跑一次安装器即可（备份会刷新，但不会覆盖你已有的原版备份）。
+[/list]
+
+[hr][/hr]
+[i]反馈与更新请见发布页；本页对应的安装器版本以发布页 latest 为准。[/i]

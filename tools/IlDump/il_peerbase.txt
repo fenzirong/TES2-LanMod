@@ -1,0 +1,414 @@
+﻿=== ExitGames.Client.Photon.PeerBase::SerializeMessageToMessage(Object, Boolean, Byte[], Boolean) ===
+  .local 0 Byte[]
+  .local 1 StreamBuffer
+  .local 2 Byte[]
+  .local 3 Byte[]
+  .local 4 Int32
+  IL_0000: ldarg.0      
+  IL_0001: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_0006: stloc.1      
+  IL_0007: ldloc.1      
+  IL_0008: call         System.Void System.Threading.Monitor::Enter(System.Object)
+  IL_000D: ldarg.0      
+  IL_000E: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_0013: ldc.i4.0     
+  IL_0014: conv.i8      
+  IL_0015: callvirt     System.Void System.IO.Stream::set_Position(System.Int64)
+  IL_001A: ldarg.0      
+  IL_001B: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_0020: ldc.i4.0     
+  IL_0021: conv.i8      
+  IL_0022: callvirt     System.Void System.IO.Stream::SetLength(System.Int64)
+  IL_0027: ldarg.2      
+  IL_0028: brtrue.s     IL_003A
+  IL_002A: ldarg.0      
+  IL_002B: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_0030: ldarg.3      
+  IL_0031: ldc.i4.0     
+  IL_0032: ldarg.3      
+  IL_0033: ldlen        
+  IL_0034: conv.i4      
+  IL_0035: callvirt     System.Void System.IO.Stream::Write(System.Byte[],System.Int32,System.Int32)
+  IL_003A: ldarg.1      
+  IL_003B: isinst       System.Byte[]
+  IL_0040: ldnull       
+  IL_0041: cgt.un       
+  IL_0043: brfalse.s    IL_005E
+  IL_0045: ldarg.1      
+  IL_0046: isinst       System.Byte[]
+  IL_004B: stloc.2      
+  IL_004C: ldarg.0      
+  IL_004D: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_0052: ldloc.2      
+  IL_0053: ldc.i4.0     
+  IL_0054: ldloc.2      
+  IL_0055: ldlen        
+  IL_0056: conv.i4      
+  IL_0057: callvirt     System.Void System.IO.Stream::Write(System.Byte[],System.Int32,System.Int32)
+  IL_005C: br.s         IL_0070
+  IL_005E: ldarg.0      
+  IL_005F: ldfld        ExitGames.Client.IProtocol ExitGames.Client.Photon.PeerBase::protocol
+  IL_0064: ldarg.0      
+  IL_0065: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_006A: ldarg.1      
+  IL_006B: callvirt     System.Void ExitGames.Client.IProtocol::SerializeMessage(ExitGames.Client.Photon.StreamBuffer,System.Object)
+  IL_0070: ldarg.2      
+  IL_0071: brfalse.s    IL_00D1
+  IL_0073: ldarg.0      
+  IL_0074: ldfld        Photon.SocketServer.Security.ICryptoProvider ExitGames.Client.Photon.PeerBase::CryptoProvider
+  IL_0079: ldarg.0      
+  IL_007A: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_007F: callvirt     System.Byte[] ExitGames.Client.Photon.StreamBuffer::GetBuffer()
+  IL_0084: ldc.i4.0     
+  IL_0085: ldarg.0      
+  IL_0086: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_008B: callvirt     System.Int64 System.IO.Stream::get_Length()
+  IL_0090: conv.i4      
+  IL_0091: callvirt     System.Byte[] Photon.SocketServer.Security.ICryptoProvider::Encrypt(System.Byte[],System.Int32,System.Int32)
+  IL_0096: stloc.3      
+  IL_0097: ldarg.0      
+  IL_0098: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_009D: ldc.i4.0     
+  IL_009E: conv.i8      
+  IL_009F: callvirt     System.Void System.IO.Stream::set_Position(System.Int64)
+  IL_00A4: ldarg.0      
+  IL_00A5: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_00AA: ldc.i4.0     
+  IL_00AB: conv.i8      
+  IL_00AC: callvirt     System.Void System.IO.Stream::SetLength(System.Int64)
+  IL_00B1: ldarg.0      
+  IL_00B2: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_00B7: ldarg.3      
+  IL_00B8: ldc.i4.0     
+  IL_00B9: ldarg.3      
+  IL_00BA: ldlen        
+  IL_00BB: conv.i4      
+  IL_00BC: callvirt     System.Void System.IO.Stream::Write(System.Byte[],System.Int32,System.Int32)
+  IL_00C1: ldarg.0      
+  IL_00C2: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_00C7: ldloc.3      
+  IL_00C8: ldc.i4.0     
+  IL_00C9: ldloc.3      
+  IL_00CA: ldlen        
+  IL_00CB: conv.i4      
+  IL_00CC: callvirt     System.Void System.IO.Stream::Write(System.Byte[],System.Int32,System.Int32)
+  IL_00D1: ldarg.0      
+  IL_00D2: ldfld        ExitGames.Client.Photon.StreamBuffer ExitGames.Client.Photon.PeerBase::SerializeMemStream
+  IL_00D7: callvirt     System.Byte[] ExitGames.Client.Photon.StreamBuffer::ToArray()
+  IL_00DC: stloc.0      
+  IL_00DD: leave.s      IL_00E6
+  IL_00DF: ldloc.1      
+  IL_00E0: call         System.Void System.Threading.Monitor::Exit(System.Object)
+  IL_00E5: endfinally   
+  IL_00E6: ldloc.0      
+  IL_00E7: ldarg.3      
+  IL_00E8: ldlen        
+  IL_00E9: conv.i4      
+  IL_00EA: ldc.i4.1     
+  IL_00EB: sub          
+  IL_00EC: ldarg.1      
+  IL_00ED: isinst       System.Byte[]
+  IL_00F2: brtrue.s     IL_00F7
+  IL_00F4: ldc.i4.8     
+  IL_00F5: br.s         IL_00F9
+  IL_00F7: ldc.i4.s     9
+  IL_00F9: stelem.i1    
+  IL_00FA: ldarg.2      
+  IL_00FB: brfalse.s    IL_0112
+  IL_00FD: ldloc.0      
+  IL_00FE: ldarg.3      
+  IL_00FF: ldlen        
+  IL_0100: conv.i4      
+  IL_0101: ldc.i4.1     
+  IL_0102: sub          
+  IL_0103: ldloc.0      
+  IL_0104: ldarg.3      
+  IL_0105: ldlen        
+  IL_0106: conv.i4      
+  IL_0107: ldc.i4.1     
+  IL_0108: sub          
+  IL_0109: ldelem.u1    
+  IL_010A: ldc.i4       128
+  IL_010F: or           
+  IL_0110: conv.u1      
+  IL_0111: stelem.i1    
+  IL_0112: ldarg.s      writeLength
+  IL_0114: brfalse.s    IL_0124
+  IL_0116: ldc.i4.1     
+  IL_0117: stloc.s      V_4
+  IL_0119: ldloc.0      
+  IL_011A: ldlen        
+  IL_011B: conv.i4      
+  IL_011C: ldloc.0      
+  IL_011D: ldloca.s     V_4
+  IL_011F: call         System.Void ExitGames.Client.Photon.Protocol::Serialize(System.Int32,System.Byte[],System.Int32&)
+  IL_0124: ldloc.0      
+  IL_0125: ret          
+
+=== ExitGames.Client.Photon.PeerBase::DeserializeMessageAndCallback(Byte[]) ===
+  .local 0 Byte
+  .local 1 Boolean
+  .local 2 StreamBuffer
+  .local 3 Int32
+  .local 4 Exception
+  .local 5 Boolean
+  .local 6 OperationResponse
+  .local 7 EventData
+  .local 8 TPeer
+  IL_0000: ldarg.1      
+  IL_0001: ldlen        
+  IL_0002: conv.i4      
+  IL_0003: ldc.i4.2     
+  IL_0004: bge.s        IL_002F
+  IL_0006: ldarg.0      
+  IL_0007: call         ExitGames.Client.Photon.DebugLevel ExitGames.Client.Photon.PeerBase::get_debugOut()
+  IL_000C: ldc.i4.1     
+  IL_000D: blt.s        IL_002D
+  IL_000F: ldarg.0      
+  IL_0010: call         ExitGames.Client.Photon.IPhotonPeerListener ExitGames.Client.Photon.PeerBase::get_Listener()
+  IL_0015: ldc.i4.1     
+  IL_0016: ldstr        "Incoming UDP data too short! "
+  IL_001B: ldarg.1      
+  IL_001C: ldlen        
+  IL_001D: conv.i4      
+  IL_001E: box          System.Int32
+  IL_0023: call         System.String System.String::Concat(System.Object,System.Object)
+  IL_0028: callvirt     System.Void ExitGames.Client.Photon.IPhotonPeerListener::DebugReturn(ExitGames.Client.Photon.DebugLevel,System.String)
+  IL_002D: ldc.i4.0     
+  IL_002E: ret          
+  IL_002F: ldarg.1      
+  IL_0030: ldc.i4.0     
+  IL_0031: ldelem.u1    
+  IL_0032: ldc.i4       243
+  IL_0037: beq.s        IL_006C
+  IL_0039: ldarg.1      
+  IL_003A: ldc.i4.0     
+  IL_003B: ldelem.u1    
+  IL_003C: ldc.i4       253
+  IL_0041: beq.s        IL_006C
+  IL_0043: ldarg.0      
+  IL_0044: call         ExitGames.Client.Photon.DebugLevel ExitGames.Client.Photon.PeerBase::get_debugOut()
+  IL_0049: ldc.i4.1     
+  IL_004A: blt.s        IL_006A
+  IL_004C: ldarg.0      
+  IL_004D: call         ExitGames.Client.Photon.IPhotonPeerListener ExitGames.Client.Photon.PeerBase::get_Listener()
+  IL_0052: ldc.i4.5     
+  IL_0053: ldstr        "No regular operation UDP message: "
+  IL_0058: ldarg.1      
+  IL_0059: ldc.i4.0     
+  IL_005A: ldelem.u1    
+  IL_005B: box          System.Byte
+  IL_0060: call         System.String System.String::Concat(System.Object,System.Object)
+  IL_0065: callvirt     System.Void ExitGames.Client.Photon.IPhotonPeerListener::DebugReturn(ExitGames.Client.Photon.DebugLevel,System.String)
+  IL_006A: ldc.i4.0     
+  IL_006B: ret          
+  IL_006C: ldarg.1      
+  IL_006D: ldc.i4.1     
+  IL_006E: ldelem.u1    
+  IL_006F: ldc.i4.s     127
+  IL_0071: and          
+  IL_0072: conv.u1      
+  IL_0073: stloc.0      
+  IL_0074: ldarg.1      
+  IL_0075: ldc.i4.1     
+  IL_0076: ldelem.u1    
+  IL_0077: ldc.i4       128
+  IL_007C: and          
+  IL_007D: ldc.i4.0     
+  IL_007E: cgt          
+  IL_0080: stloc.1      
+  IL_0081: ldnull       
+  IL_0082: stloc.2      
+  IL_0083: ldloc.0      
+  IL_0084: ldc.i4.1     
+  IL_0085: beq.s        IL_00E7
+  IL_0087: ldloc.1      
+  IL_0088: brfalse.s    IL_00A7
+  IL_008A: ldarg.0      
+  IL_008B: ldfld        Photon.SocketServer.Security.ICryptoProvider ExitGames.Client.Photon.PeerBase::CryptoProvider
+  IL_0090: ldarg.1      
+  IL_0091: ldc.i4.2     
+  IL_0092: ldarg.1      
+  IL_0093: ldlen        
+  IL_0094: conv.i4      
+  IL_0095: ldc.i4.2     
+  IL_0096: sub          
+  IL_0097: callvirt     System.Byte[] Photon.SocketServer.Security.ICryptoProvider::Decrypt(System.Byte[],System.Int32,System.Int32)
+  IL_009C: starg.s      inBuff
+  IL_009E: ldarg.1      
+  IL_009F: newobj       System.Void ExitGames.Client.Photon.StreamBuffer::.ctor(System.Byte[])
+  IL_00A4: stloc.2      
+  IL_00A5: br.s         IL_00B8
+  IL_00A7: ldarg.1      
+  IL_00A8: newobj       System.Void ExitGames.Client.Photon.StreamBuffer::.ctor(System.Byte[])
+  IL_00AD: stloc.2      
+  IL_00AE: ldloc.2      
+  IL_00AF: ldc.i4.2     
+  IL_00B0: conv.i8      
+  IL_00B1: ldc.i4.0     
+  IL_00B2: callvirt     System.Int64 System.IO.Stream::Seek(System.Int64,System.IO.SeekOrigin)
+  IL_00B7: pop          
+  IL_00B8: leave.s      IL_00E7
+  IL_00BA: stloc.s      V_4
+  IL_00BC: ldarg.0      
+  IL_00BD: call         ExitGames.Client.Photon.DebugLevel ExitGames.Client.Photon.PeerBase::get_debugOut()
+  IL_00C2: ldc.i4.1     
+  IL_00C3: blt.s        IL_00D8
+  IL_00C5: ldarg.0      
+  IL_00C6: call         ExitGames.Client.Photon.IPhotonPeerListener ExitGames.Client.Photon.PeerBase::get_Listener()
+  IL_00CB: ldc.i4.1     
+  IL_00CC: ldloc.s      V_4
+  IL_00CE: callvirt     System.String System.Object::ToString()
+  IL_00D3: callvirt     System.Void ExitGames.Client.Photon.IPhotonPeerListener::DebugReturn(ExitGames.Client.Photon.DebugLevel,System.String)
+  IL_00D8: ldloc.s      V_4
+  IL_00DA: call         System.Void ExitGames.Client.Photon.SupportClass::WriteStackTrace(System.Exception)
+  IL_00DF: ldc.i4.0     
+  IL_00E0: stloc.s      V_5
+  IL_00E2: leave        IL_02BB
+  IL_00E7: ldc.i4.0     
+  IL_00E8: stloc.3      
+  IL_00E9: ldloc.0      
+  IL_00EA: ldc.i4.1     
+  IL_00EB: sub          
+  IL_00EC: switch       IL_01D8,IL_02A2,IL_0112,IL_0175,IL_02A2,IL_02A2,IL_01E3
+  IL_010D: br           IL_02A2
+  IL_0112: ldarg.0      
+  IL_0113: ldfld        ExitGames.Client.IProtocol ExitGames.Client.Photon.PeerBase::protocol
+  IL_0118: ldloc.2      
+  IL_0119: callvirt     ExitGames.Client.Photon.OperationResponse ExitGames.Client.IProtocol::DeserializeOperationResponse(ExitGames.Client.Photon.StreamBuffer)
+  IL_011E: stloc.s      V_6
+  IL_0120: ldarg.0      
+  IL_0121: call         System.Boolean ExitGames.Client.Photon.PeerBase::get_TrafficStatsEnabled()
+  IL_0126: brfalse.s    IL_013F
+  IL_0128: ldarg.0      
+  IL_0129: call         ExitGames.Client.Photon.TrafficStatsGameLevel ExitGames.Client.Photon.PeerBase::get_TrafficStatsGameLevel()
+  IL_012E: ldarg.0      
+  IL_012F: ldfld        System.Int32 ExitGames.Client.Photon.PeerBase::ByteCountCurrentDispatch
+  IL_0134: callvirt     System.Void ExitGames.Client.Photon.TrafficStatsGameLevel::CountResult(System.Int32)
+  IL_0139: call         System.Int32 ExitGames.Client.Photon.SupportClass::GetTickCount()
+  IL_013E: stloc.3      
+  IL_013F: ldarg.0      
+  IL_0140: call         ExitGames.Client.Photon.IPhotonPeerListener ExitGames.Client.Photon.PeerBase::get_Listener()
+  IL_0145: ldloc.s      V_6
+  IL_0147: callvirt     System.Void ExitGames.Client.Photon.IPhotonPeerListener::OnOperationResponse(ExitGames.Client.Photon.OperationResponse)
+  IL_014C: ldarg.0      
+  IL_014D: call         System.Boolean ExitGames.Client.Photon.PeerBase::get_TrafficStatsEnabled()
+  IL_0152: brfalse      IL_02B9
+  IL_0157: ldarg.0      
+  IL_0158: call         ExitGames.Client.Photon.TrafficStatsGameLevel ExitGames.Client.Photon.PeerBase::get_TrafficStatsGameLevel()
+  IL_015D: ldloc.s      V_6
+  IL_015F: ldfld        System.Byte ExitGames.Client.Photon.OperationResponse::OperationCode
+  IL_0164: call         System.Int32 ExitGames.Client.Photon.SupportClass::GetTickCount()
+  IL_0169: ldloc.3      
+  IL_016A: sub          
+  IL_016B: callvirt     System.Void ExitGames.Client.Photon.TrafficStatsGameLevel::TimeForResponseCallback(System.Byte,System.Int32)
+  IL_0170: br           IL_02B9
+  IL_0175: ldarg.0      
+  IL_0176: ldfld        ExitGames.Client.IProtocol ExitGames.Client.Photon.PeerBase::protocol
+  IL_017B: ldloc.2      
+  IL_017C: callvirt     ExitGames.Client.Photon.EventData ExitGames.Client.IProtocol::DeserializeEventData(ExitGames.Client.Photon.StreamBuffer)
+  IL_0181: stloc.s      V_7
+  IL_0183: ldarg.0      
+  IL_0184: call         System.Boolean ExitGames.Client.Photon.PeerBase::get_TrafficStatsEnabled()
+  IL_0189: brfalse.s    IL_01A2
+  IL_018B: ldarg.0      
+  IL_018C: call         ExitGames.Client.Photon.TrafficStatsGameLevel ExitGames.Client.Photon.PeerBase::get_TrafficStatsGameLevel()
+  IL_0191: ldarg.0      
+  IL_0192: ldfld        System.Int32 ExitGames.Client.Photon.PeerBase::ByteCountCurrentDispatch
+  IL_0197: callvirt     System.Void ExitGames.Client.Photon.TrafficStatsGameLevel::CountEvent(System.Int32)
+  IL_019C: call         System.Int32 ExitGames.Client.Photon.SupportClass::GetTickCount()
+  IL_01A1: stloc.3      
+  IL_01A2: ldarg.0      
+  IL_01A3: call         ExitGames.Client.Photon.IPhotonPeerListener ExitGames.Client.Photon.PeerBase::get_Listener()
+  IL_01A8: ldloc.s      V_7
+  IL_01AA: callvirt     System.Void ExitGames.Client.Photon.IPhotonPeerListener::OnEvent(ExitGames.Client.Photon.EventData)
+  IL_01AF: ldarg.0      
+  IL_01B0: call         System.Boolean ExitGames.Client.Photon.PeerBase::get_TrafficStatsEnabled()
+  IL_01B5: brfalse      IL_02B9
+  IL_01BA: ldarg.0      
+  IL_01BB: call         ExitGames.Client.Photon.TrafficStatsGameLevel ExitGames.Client.Photon.PeerBase::get_TrafficStatsGameLevel()
+  IL_01C0: ldloc.s      V_7
+  IL_01C2: ldfld        System.Byte ExitGames.Client.Photon.EventData::Code
+  IL_01C7: call         System.Int32 ExitGames.Client.Photon.SupportClass::GetTickCount()
+  IL_01CC: ldloc.3      
+  IL_01CD: sub          
+  IL_01CE: callvirt     System.Void ExitGames.Client.Photon.TrafficStatsGameLevel::TimeForEventCallback(System.Byte,System.Int32)
+  IL_01D3: br           IL_02B9
+  IL_01D8: ldarg.0      
+  IL_01D9: call         System.Void ExitGames.Client.Photon.PeerBase::InitCallback()
+  IL_01DE: br           IL_02B9
+  IL_01E3: ldarg.0      
+  IL_01E4: ldfld        ExitGames.Client.IProtocol ExitGames.Client.Photon.PeerBase::protocol
+  IL_01E9: ldloc.2      
+  IL_01EA: callvirt     ExitGames.Client.Photon.OperationResponse ExitGames.Client.IProtocol::DeserializeOperationResponse(ExitGames.Client.Photon.StreamBuffer)
+  IL_01EF: stloc.s      V_6
+  IL_01F1: ldarg.0      
+  IL_01F2: call         System.Boolean ExitGames.Client.Photon.PeerBase::get_TrafficStatsEnabled()
+  IL_01F7: brfalse.s    IL_0210
+  IL_01F9: ldarg.0      
+  IL_01FA: call         ExitGames.Client.Photon.TrafficStatsGameLevel ExitGames.Client.Photon.PeerBase::get_TrafficStatsGameLevel()
+  IL_01FF: ldarg.0      
+  IL_0200: ldfld        System.Int32 ExitGames.Client.Photon.PeerBase::ByteCountCurrentDispatch
+  IL_0205: callvirt     System.Void ExitGames.Client.Photon.TrafficStatsGameLevel::CountResult(System.Int32)
+  IL_020A: call         System.Int32 ExitGames.Client.Photon.SupportClass::GetTickCount()
+  IL_020F: stloc.3      
+  IL_0210: ldloc.s      V_6
+  IL_0212: ldfld        System.Byte ExitGames.Client.Photon.OperationResponse::OperationCode
+  IL_0217: ldsfld       System.Byte ExitGames.Client.Photon.PhotonCodes::InitEncryption
+  IL_021C: bne.un.s     IL_0228
+  IL_021E: ldarg.0      
+  IL_021F: ldloc.s      V_6
+  IL_0221: call         System.Void ExitGames.Client.Photon.PeerBase::DeriveSharedKey(ExitGames.Client.Photon.OperationResponse)
+  IL_0226: br.s         IL_027F
+  IL_0228: ldloc.s      V_6
+  IL_022A: ldfld        System.Byte ExitGames.Client.Photon.OperationResponse::OperationCode
+  IL_022F: ldsfld       System.Byte ExitGames.Client.Photon.PhotonCodes::Ping
+  IL_0234: bne.un.s     IL_0267
+  IL_0236: ldarg.0      
+  IL_0237: isinst       ExitGames.Client.Photon.TPeer
+  IL_023C: stloc.s      V_8
+  IL_023E: ldloc.s      V_8
+  IL_0240: brfalse.s    IL_024D
+  IL_0242: ldloc.s      V_8
+  IL_0244: ldloc.s      V_6
+  IL_0246: callvirt     System.Void ExitGames.Client.Photon.TPeer::ReadPingResult(ExitGames.Client.Photon.OperationResponse)
+  IL_024B: br.s         IL_027F
+  IL_024D: ldarg.0      
+  IL_024E: ldc.i4.1     
+  IL_024F: ldstr        "Ping response not used. "
+  IL_0254: ldloc.s      V_6
+  IL_0256: callvirt     System.String ExitGames.Client.Photon.OperationResponse::ToStringFull()
+  IL_025B: call         System.String System.String::Concat(System.String,System.String)
+  IL_0260: call         System.Void ExitGames.Client.Photon.PeerBase::EnqueueDebugReturn(ExitGames.Client.Photon.DebugLevel,System.String)
+  IL_0265: br.s         IL_027F
+  IL_0267: ldarg.0      
+  IL_0268: ldc.i4.1     
+  IL_0269: ldstr        "Received unknown internal operation. "
+  IL_026E: ldloc.s      V_6
+  IL_0270: callvirt     System.String ExitGames.Client.Photon.OperationResponse::ToStringFull()
+  IL_0275: call         System.String System.String::Concat(System.String,System.String)
+  IL_027A: call         System.Void ExitGames.Client.Photon.PeerBase::EnqueueDebugReturn(ExitGames.Client.Photon.DebugLevel,System.String)
+  IL_027F: ldarg.0      
+  IL_0280: call         System.Boolean ExitGames.Client.Photon.PeerBase::get_TrafficStatsEnabled()
+  IL_0285: brfalse.s    IL_02B9
+  IL_0287: ldarg.0      
+  IL_0288: call         ExitGames.Client.Photon.TrafficStatsGameLevel ExitGames.Client.Photon.PeerBase::get_TrafficStatsGameLevel()
+  IL_028D: ldloc.s      V_6
+  IL_028F: ldfld        System.Byte ExitGames.Client.Photon.OperationResponse::OperationCode
+  IL_0294: call         System.Int32 ExitGames.Client.Photon.SupportClass::GetTickCount()
+  IL_0299: ldloc.3      
+  IL_029A: sub          
+  IL_029B: callvirt     System.Void ExitGames.Client.Photon.TrafficStatsGameLevel::TimeForResponseCallback(System.Byte,System.Int32)
+  IL_02A0: br.s         IL_02B9
+  IL_02A2: ldarg.0      
+  IL_02A3: ldc.i4.1     
+  IL_02A4: ldstr        "unexpected msgType "
+  IL_02A9: ldloc.0      
+  IL_02AA: box          System.Byte
+  IL_02AF: call         System.String System.String::Concat(System.Object,System.Object)
+  IL_02B4: call         System.Void ExitGames.Client.Photon.PeerBase::EnqueueDebugReturn(ExitGames.Client.Photon.DebugLevel,System.String)
+  IL_02B9: ldc.i4.1     
+  IL_02BA: ret          
+  IL_02BB: ldloc.s      V_5
+  IL_02BD: ret          
+

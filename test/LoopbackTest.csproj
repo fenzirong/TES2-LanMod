@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 回环功能测试：编译 src 里的纯 .NET 模块（不含 Plugin/Redirect），
+       在本机跑一次 主机 <-> 客户端 握手 + 快照 + 指令 全链路。 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>LoopbackTest</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>CS0649;CS0169;CS0414;CS0618;CS0162</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\src\Log.cs" />
+    <Compile Include="..\src\UdpChannel.cs" />
+    <Compile Include="..\src\UdpListener.cs" />
+    <Compile Include="..\src\Discovery.cs" />
+    <Compile Include="..\src\NetProbe.cs" />
+    <Compile Include="..\src\Relay.cs" />
+    <Compile Include="LoopbackTest.cs" />
+  </ItemGroup>
+</Project>

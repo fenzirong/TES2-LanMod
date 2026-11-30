@@ -1,0 +1,88 @@
+﻿=== ExitGames.Client.Photon.Protocol16::SerializeOperationResponse(StreamBuffer, OperationResponse, Boolean) ===
+  IL_0000: ldarg.3      
+  IL_0001: brfalse.s    IL_000B
+  IL_0003: ldarg.1      
+  IL_0004: ldc.i4.s     112
+  IL_0006: callvirt     System.Void System.IO.Stream::WriteByte(System.Byte)
+  IL_000B: ldarg.1      
+  IL_000C: ldarg.2      
+  IL_000D: ldfld        System.Byte ExitGames.Client.Photon.OperationResponse::OperationCode
+  IL_0012: callvirt     System.Void System.IO.Stream::WriteByte(System.Byte)
+  IL_0017: ldarg.0      
+  IL_0018: ldarg.1      
+  IL_0019: ldarg.2      
+  IL_001A: ldfld        System.Int16 ExitGames.Client.Photon.OperationResponse::ReturnCode
+  IL_001F: ldc.i4.0     
+  IL_0020: callvirt     System.Void ExitGames.Client.IProtocol::SerializeShort(ExitGames.Client.Photon.StreamBuffer,System.Int16,System.Boolean)
+  IL_0025: ldarg.2      
+  IL_0026: ldfld        System.String ExitGames.Client.Photon.OperationResponse::DebugMessage
+  IL_002B: call         System.Boolean System.String::IsNullOrEmpty(System.String)
+  IL_0030: brfalse.s    IL_003C
+  IL_0032: ldarg.1      
+  IL_0033: ldc.i4.s     42
+  IL_0035: callvirt     System.Void System.IO.Stream::WriteByte(System.Byte)
+  IL_003A: br.s         IL_004A
+  IL_003C: ldarg.0      
+  IL_003D: ldarg.1      
+  IL_003E: ldarg.2      
+  IL_003F: ldfld        System.String ExitGames.Client.Photon.OperationResponse::DebugMessage
+  IL_0044: ldc.i4.0     
+  IL_0045: callvirt     System.Void ExitGames.Client.IProtocol::SerializeString(ExitGames.Client.Photon.StreamBuffer,System.String,System.Boolean)
+  IL_004A: ldarg.0      
+  IL_004B: ldarg.1      
+  IL_004C: ldarg.2      
+  IL_004D: ldfld        System.Collections.Generic.Dictionary`2<System.Byte,System.Object> ExitGames.Client.Photon.OperationResponse::Parameters
+  IL_0052: call         System.Void ExitGames.Client.Photon.Protocol16::SerializeParameterTable(ExitGames.Client.Photon.StreamBuffer,System.Collections.Generic.Dictionary`2<System.Byte,System.Object>)
+  IL_0057: ret          
+
+=== ExitGames.Client.Photon.Protocol16::DeserializeOperationResponse(StreamBuffer) ===
+  IL_0000: newobj       System.Void ExitGames.Client.Photon.OperationResponse::.ctor()
+  IL_0005: dup          
+  IL_0006: ldarg.0      
+  IL_0007: ldarg.1      
+  IL_0008: callvirt     System.Byte ExitGames.Client.IProtocol::DeserializeByte(ExitGames.Client.Photon.StreamBuffer)
+  IL_000D: stfld        System.Byte ExitGames.Client.Photon.OperationResponse::OperationCode
+  IL_0012: dup          
+  IL_0013: ldarg.0      
+  IL_0014: ldarg.1      
+  IL_0015: callvirt     System.Int16 ExitGames.Client.IProtocol::DeserializeShort(ExitGames.Client.Photon.StreamBuffer)
+  IL_001A: stfld        System.Int16 ExitGames.Client.Photon.OperationResponse::ReturnCode
+  IL_001F: dup          
+  IL_0020: ldarg.0      
+  IL_0021: ldarg.1      
+  IL_0022: ldarg.0      
+  IL_0023: ldarg.1      
+  IL_0024: callvirt     System.Byte ExitGames.Client.IProtocol::DeserializeByte(ExitGames.Client.Photon.StreamBuffer)
+  IL_0029: callvirt     System.Object ExitGames.Client.IProtocol::Deserialize(ExitGames.Client.Photon.StreamBuffer,System.Byte)
+  IL_002E: isinst       System.String
+  IL_0033: stfld        System.String ExitGames.Client.Photon.OperationResponse::DebugMessage
+  IL_0038: dup          
+  IL_0039: ldarg.0      
+  IL_003A: ldarg.1      
+  IL_003B: call         System.Collections.Generic.Dictionary`2<System.Byte,System.Object> ExitGames.Client.Photon.Protocol16::DeserializeParameterTable(ExitGames.Client.Photon.StreamBuffer)
+  IL_0040: stfld        System.Collections.Generic.Dictionary`2<System.Byte,System.Object> ExitGames.Client.Photon.OperationResponse::Parameters
+  IL_0045: ret          
+
+=== ENUM ExitGames.Client.Photon.Protocol16/GpType ===
+  Unknown = 0
+  Array = 121
+  Boolean = 111
+  Byte = 98
+  ByteArray = 120
+  ObjectArray = 122
+  Short = 107
+  Float = 102
+  Dictionary = 68
+  Double = 100
+  Hashtable = 104
+  Integer = 105
+  IntegerArray = 110
+  Long = 108
+  String = 115
+  StringArray = 97
+  Custom = 99
+  Null = 42
+  EventData = 101
+  OperationRequest = 113
+  OperationResponse = 112
+

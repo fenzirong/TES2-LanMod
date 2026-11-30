@@ -1,0 +1,4116 @@
+﻿total types=5633  matched=644
+
+TYPE <ContainsConnection>c__AnonStorey2  : System.Object
+    field node : def:GraphNode
+    field contains : Boolean
+
+TYPE Newtonsoft.Json.PreserveReferencesHandling  : System.Enum
+    field value__ : Int32
+    field None : def:PreserveReferencesHandling
+    field Objects : def:PreserveReferencesHandling
+    field Arrays : def:PreserveReferencesHandling
+    field All : def:PreserveReferencesHandling
+
+TYPE NodeCanvas_Framework_BBParameter_RoomLabel  : def:BBParameter`1<def:RoomLabel>
+
+TYPE NodeCanvas_Framework_Variable_RoomLabel  : def:Variable`1<def:RoomLabel>
+
+TYPE NodeCanvas_Framework_Internal_ReflectedAction_RoomLabel  : def:ReflectedAction`1<def:RoomLabel>
+
+TYPE NodeCanvas_Framework_Internal_ReflectedFunction_RoomLabel  : def:ReflectedFunction`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Actions_AddElementToList_RoomLabel  : def:AddElementToList`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Actions_GetIndexOfElement_RoomLabel  : def:GetIndexOfElement`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Actions_InsertElementToList_RoomLabel  : def:InsertElementToList`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Actions_PickListElement_RoomLabel  : def:PickListElement`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Actions_PickRandomListElement_RoomLabel  : def:PickRandomListElement`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Actions_RemoveElementFromList_RoomLabel  : def:RemoveElementFromList`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Actions_SendEvent_RoomLabel  : def:SendEvent`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Actions_SendEventToObjects_RoomLabel  : def:SendEventToObjects`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Actions_SendMessage_RoomLabel  : def:SendMessage`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Actions_SetListElement_RoomLabel  : def:SetListElement`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Actions_SetVariable_RoomLabel  : def:SetVariable`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Conditions_CheckCSharpEvent_RoomLabel  : def:CheckCSharpEvent`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Conditions_CheckEvent_RoomLabel  : def:CheckEvent`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Conditions_CheckEventValue_RoomLabel  : def:CheckEventValue`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Conditions_CheckStaticCSharpEvent_RoomLabel  : def:CheckStaticCSharpEvent`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Conditions_CheckVariable_RoomLabel  : def:CheckVariable`1<def:RoomLabel>
+
+TYPE NodeCanvas_Tasks_Conditions_ListContainsElement_RoomLabel  : def:ListContainsElement`1<def:RoomLabel>
+
+TYPE NodeCanvas.Framework.Connection  : System.Object
+    field _sourceNode : def:Node
+    field _targetNode : def:Node
+    field _isDisabled : Boolean
+    field _status : def:Status
+
+TYPE NodeCanvas.Framework.Internal.MissingConnection  : NodeCanvas.Framework.Connection
+    field <missingType>k__BackingField : String
+    field <recoveryState>k__BackingField : String
+
+TYPE NodeCanvas.Framework.Internal.fsConnectionProcessor  : ParadoxNotion.Serialization.FullSerializer.fsObjectProcessor
+    field <>f__am$cache0 : System.Func`2<System.Collections.Generic.KeyValuePair`2<String,def:fsData>,String>
+    field <>f__am$cache1 : System.Func`2<System.Collections.Generic.KeyValuePair`2<String,def:fsData>,def:fsData>
+
+TYPE NodeCanvas.Framework.SyncBlackboard  : UnityEngine.Networking.NetworkBehaviour
+    public OnStartServer()
+    field VALUE_CHANGE : Int16
+    field REFRESH_VALUES : Int16
+    field waitResponseNames : System.Collections.Generic.List`1<String>
+
+TYPE SyncVarMessage  : UnityEngine.Networking.MessageBase
+    field name : String
+    field value : Object
+
+TYPE NodeCanvas.BehaviourTrees.BTConnection  : NodeCanvas.Framework.Connection
+
+TYPE NodeCanvas.DialogueTrees.DTConnection  : NodeCanvas.Framework.Connection
+
+TYPE NodeCanvas.StateMachines.FSMConnection  : NodeCanvas.Framework.Connection
+    field _condition : def:ConditionTask
+
+TYPE PhotonNetworkingMessage  : System.Enum
+    field value__ : Int32
+    field OnConnectedToPhoton : def:PhotonNetworkingMessage
+    field OnLeftRoom : def:PhotonNetworkingMessage
+    field OnMasterClientSwitched : def:PhotonNetworkingMessage
+    field OnPhotonCreateRoomFailed : def:PhotonNetworkingMessage
+    field OnPhotonJoinRoomFailed : def:PhotonNetworkingMessage
+    field OnCreatedRoom : def:PhotonNetworkingMessage
+    field OnJoinedLobby : def:PhotonNetworkingMessage
+    field OnLeftLobby : def:PhotonNetworkingMessage
+    field OnDisconnectedFromPhoton : def:PhotonNetworkingMessage
+    field OnConnectionFail : def:PhotonNetworkingMessage
+    field OnFailedToConnectToPhoton : def:PhotonNetworkingMessage
+    field OnReceivedRoomListUpdate : def:PhotonNetworkingMessage
+    field OnJoinedRoom : def:PhotonNetworkingMessage
+    field OnPhotonPlayerConnected : def:PhotonNetworkingMessage
+    field OnPhotonPlayerDisconnected : def:PhotonNetworkingMessage
+    field OnPhotonRandomJoinFailed : def:PhotonNetworkingMessage
+    field OnConnectedToMaster : def:PhotonNetworkingMessage
+    field OnPhotonSerializeView : def:PhotonNetworkingMessage
+    field OnPhotonInstantiate : def:PhotonNetworkingMessage
+    field OnPhotonMaxCccuReached : def:PhotonNetworkingMessage
+    field OnPhotonCustomRoomPropertiesChanged : def:PhotonNetworkingMessage
+    field OnPhotonPlayerPropertiesChanged : def:PhotonNetworkingMessage
+    field OnUpdatedFriendList : def:PhotonNetworkingMessage
+    field OnCustomAuthenticationFailed : def:PhotonNetworkingMessage
+    field OnCustomAuthenticationResponse : def:PhotonNetworkingMessage
+    field OnWebRpcResponse : def:PhotonNetworkingMessage
+    field OnOwnershipRequest : def:PhotonNetworkingMessage
+    field OnLobbyStatisticsUpdate : def:PhotonNetworkingMessage
+    field OnPhotonPlayerActivityChanged : def:PhotonNetworkingMessage
+    field OnOwnershipTransfered : def:PhotonNetworkingMessage
+    field OnExecuteRPC : def:PhotonNetworkingMessage
+
+TYPE PhotonLogLevel  : System.Enum
+    field value__ : Int32
+    field ErrorsOnly : def:PhotonLogLevel
+    field Informational : def:PhotonLogLevel
+    field Full : def:PhotonLogLevel
+
+TYPE PhotonTargets  : System.Enum
+    field value__ : Int32
+    field All : def:PhotonTargets
+    field Others : def:PhotonTargets
+    field MasterClient : def:PhotonTargets
+    field AllBuffered : def:PhotonTargets
+    field OthersBuffered : def:PhotonTargets
+    field AllViaServer : def:PhotonTargets
+    field AllBufferedViaServer : def:PhotonTargets
+
+TYPE ConnectionState  : System.Enum
+    field value__ : Int32
+    field Disconnected : def:ConnectionState
+    field Connecting : def:ConnectionState
+    field Connected : def:ConnectionState
+    field Disconnecting : def:ConnectionState
+    field InitializingApplication : def:ConnectionState
+
+TYPE LoadBalancingPeer  : ExitGames.Client.Photon.PhotonPeer
+    public OpJoinLobby(lobby:def:TypedLobby)
+    public OpLeaveLobby()
+    private RoomOptionsToOpParameters(op:System.Collections.Generic.Dictionary`2<Byte,Object>, roomOptions:def:RoomOptions)
+    public OpCreateRoom(opParams:def:EnterRoomParams)
+    public OpJoinRoom(opParams:def:EnterRoomParams)
+    public OpJoinRandomRoom(opJoinRandomRoomParams:def:OpJoinRandomRoomParams)
+    public OpLeaveRoom(becomeInactive:Boolean)
+    protected OpSetPropertyOfRoom(propCode:Byte, value:Object)
+    public OpSetCustomPropertiesOfRoom(gameProperties:ExitGames.Client.Photon.Hashtable, broadcast:Boolean, channelId:Byte)
+    other OpSetPropertiesOfRoom(gameProperties:ExitGames.Client.Photon.Hashtable, expectedProperties:ExitGames.Client.Photon.Hashtable, webForward:Boolean)
+    field opParameters : System.Collections.Generic.Dictionary`2<Byte,Object>
+
+TYPE OpJoinRandomRoomParams  : System.Object
+    field ExpectedCustomRoomProperties : ExitGames.Client.Photon.Hashtable
+    field ExpectedMaxPlayers : Byte
+    field MatchingType : def:MatchmakingMode
+    field TypedLobby : def:TypedLobby
+    field SqlLobbyFilter : String
+    field ExpectedUsers : String[]
+
+TYPE EnterRoomParams  : System.Object
+    field RoomName : String
+    field RoomOptions : def:RoomOptions
+    field Lobby : def:TypedLobby
+    field PlayerProperties : ExitGames.Client.Photon.Hashtable
+    field OnGameServer : Boolean
+    field CreateIfNotExists : Boolean
+    field RejoinOnly : Boolean
+    field ExpectedUsers : String[]
+
+TYPE PhotonErrorCode  : System.Object
+    field Ok : Int32
+    field OperationNotAllowedInCurrentState : Int32
+    field InvalidOperationCode : Int32
+    field InvalidOperation : Int32
+    field InternalServerError : Int32
+    field InvalidAuthentication : Int32
+    field GameIdAlreadyExists : Int32
+    field GameFull : Int32
+    field GameClosed : Int32
+    field AlreadyMatched : Int32
+    field ServerFull : Int32
+    field UserBlocked : Int32
+    field NoRandomMatchFound : Int32
+    field GameDoesNotExist : Int32
+    field MaxCcuReached : Int32
+    field InvalidRegion : Int32
+    field CustomAuthenticationFailed : Int32
+    field AuthenticationTicketExpired : Int32
+    field PluginReportedError : Int32
+    field PluginMismatch : Int32
+    field JoinFailedPeerAlreadyJoined : Int32
+    field JoinFailedFoundInactiveJoiner : Int32
+    field JoinFailedWithRejoinerNotFound : Int32
+    field JoinFailedFoundExcludedUserId : Int32
+    field JoinFailedFoundActiveJoiner : Int32
+    field HttpLimitReached : Int32
+    field ExternalHttpCallFailed : Int32
+    field SlotError : Int32
+    field InvalidEncryptionParameters : Int32
+
+TYPE MatchmakingMode  : System.Enum
+    field value__ : Byte
+    field FillRoom : def:MatchmakingMode
+    field SerialMatching : def:MatchmakingMode
+    field RandomMatching : def:MatchmakingMode
+
+TYPE RoomOptions  : System.Object
+    public get_SuppressRoomEvents()
+    public get_customRoomProperties()
+    public set_customRoomProperties(value:ExitGames.Client.Photon.Hashtable)
+    public get_customRoomPropertiesForLobby()
+    public set_customRoomPropertiesForLobby(value:String[])
+    public get_suppressRoomEvents()
+    field isVisibleField : Boolean
+    field isOpenField : Boolean
+    field MaxPlayers : Byte
+    field PlayerTtl : Int32
+    field EmptyRoomTtl : Int32
+    field cleanupCacheOnLeaveField : Boolean
+    field CustomRoomProperties : ExitGames.Client.Photon.Hashtable
+    field CustomRoomPropertiesForLobby : String[]
+    field Plugins : String[]
+    field suppressRoomEventsField : Boolean
+    field publishUserIdField : Boolean
+
+TYPE LobbyType  : System.Enum
+    field value__ : Byte
+    field Default : def:LobbyType
+    field SqlLobby : def:LobbyType
+    field AsyncRandomLobby : def:LobbyType
+
+TYPE TypedLobby  : System.Object
+    field Name : String
+    field Type : def:LobbyType
+    field Default : def:TypedLobby
+
+TYPE TypedLobbyInfo  : TypedLobby
+    field PlayerCount : Int32
+    field RoomCount : Int32
+
+TYPE DisconnectCause  : System.Enum
+    field value__ : Int32
+    field DisconnectByServerUserLimit : def:DisconnectCause
+    field ExceptionOnConnect : def:DisconnectCause
+    field DisconnectByServerTimeout : def:DisconnectCause
+    field DisconnectByServerLogic : def:DisconnectCause
+    field Exception : def:DisconnectCause
+    field InvalidAuthentication : def:DisconnectCause
+    field MaxCcuReached : def:DisconnectCause
+    field InvalidRegion : def:DisconnectCause
+    field SecurityExceptionOnConnect : def:DisconnectCause
+    field DisconnectByClientTimeout : def:DisconnectCause
+    field InternalReceiveException : def:DisconnectCause
+    field AuthenticationTicketExpired : def:DisconnectCause
+
+TYPE ServerConnection  : System.Enum
+    field value__ : Int32
+    field MasterServer : def:ServerConnection
+    field GameServer : def:ServerConnection
+    field NameServer : def:ServerConnection
+
+TYPE NetworkingPeer  : LoadBalancingPeer
+    public get_IsUsingNameServer()
+    other set_IsUsingNameServer(value:Boolean)
+    public get_NameServerHost()
+    public get_NameServerAddress()
+    public get_MasterServerAddress()
+    other set_MasterServerAddress(value:String)
+    public get_GameServerAddress()
+    other set_GameServerAddress(value:String)
+    other get_Server()
+    private set_Server(value:def:ServerConnection)
+    private get_requestLobbyStatistics()
+    public get_CurrentRoom()
+    private set_CurrentRoom(value:def:Room)
+    public get_PlayersInRoomsCount()
+    internal set_PlayersInRoomsCount(value:Int32)
+    public get_RoomsCount()
+    internal set_RoomsCount(value:Int32)
+    private GetNameServerAddress()
+    public Connect(serverAddress:String, applicationName:String)
+    public Connect(serverAddress:String, type:def:ServerConnection)
+    public ConnectToNameServer()
+    public ConnectToRegionMaster(region:def:CloudRegionCode)
+    public OpJoinRoom(opParams:def:EnterRoomParams)
+    public OpJoinRandomRoom(opJoinRandomRoomParams:def:OpJoinRandomRoomParams)
+    private LeftLobbyCleanup()
+    private LeftRoomCleanup()
+    private GameEnteredOnGameServer(operationResponse:ExitGames.Client.Photon.OperationResponse)
+    private SendPlayerName()
+    private SendVacantViewIds()
+    public static SendMonoMessage(methodString:def:PhotonNetworkingMessage, parameters:Object[])
+    internal SendInstantiate(prefabName:String, position:UnityEngine.Vector3, rotation:UnityEngine.Quaternion, group:Int32, viewIDs:Int32[], data:Object[], isGlobalObject:Boolean)
+    private ServerCleanInstantiateAndDestroy(instantiateId:Int32, creatorId:Int32, isRuntimeInstantiated:Boolean)
+    private SendDestroyOfPlayer(actorNr:Int32)
+    private SendDestroyOfAll()
+    private OpRemoveFromServerInstantiationsOfPlayer(actorNr:Int32)
+    public RemoveRPCsInGroup(group:Int32)
+    internal RPC(view:def:PhotonView, methodName:String, target:def:PhotonTargets, player:def:PhotonPlayer, encrypt:Boolean, parameters:Object[])
+    public SetSendingEnabled(group:Int32, enabled:Boolean)
+    public SetSendingEnabled(enableGroups:Int32[], disableGroups:Int32[])
+    field AppId : String
+    field <AuthValues>k__BackingField : def:AuthenticationValues
+    field tokenCache : String
+    field AuthMode : def:AuthModeOption
+    field EncryptionMode : def:EncryptionMode
+    field <IsUsingNameServer>k__BackingField : Boolean
+    field DefaultNameServerHost : String
+    field ChinaNameServerHost : String
+    field NameServerHttp : String
+    field ProtocolToNameServerPort : System.Collections.Generic.Dictionary`2<ExitGames.Client.Photon.ConnectionProtocol,Int32>
+    field <MasterServerAddress>k__BackingField : String
+    field <GameServerAddress>k__BackingField : String
+    field <Server>k__BackingField : def:ServerConnection
+    field <State>k__BackingField : def:ClientState
+    field IsInitialConnect : Boolean
+    field insideLobby : Boolean
+    field <lobby>k__BackingField : def:TypedLobby
+    field LobbyStatistics : System.Collections.Generic.List`1<def:TypedLobbyInfo>
+    field mGameList : System.Collections.Generic.Dictionary`2<String,def:RoomInfo>
+    field mGameListCopy : def:RoomInfo[]
+    field playername : String
+    field mPlayernameHasToBeUpdated : Boolean
+    field currentRoom : def:Room
+    field <LocalPlayer>k__BackingField : def:PhotonPlayer
+    field <PlayersOnMasterCount>k__BackingField : Int32
+    field <PlayersInRoomsCount>k__BackingField : Int32
+    field <RoomsCount>k__BackingField : Int32
+    field lastJoinType : def:JoinType
+    field enterRoomParamsCache : def:EnterRoomParams
+    field didAuthenticate : Boolean
+    field friendListRequested : String[]
+    field friendListTimestamp : Int32
+    field isFetchingFriendList : Boolean
+    field <AvailableRegions>k__BackingField : System.Collections.Generic.List`1<def:Region>
+    field <CloudRegion>k__BackingField : def:CloudRegionCode
+    field mActors : System.Collections.Generic.Dictionary`2<Int32,def:PhotonPlayer>
+    field mOtherPlayerListCopy : def:PhotonPlayer[]
+    field mPlayerListCopy : def:PhotonPlayer[]
+    field hasSwitchedMC : Boolean
+    field allowedReceivingGroups : System.Collections.Generic.HashSet`1<Int32>
+    field blockSendingGroups : System.Collections.Generic.HashSet`1<Int32>
+    field photonViewList : System.Collections.Generic.Dictionary`2<Int32,def:PhotonView>
+    field photonViewList_ForSerialize : System.Collections.Generic.List`1<def:PhotonView>
+    field readStream : def:PhotonStream
+    field pStream : def:PhotonStream
+    field dataPerGroupReliable : System.Collections.Generic.Dictionary`2<Int32,ExitGames.Client.Photon.Hashtable>
+    field dataPerGroupUnreliable : System.Collections.Generic.Dictionary`2<Int32,ExitGames.Client.Photon.Hashtable>
+    field currentLevelPrefix : Int16
+    field loadingLevelAndPausedNetwork : Boolean
+    field CurrentSceneProperty : String
+    field UsePrefabCache : Boolean
+    field ObjectPool : def:IPunPrefabPool
+    field PrefabCache : System.Collections.Generic.Dictionary`2<String,UnityEngine.GameObject>
+    field monoRPCMethodsCache : System.Collections.Generic.Dictionary`2<System.Type,System.Collections.Generic.List`1<System.Reflection.MethodInfo>>
+    field rpcShortcuts : System.Collections.Generic.Dictionary`2<String,Int32>
+    field OnPhotonInstantiateString : String
+    field m_bDiscardSerializeOnViews : Boolean
+    field tempInstantiationData : System.Collections.Generic.Dictionary`2<Int32,Object[]>
+    field ObjectsInOneUpdate : Int32
+    field SyncViewId : Int32
+    field SyncCompressed : Int32
+    field SyncNullValues : Int32
+    field SyncFirstValue : Int32
+
+TYPE Photon.MonoBehaviour  : UnityEngine.MonoBehaviour
+    field pvCache : def:PhotonView
+
+TYPE Photon.PunBehaviour  : Photon.MonoBehaviour
+    public OnConnectedToPhoton()
+    public OnLeftRoom()
+    public OnPhotonCreateRoomFailed(codeAndMsg:Object[])
+    public OnPhotonJoinRoomFailed(codeAndMsg:Object[])
+    public OnCreatedRoom()
+    public OnJoinedLobby()
+    public OnLeftLobby()
+    public OnFailedToConnectToPhoton(cause:def:DisconnectCause)
+    public OnConnectionFail(cause:def:DisconnectCause)
+    public OnReceivedRoomListUpdate()
+    public OnJoinedRoom()
+    public OnPhotonPlayerConnected(newPlayer:def:PhotonPlayer)
+    public OnPhotonRandomJoinFailed(codeAndMsg:Object[])
+    public OnConnectedToMaster()
+    public OnPhotonCustomRoomPropertiesChanged(propertiesThatChanged:ExitGames.Client.Photon.Hashtable)
+    public OnLobbyStatisticsUpdate()
+
+TYPE PhotonMessageInfo  : System.ValueType
+    field timeInt : Int32
+    field sender : def:PhotonPlayer
+    field photonView : def:PhotonView
+
+TYPE PhotonStream  : System.Object
+    public SendNext(obj:Object)
+    field write : Boolean
+    field writeData : System.Collections.Generic.Queue`1<Object>
+    field readData : Object[]
+    field currentItem : Byte
+
+TYPE PhotonHandler  : UnityEngine.MonoBehaviour
+    protected OnJoinedRoom()
+    protected OnCreatedRoom()
+    public static StartFallbackSendAckThread()
+    public static StopFallbackSendAckThread()
+    public static FallbackSendAckThread()
+    other static PingAvailableRegionsAndConnectToBest()
+    field SP : def:PhotonHandler
+    field updateInterval : Int32
+    field updateIntervalOnSerialize : Int32
+    field nextSendTickCount : Int32
+    field nextSendTickCountOnSerialize : Int32
+    field sendThreadShouldRun : Boolean
+    field timerToStopConnectionInBackground : System.Diagnostics.Stopwatch
+    field AppQuits : Boolean
+    field PingImplementation : System.Type
+    field PlayerPrefsKey : String
+    field PlayerPrefsKeyIsSet : String
+    field BestRegionCodeCurrently : def:CloudRegionCode
+    field <>f__am$cache0 : UnityEngine.Events.UnityAction`2<UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode>
+    field <>f__mg$cache0 : System.Func`1<Boolean>
+
+TYPE PhotonLagSimulationGui  : UnityEngine.MonoBehaviour
+    public get_Peer()
+    public set_Peer(value:ExitGames.Client.Photon.PhotonPeer)
+    private NetSimHasNoPeerWindow(windowId:Int32)
+    field WindowRect : UnityEngine.Rect
+    field WindowId : Int32
+    field Visible : Boolean
+    field <Peer>k__BackingField : ExitGames.Client.Photon.PhotonPeer
+
+TYPE PhotonNetwork  : System.Object
+    public static get_ServerAddress()
+    public static get_Server()
+    public static get_autoJoinLobby()
+    public static set_autoJoinLobby(value:Boolean)
+    public static get_EnableLobbyStatistics()
+    public static set_EnableLobbyStatistics(value:Boolean)
+    public static get_LobbyStatistics()
+    private static set_LobbyStatistics(value:System.Collections.Generic.List`1<def:TypedLobbyInfo>)
+    public static get_insideLobby()
+    public static get_ServerTimestamp()
+    public static get_inRoom()
+    public static get_isNonMasterClientInRoom()
+    public static get_countOfPlayersInRooms()
+    public static get_countOfRooms()
+    public static ConnectUsingSettings(gameVersion:String)
+    public static ConnectToMaster(masterServerAddress:String, port:Int32, appID:String, gameVersion:String)
+    public static ConnectToBestCloudServer(gameVersion:String)
+    public static ConnectToRegion(region:def:CloudRegionCode, gameVersion:String)
+    public static OverrideBestCloudServer(region:def:CloudRegionCode)
+    public static RefreshCloudServerRating()
+    public static CreateRoom(roomName:String)
+    public static CreateRoom(roomName:String, roomOptions:def:RoomOptions, typedLobby:def:TypedLobby)
+    public static CreateRoom(roomName:String, roomOptions:def:RoomOptions, typedLobby:def:TypedLobby, expectedUsers:String[])
+    public static JoinRoom(roomName:String)
+    public static JoinRoom(roomName:String, expectedUsers:String[])
+    public static JoinOrCreateRoom(roomName:String, roomOptions:def:RoomOptions, typedLobby:def:TypedLobby)
+    public static JoinOrCreateRoom(roomName:String, roomOptions:def:RoomOptions, typedLobby:def:TypedLobby, expectedUsers:String[])
+    public static JoinRandomRoom()
+    public static JoinRandomRoom(expectedCustomRoomProperties:ExitGames.Client.Photon.Hashtable, expectedMaxPlayers:Byte)
+    public static JoinRandomRoom(expectedCustomRoomProperties:ExitGames.Client.Photon.Hashtable, expectedMaxPlayers:Byte, matchingType:def:MatchmakingMode, typedLobby:def:TypedLobby, sqlLobbyFilter:String, expectedUsers:String[])
+    public static ReJoinRoom(roomName:String)
+    private static EnterOfflineRoom(roomName:String, roomOptions:def:RoomOptions, createdRoom:Boolean)
+    public static JoinLobby()
+    public static JoinLobby(typedLobby:def:TypedLobby)
+    public static LeaveLobby()
+    public static LeaveRoom()
+    public static GetCustomRoomList(typedLobby:def:TypedLobby, sqlLobbyFilter:String)
+    public static GetRoomList()
+    public static FetchServerTimestamp()
+    public static SendOutgoingCommands()
+    public static CloseConnection(kickPlayer:def:PhotonPlayer)
+    public static RemoveRPCs(targetPlayer:def:PhotonPlayer)
+    public static RemoveRPCs(targetPhotonView:def:PhotonView)
+    public static RemoveRPCsInGroup(targetGroup:Int32)
+    internal static RPC(view:def:PhotonView, methodName:String, target:def:PhotonTargets, encrypt:Boolean, parameters:Object[])
+    internal static RPC(view:def:PhotonView, methodName:String, targetPlayer:def:PhotonPlayer, encrpyt:Boolean, parameters:Object[])
+    public static CacheSendMonoMessageTargets(type:System.Type)
+    public static SetSendingEnabled(group:Int32, enabled:Boolean)
+    public static SetSendingEnabled(enableGroups:Int32[], disableGroups:Int32[])
+    field versionPUN : String
+    field <gameVersion>k__BackingField : String
+    field photonMono : def:PhotonHandler
+    field networkingPeer : def:NetworkingPeer
+    field MAX_VIEW_IDS : Int32
+    field serverSettingsAssetFile : String
+    field ServerSettingsId : Int32
+    field serverSettingsAssetPath : String
+    field PhotonServerSettings : def:ServerSettings
+    field InstantiateInRoomOnly : Boolean
+    field logLevel : def:PhotonLogLevel
+    field <Friends>k__BackingField : System.Collections.Generic.List`1<def:FriendInfo>
+    field precisionForVectorSynchronization : Single
+    field precisionForQuaternionSynchronization : Single
+    field precisionForFloatSynchronization : Single
+    field precisionForDoubleSynchronization : Double
+    field UseRpcMonoBehaviourCache : Boolean
+    field UsePrefabCache : Boolean
+    field PrefabCache : System.Collections.Generic.Dictionary`2<String,UnityEngine.GameObject>
+    field SendMonoMessageTargets : System.Collections.Generic.HashSet`1<UnityEngine.GameObject>
+    field SendMonoMessageTargetType : System.Type
+    field StartRpcsAsCoroutine : Boolean
+    field isOfflineMode : Boolean
+    field offlineModeRoom : def:Room
+    field maxConnections : Int32
+    field _mAutomaticallySyncScene : Boolean
+    field m_autoCleanUpPlayerObjects : Boolean
+    field sendInterval : Int32
+    field sendIntervalOnSerialize : Int32
+    field m_isMessageQueueRunning : Boolean
+    field UsePreciseTimer : Boolean
+    field startupStopwatch : System.Diagnostics.Stopwatch
+    field BackgroundTimeout : Single
+    field OnEventCall : def:EventCallback
+    field lastUsedViewSubId : Int32
+    field lastUsedViewSubIdStatic : Int32
+    field manuallyAllocatedViewIds : System.Collections.Generic.List`1<Int32>
+    field <PhotonRpcTTY>k__BackingField : Boolean
+
+TYPE PhotonPlayer  : System.Object
+    field actorID : Int32
+    field nameField : String
+    field <UserId>k__BackingField : String
+    field IsLocal : Boolean
+    field <IsInactive>k__BackingField : Boolean
+    field <CustomProperties>k__BackingField : ExitGames.Client.Photon.Hashtable
+    field TagObject : Object
+
+TYPE PhotonStatsGui  : UnityEngine.MonoBehaviour
+    field statsWindowOn : Boolean
+    field statsOn : Boolean
+    field healthStatsVisible : Boolean
+    field trafficStatsOn : Boolean
+    field buttonsOn : Boolean
+    field statsRect : UnityEngine.Rect
+    field WindowId : Int32
+
+TYPE PhotonStreamQueue  : System.Object
+    public SendNext(obj:Object)
+    field m_SampleRate : Int32
+    field m_SampleCount : Int32
+    field m_ObjectsPerSample : Int32
+    field m_LastSampleTime : Single
+    field m_LastFrameCount : Int32
+    field m_NextObjectIndex : Int32
+    field m_Objects : System.Collections.Generic.List`1<Object>
+    field m_IsWriting : Boolean
+
+TYPE ViewSynchronization  : System.Enum
+    field value__ : Int32
+    field Off : def:ViewSynchronization
+    field ReliableDeltaCompressed : def:ViewSynchronization
+    field Unreliable : def:ViewSynchronization
+    field UnreliableOnChange : def:ViewSynchronization
+
+TYPE PhotonView  : Photon.MonoBehaviour
+    public RPC(methodName:String, target:def:PhotonTargets, parameters:Object[])
+    public RPC(methodName:String, targetPlayer:def:PhotonPlayer, parameters:Object[])
+    field ownerId : Int32
+    field group : Int32
+    field mixedModeIsReliable : Boolean
+    field OwnerShipWasTransfered : Boolean
+    field prefixBackup : Int32
+    field instantiationDataField : Object[]
+    field lastOnSerializeDataSent : Object[]
+    field lastOnSerializeDataReceived : Object[]
+    field synchronization : def:ViewSynchronization
+    field onSerializeTransformOption : def:OnSerializeTransform
+    field onSerializeRigidBodyOption : def:OnSerializeRigidBody
+    field ownershipTransfer : def:OwnershipOption
+    field ObservedComponents : System.Collections.Generic.List`1<UnityEngine.Component>
+    field m_OnSerializeMethodInfos : System.Collections.Generic.Dictionary`2<UnityEngine.Component,System.Reflection.MethodInfo>
+    field viewIdField : Int32
+    field instantiationId : Int32
+    field currentMasterID : Int32
+    field didAwake : Boolean
+    field isRuntimeInstantiated : Boolean
+    field removedFromLocalViewList : Boolean
+    field RpcMonoBehaviours : UnityEngine.MonoBehaviour[]
+    field <RegisteredByTeam17>k__BackingField : Boolean
+
+TYPE PhotonPingManager  : System.Object
+    field UseNative : Boolean
+    field Attempts : Int32
+    field IgnoreInitialAttempt : Boolean
+    field MaxMilliseconsPerPing : Int32
+    field PingsRunning : Int32
+
+TYPE Room  : RoomInfo
+    public get_PropertiesListedInLobby()
+    private set_PropertiesListedInLobby(value:String[])
+    public SetPropertiesListedInLobby(propsListedInLobby:String[])
+    public get_propertiesListedInLobby()
+    private set_propertiesListedInLobby(value:String[])
+    field <PropertiesListedInLobby>k__BackingField : String[]
+
+TYPE RoomInfo  : System.Object
+    field <removedFromList>k__BackingField : Boolean
+    field customPropertiesField : ExitGames.Client.Photon.Hashtable
+    field maxPlayersField : Byte
+    field expectedUsersField : String[]
+    field openField : Boolean
+    field visibleField : Boolean
+    field autoCleanUpField : Boolean
+    field nameField : String
+    field masterClientIdField : Int32
+    field <serverSideMasterClient>k__BackingField : Boolean
+    field <PlayerCount>k__BackingField : Int32
+    field <IsLocalClientInside>k__BackingField : Boolean
+
+TYPE ServerSettings  : UnityEngine.ScriptableObject
+    public UseMyServer(serverAddress:String, serverPort:Int32, application:String)
+    field AppID : String
+    field VoiceAppID : String
+    field ChatAppID : String
+    field HostType : def:HostingOption
+    field PreferredRegion : def:CloudRegionCode
+    field EnabledRegions : def:CloudRegionFlag
+    field Protocol : ExitGames.Client.Photon.ConnectionProtocol
+    field ServerAddress : String
+    field ServerPort : Int32
+    field VoiceServerPort : Int32
+    field JoinLobby : Boolean
+    field EnableLobbyStatistics : Boolean
+    field PunLogging : def:PhotonLogLevel
+    field NetworkLogging : ExitGames.Client.Photon.DebugLevel
+    field RunInBackground : Boolean
+    field RpcList : System.Collections.Generic.List`1<String>
+    field DisableAutoOpenWizard : Boolean
+
+TYPE ExitGames.Client.Photon.SocketUdp  : ExitGames.Client.Photon.IPhotonSocket
+    public Connect()
+    public Send(data:Byte[], length:Int32)
+    internal DnsAndConnect()
+    field sock : System.Net.Sockets.Socket
+    field syncer : Object
+
+TYPE PhotonAnimatorView  : UnityEngine.MonoBehaviour
+    field m_Animator : UnityEngine.Animator
+    field m_StreamQueue : def:PhotonStreamQueue
+    field ShowLayerWeightsInspector : Boolean
+    field ShowParameterInspector : Boolean
+    field m_SynchronizeParameters : System.Collections.Generic.List`1<def:SynchronizedParameter>
+    field m_SynchronizeLayers : System.Collections.Generic.List`1<def:SynchronizedLayer>
+    field m_WasSynchronizeTypeChanged : Boolean
+    field m_PhotonView : def:PhotonView
+    field m_raisedDiscreteTriggersCache : System.Collections.Generic.List`1<String>
+
+TYPE SynchronizeType  : System.Enum
+    field value__ : Int32
+    field Disabled : def:SynchronizeType
+    field Discrete : def:SynchronizeType
+    field Continuous : def:SynchronizeType
+
+TYPE SynchronizedParameter  : System.Object
+    field Type : def:ParameterType
+    field SynchronizeType : def:SynchronizeType
+    field Name : String
+
+TYPE SynchronizedLayer  : System.Object
+    field SynchronizeType : def:SynchronizeType
+    field LayerIndex : Int32
+
+TYPE <DoesLayerSynchronizeTypeExist>c__AnonStorey0  : System.Object
+    field layerIndex : Int32
+
+TYPE <DoesParameterSynchronizeTypeExist>c__AnonStorey1  : System.Object
+    field name : String
+
+TYPE <GetLayerSynchronizeType>c__AnonStorey2  : System.Object
+    field layerIndex : Int32
+
+TYPE <GetParameterSynchronizeType>c__AnonStorey3  : System.Object
+    field name : String
+
+TYPE <SetLayerSynchronized>c__AnonStorey4  : System.Object
+    field layerIndex : Int32
+
+TYPE <SetParameterSynchronized>c__AnonStorey5  : System.Object
+    field name : String
+
+TYPE PhotonRigidbody2DView  : UnityEngine.MonoBehaviour
+    field m_SynchronizeVelocity : Boolean
+    field m_SynchronizeAngularVelocity : Boolean
+    field m_Body : UnityEngine.Rigidbody2D
+
+TYPE PhotonRigidbodyView  : UnityEngine.MonoBehaviour
+    field m_SynchronizeVelocity : Boolean
+    field m_SynchronizeAngularVelocity : Boolean
+    field m_Body : UnityEngine.Rigidbody
+
+TYPE PhotonTransformView  : UnityEngine.MonoBehaviour
+    field m_PositionModel : def:PhotonTransformViewPositionModel
+    field m_RotationModel : def:PhotonTransformViewRotationModel
+    field m_ScaleModel : def:PhotonTransformViewScaleModel
+    field m_PositionControl : def:PhotonTransformViewPositionControl
+    field m_RotationControl : def:PhotonTransformViewRotationControl
+    field m_ScaleControl : def:PhotonTransformViewScaleControl
+    field m_PhotonView : def:PhotonView
+    field m_ReceivedNetworkUpdate : Boolean
+    field m_firstTake : Boolean
+
+TYPE PhotonTransformViewPositionControl  : System.Object
+    field m_Model : def:PhotonTransformViewPositionModel
+    field m_LastSerializeTime : Double
+    field m_SynchronizedSpeed : UnityEngine.Vector3
+    field m_SynchronizedTurnSpeed : Single
+    field m_NetworkPosition : UnityEngine.Vector3
+    field m_OldNetworkPositions : System.Collections.Generic.Queue`1<UnityEngine.Vector3>
+    field m_UpdatedPositionAfterOnSerialize : Boolean
+
+TYPE PhotonTransformViewPositionModel  : System.Object
+    field SynchronizeEnabled : Boolean
+    field TeleportEnabled : Boolean
+    field TeleportIfDistanceGreaterThan : Single
+    field InterpolateOption : def:InterpolateOptions
+    field InterpolateMoveTowardsSpeed : Single
+    field InterpolateLerpSpeed : Single
+    field InterpolateMoveTowardsAcceleration : Single
+    field InterpolateMoveTowardsDeceleration : Single
+    field InterpolateSpeedCurve : UnityEngine.AnimationCurve
+    field ExtrapolateOption : def:ExtrapolateOptions
+    field ExtrapolateSpeed : Single
+    field ExtrapolateIncludingRoundTripTime : Boolean
+    field ExtrapolateNumberOfStoredPositions : Int32
+    field DrawErrorGizmo : Boolean
+
+TYPE PhotonTransformViewRotationControl  : System.Object
+    field m_Model : def:PhotonTransformViewRotationModel
+    field m_NetworkRotation : UnityEngine.Quaternion
+
+TYPE PhotonTransformViewRotationModel  : System.Object
+    field SynchronizeEnabled : Boolean
+    field InterpolateOption : def:InterpolateOptions
+    field InterpolateRotateTowardsSpeed : Single
+    field InterpolateLerpSpeed : Single
+
+TYPE PhotonTransformViewScaleControl  : System.Object
+    field m_Model : def:PhotonTransformViewScaleModel
+    field m_NetworkScale : UnityEngine.Vector3
+
+TYPE PhotonTransformViewScaleModel  : System.Object
+    field SynchronizeEnabled : Boolean
+    field InterpolateOption : def:InterpolateOptions
+    field InterpolateMoveTowardsSpeed : Single
+    field InterpolateLerpSpeed : Single
+
+TYPE ExitGames.Client.Photon.Chat.ChatChannel  : System.Object
+    field Name : String
+    field Senders : System.Collections.Generic.List`1<String>
+    field Messages : System.Collections.Generic.List`1<Object>
+    field MessageLimit : Int32
+    field <IsPrivate>k__BackingField : Boolean
+
+TYPE ExitGames.Client.Photon.Chat.ChatClient  : System.Object
+    public get_NameServerAddress()
+    private set_NameServerAddress(value:String)
+    private get_HasPeer()
+    public Connect(appId:String, appVersion:String, authValues:def:AuthenticationValues)
+    public SendPrivateMessage(target:String, message:Object)
+    public SendPrivateMessage(target:String, message:Object, encrypt:Boolean)
+    internal SendPrivateMessageUnreliable(target:String, message:Object, encrypt:Boolean)
+    public SendAcksOnly()
+    private ExitGames.Client.Photon.IPhotonPeerListener.DebugReturn(level:ExitGames.Client.Photon.DebugLevel, message:String)
+    private ExitGames.Client.Photon.IPhotonPeerListener.OnEvent(eventData:ExitGames.Client.Photon.EventData)
+    private ExitGames.Client.Photon.IPhotonPeerListener.OnOperationResponse(operationResponse:ExitGames.Client.Photon.OperationResponse)
+    private ExitGames.Client.Photon.IPhotonPeerListener.OnStatusChanged(statusCode:ExitGames.Client.Photon.StatusCode)
+    private SendChannelOperation(channels:String[], operation:Byte, historyLength:Int32)
+    private ConnectToFrontEnd()
+    field FriendRequestListMax : Int32
+    field <NameServerAddress>k__BackingField : String
+    field <FrontendAddress>k__BackingField : String
+    field chatRegion : String
+    field <State>k__BackingField : def:ChatState
+    field <DisconnectedCause>k__BackingField : def:ChatDisconnectCause
+    field <AppVersion>k__BackingField : String
+    field <AppId>k__BackingField : String
+    field <AuthValues>k__BackingField : def:AuthenticationValues
+    field MessageLimit : Int32
+    field PublicChannels : System.Collections.Generic.Dictionary`2<String,def:ChatChannel>
+    field PrivateChannels : System.Collections.Generic.Dictionary`2<String,def:ChatChannel>
+    field PublicChannelsUnsubscribing : System.Collections.Generic.HashSet`1<String>
+    field listener : def:IChatClientListener
+    field chatPeer : def:ChatPeer
+    field didAuthenticate : Boolean
+    field msDeltaForServiceCalls : Int32
+    field msTimestampOfLastServiceCall : Int32
+    field ChatAppName : String
+
+TYPE ExitGames.Client.Photon.Chat.ChatDisconnectCause  : System.Enum
+    field value__ : Int32
+    field None : def:ChatDisconnectCause
+    field DisconnectByServerUserLimit : def:ChatDisconnectCause
+    field ExceptionOnConnect : def:ChatDisconnectCause
+    field DisconnectByServer : def:ChatDisconnectCause
+    field TimeoutDisconnect : def:ChatDisconnectCause
+    field Exception : def:ChatDisconnectCause
+    field InvalidAuthentication : def:ChatDisconnectCause
+    field MaxCcuReached : def:ChatDisconnectCause
+    field InvalidRegion : def:ChatDisconnectCause
+    field OperationNotAllowedInCurrentState : def:ChatDisconnectCause
+    field CustomAuthenticationFailed : def:ChatDisconnectCause
+
+TYPE ExitGames.Client.Photon.Chat.ChatEventCode  : System.Object
+    field ChatMessages : Byte
+    field Users : Byte
+    field PrivateMessage : Byte
+    field FriendsList : Byte
+    field StatusUpdate : Byte
+    field Subscribe : Byte
+    field Unsubscribe : Byte
+
+TYPE ExitGames.Client.Photon.Chat.ChatOperationCode  : System.Object
+    field Authenticate : Byte
+    field Subscribe : Byte
+    field Unsubscribe : Byte
+    field Publish : Byte
+    field SendPrivate : Byte
+    field ChannelHistory : Byte
+    field UpdateStatus : Byte
+    field AddFriends : Byte
+    field RemoveFriends : Byte
+
+TYPE ExitGames.Client.Photon.Chat.ChatParameterCode  : System.Object
+    field Channels : Byte
+    field Channel : Byte
+    field Messages : Byte
+    field Message : Byte
+    field Senders : Byte
+    field Sender : Byte
+    field ChannelUserCount : Byte
+    field UserId : Byte
+    field MsgId : Byte
+    field MsgIds : Byte
+    field Secret : Byte
+    field SubscribeResults : Byte
+    field Status : Byte
+    field Friends : Byte
+    field SkipMessage : Byte
+    field HistoryLength : Byte
+
+TYPE ExitGames.Client.Photon.Chat.ChatPeer  : ExitGames.Client.Photon.PhotonPeer
+    public get_NameServerAddress()
+    private GetNameServerAddress()
+    public Connect()
+    public AuthenticateOnNameServer(appId:String, appVersion:String, region:String, authValues:def:AuthenticationValues)
+    field NameServerHost : String
+    field NameServerHttp : String
+    field ProtocolToNameServerPort : System.Collections.Generic.Dictionary`2<ExitGames.Client.Photon.ConnectionProtocol,Int32>
+
+TYPE ExitGames.Client.Photon.Chat.CustomAuthenticationType  : System.Enum
+    field value__ : Byte
+    field Custom : def:CustomAuthenticationType
+    field Steam : def:CustomAuthenticationType
+    field Facebook : def:CustomAuthenticationType
+    field Oculus : def:CustomAuthenticationType
+    field PlayStation : def:CustomAuthenticationType
+    field Xbox : def:CustomAuthenticationType
+    field None : def:CustomAuthenticationType
+
+TYPE ExitGames.Client.Photon.Chat.AuthenticationValues  : System.Object
+    field authType : def:CustomAuthenticationType
+    field <AuthGetParameters>k__BackingField : String
+    field <AuthPostData>k__BackingField : Object
+    field <Token>k__BackingField : String
+    field <UserId>k__BackingField : String
+
+TYPE ExitGames.Client.Photon.Chat.ParameterCode  : System.Object
+    field ApplicationId : Byte
+    field Secret : Byte
+    field AppVersion : Byte
+    field ClientAuthenticationType : Byte
+    field ClientAuthenticationParams : Byte
+    field ClientAuthenticationData : Byte
+    field Region : Byte
+    field Address : Byte
+    field UserId : Byte
+
+TYPE ExitGames.Client.Photon.Chat.ErrorCode  : System.Object
+    field Ok : Int32
+    field OperationNotAllowedInCurrentState : Int32
+    field InvalidOperationCode : Int32
+    field InternalServerError : Int32
+    field InvalidAuthentication : Int32
+    field GameIdAlreadyExists : Int32
+    field GameFull : Int32
+    field GameClosed : Int32
+    field ServerFull : Int32
+    field UserBlocked : Int32
+    field NoRandomMatchFound : Int32
+    field GameDoesNotExist : Int32
+    field MaxCcuReached : Int32
+    field InvalidRegion : Int32
+    field CustomAuthenticationFailed : Int32
+
+TYPE ExitGames.Client.Photon.Chat.ChatState  : System.Enum
+    field value__ : Int32
+    field Uninitialized : def:ChatState
+    field ConnectingToNameServer : def:ChatState
+    field ConnectedToNameServer : def:ChatState
+    field Authenticating : def:ChatState
+    field Authenticated : def:ChatState
+    field DisconnectingFromNameServer : def:ChatState
+    field ConnectingToFrontEnd : def:ChatState
+    field ConnectedToFrontEnd : def:ChatState
+    field DisconnectingFromFrontEnd : def:ChatState
+    field QueuedComingFromFrontEnd : def:ChatState
+    field Disconnecting : def:ChatState
+    field Disconnected : def:ChatState
+
+TYPE ExitGames.Client.Photon.Chat.ChatUserStatus  : System.Object
+    field Offline : Int32
+    field Invisible : Int32
+    field Online : Int32
+    field Away : Int32
+    field DND : Int32
+    field LFG : Int32
+    field Playing : Int32
+
+TYPE ExitGames.Client.Photon.Chat.IChatClientListener
+    public OnConnected()
+
+TYPE <OnEnableAsync>c__Iterator0  : System.Object
+    field $this : def:Window
+    field $current : Object
+    field $disposing : Boolean
+    field $PC : Int32
+
+TYPE AnimSyncher  : UnityEngine.MonoBehaviour
+    field c_TheInstance : def:AnimSyncher
+    field m_Animators : System.Collections.Generic.List`1<UnityEngine.Animator>
+    field m_SyncState : def:SyncState
+
+TYPE SyncState  : System.Enum
+    field value__ : Int32
+    field WaitingToEnable : def:SyncState
+    field EnableAnimators : def:SyncState
+    field Finished : def:SyncState
+
+TYPE T17NetworkBehaviour  : Photon.MonoBehaviour
+    field m_bBehaviourInit : Boolean
+
+TYPE TransportBoatCM  : def:CutsceneManager`1<def:TransportBoatCM>
+    field m_EscapeSinglePlayerSecond : def:Cutscene
+    field m_EscapeMultiplayerSecond : def:Cutscene
+
+TYPE TransportPlaneCM  : def:CutsceneManager`1<def:TransportPlaneCM>
+    field m_EscapeSinglePlayerSecond : def:Cutscene
+    field m_EscapeMultiplayerSecond : def:Cutscene
+
+TYPE TransportTrainCM  : def:CutsceneManager`1<def:TransportTrainCM>
+    field m_EscapeSinglePlayerSecond : def:Cutscene
+    field m_EscapeMultiplayerSecond : def:Cutscene
+
+TYPE RoomInteraction  : def:ActionTask`1<def:AICharacter>
+    field m_InteractionType : String
+    field m_RoomLocation : def:eLocation
+    field m_bFreeTimeObjects : Boolean
+    field m_bReserve : Boolean
+    field m_fMinRunDistance : Single
+    field m_fMaxRunDistance : Single
+    field m_fRunDistance : Single
+    field m_vTarget : UnityEngine.Vector3
+    field kickedByCharacter : def:BBParameter`1<def:Character>
+    field m_ReservedInteractiveObject : def:InteractiveObject
+    field m_bMovingToPosition : Boolean
+    field m_bTargetReached : Boolean
+    field m_bInteracting : Boolean
+    field m_OnTargetReachedDel : def:PathCallback
+    field m_OnPathCancelledDel : def:PathCallback
+    field m_OnInteractResponseDel : def:OnResponse
+    field m_OnInteractionEndedDel : def:OnRPCKicked
+
+TYPE NodeCanvas.BehaviourTrees.PlayerDisconnectDecorator  : NodeCanvas.BehaviourTrees.BTDecorator
+    field m_CurrentEvent : def:BBParameter`1<def:AIEventMemory>
+    field m_CheckCharacterResponsible : Boolean
+
+TYPE RoomWaypoint  : UnityEngine.MonoBehaviour
+    field m_ChildToRemove : UnityEngine.GameObject
+    field m_FacingDirection : def:Directionx4
+    field m_WaypointSide : def:Directionx4
+    field m_Reservation : def:Character
+    field m_bReservable : Boolean
+    field m_position : UnityEngine.Vector3
+    field m_bPositionSet : Boolean
+
+TYPE TransportEscapeInteraction  : ConstructEndgameInteraction
+    field m_ProtectingGuards : System.Collections.Generic.List`1<def:Character>
+    field m_NeedToDealWithGuardsDialog : def:SpeechPODO
+
+TYPE RoomChange  : System.MulticastDelegate
+
+TYPE <CreateManualConnection>c__AnonStorey2  : System.Object
+    field a : UnityEngine.Vector3
+    field b : UnityEngine.Vector3
+    field connectionCost : UInt32
+    field biDirectional : Boolean
+
+TYPE <RemoveConnection>c__AnonStorey3  : System.Object
+    field a : UnityEngine.Vector3
+    field b : UnityEngine.Vector3
+    field biDirectional : Boolean
+
+TYPE ExtensionMethods.PhotonViewExtensions  : System.Object
+
+TYPE StayInRoomJob  : BaseJob
+    field m_TaunterInRoomSpeech : def:SpeechPODO
+    field m_TaunterInterval : Single
+    field m_TimeUntilTaunterSpeech : Single
+    field m_EmployeeInRoomTimer : Single
+    field m_bIsJobTimeActive : Boolean
+    field m_Taunter : def:FakeCharacter
+
+TYPE RoomProperty  : System.Enum
+    field value__ : Int32
+    field EMPTY : def:RoomProperty
+    field Room1_Mask : def:RoomProperty
+    field Room2_Mask : def:RoomProperty
+    field Room3_Mask : def:RoomProperty
+    field Room4_Mask : def:RoomProperty
+    field InverseRoom1_Mask : def:RoomProperty
+    field InverseRoom2_Mask : def:RoomProperty
+    field InverseRoom3_Mask : def:RoomProperty
+    field InverseRoom4_Mask : def:RoomProperty
+    field TotalRoomsAllowed : def:RoomProperty
+
+TYPE RoomObjectCollectionTypeBase  : System.Object
+
+TYPE RoomObjectCollectionType`1  : RoomObjectCollectionTypeBase
+    field m_Type : System.Type
+    field m_Contents : System.Collections.Generic.List`1<!0>
+    field m_Used : System.Collections.Generic.List`1<Boolean>
+
+TYPE BuildingBlock_Room  : BaseBuildingBlock
+    public static AddRoomZones(blk:def:BuildingBlock_Room)
+    field m_Instructions : System.Collections.Generic.List`1<def:BaseBuildInstruction>
+    field m_InstructionsV2 : System.Collections.Generic.List`1<def:BaseBuildInstruction>
+    field m_BlockInstructions : System.Collections.Generic.List`1<def:BaseBuildInstruction>
+    field m_InstructionSetVersion : def:LevelEditorDataVersion
+    field m_FloorMaterial : def:Player_Footsteps
+    field m_RoomAffinity : def:RoomAffinity
+    field m_RoomAffinityGuard : def:RoomAffinity
+    field m_RoomAffinitySupport : def:RoomAffinity
+    field m_InmateSafeSpace : Boolean
+    field m_GuardSafeSpace : Boolean
+    field m_SupportSafeSpace : Boolean
+    field m_subRules : def:RoomSubIdentity_Rules
+    field m_bAllowSniping : Boolean
+    field m_AlternateBlocks : System.Collections.Generic.List`1<Int32>
+    field m_FlipBlock : Int32
+    field m_LabelType : def:LabelTypes
+    field m_SurroundingBlocks : Int32[]
+
+TYPE Rule_Room  : System.Enum
+    field value__ : Int32
+    field Dont_Care : def:Rule_Room
+    field Room_to_NotRoom : def:Rule_Room
+    field NotRoom_to_Room : def:Rule_Room
+
+TYPE LevelSetup_PhotonViews  : BaseComponentSetup
+
+TYPE LevelSetup_RoomData  : BaseComponentSetup
+    private CreateRoomsStage()
+    private CreateNewRoom(zone:def:Zone, roomFloor:def:RoomFloor)
+    private GetRoomLabel(labelType:def:LabelTypes, iLimitationGroup:Int32, iX:Int32, iY:Int32, iFloor:Int32)
+    field m_RoomManager : def:RoomManager
+    field m_LevelManager : def:BaseLevelManager
+    field m_RoomUtility : def:RoomUtility
+    field m_LevelMaster : UnityEngine.GameObject
+    field m_ZoneManager : def:LevelEditor_ZoneManager
+    field m_Layer : def:LevelLayers
+    field m_TileIndexLastProcessed : Int32
+    field m_StopWatch : System.Diagnostics.Stopwatch
+    field m_TimeOut : Int64
+    field m_ClearRoomsBetweenFloors : Boolean
+    field m_DefaultLimitationHashcodes : Int32[]
+    field m_LargeInsideRoom : Int32[]
+    field m_LargeOutsideRoom : Int32[]
+    field m_LargeInsideRoomSafe : Int32[]
+    field m_LargeOutsideRoomSafe : Int32[]
+    field m_BoorderRoom : Int32
+    field m_ZoneMap : Int32[][]
+    field m_LabelEntries : def:LabelEntries[]
+    field m_State : def:RoomDataStageEnum
+
+TYPE RoomDataStageEnum  : System.Enum
+    field value__ : Int32
+    field Start : def:RoomDataStageEnum
+    field ScanSafeAreas : def:RoomDataStageEnum
+    field CreatingRooms : def:RoomDataStageEnum
+    field CreateBorder : def:RoomDataStageEnum
+    field CreateEnvironment : def:RoomDataStageEnum
+    field AutoChunk : def:RoomDataStageEnum
+    field CreatingZones : def:RoomDataStageEnum
+    field ClearFlags : def:RoomDataStageEnum
+    field CheckNonZones : def:RoomDataStageEnum
+    field Finished : def:RoomDataStageEnum
+
+TYPE JobRoom_ContentsMarker  : UnityEngine.MonoBehaviour
+    field m_ContentsType : def:ContentsType
+    field m_InteractiveObject : def:InteractiveObject
+    field m_Behaviour : def:BehaviourTree
+
+TYPE RoomMarker  : UnityEngine.MonoBehaviour
+    field m_Type : def:MarkerType
+
+TYPE RoomFilterButtonToggle  : UnityEngine.MonoBehaviour
+    field m_TabPanel : def:T17TabPanel
+    field m_FilterButton : UnityEngine.GameObject
+    field m_PaddingPanelLarge : UnityEngine.GameObject
+    field m_PaddingPanelSmall : UnityEngine.GameObject
+    field m_BackgroundImage : def:T17Image
+    field m_BackgroundWithFilter : UnityEngine.Sprite
+    field m_BackgroundNoFilter : UnityEngine.Sprite
+
+TYPE <LoadBundleAsync>c__Iterator0  : System.Object
+    field $this : def:AssetBundleData
+    field $current : Object
+    field $disposing : Boolean
+    field $PC : Int32
+
+TYPE <_LoadSceneAsync>c__Iterator0  : System.Object
+    field alsoLoadBundleOverrides : Boolean
+    field <bundleType>__0 : def:BundleType
+    field sceneName : String
+    field mode : UnityEngine.SceneManagement.LoadSceneMode
+    field $this : def:AssetManager
+    field $current : Object
+    field $disposing : Boolean
+    field $PC : Int32
+
+TYPE <_LoadPersistenAssetBundlesAsync>c__Iterator1  : System.Object
+    field $this : def:AssetManager
+    field $current : Object
+    field $disposing : Boolean
+    field $PC : Int32
+
+TYPE <_LoadBundleAsync>c__Iterator2  : System.Object
+    field bundleName : String
+    field <bundleData>__1 : def:AssetBundleData
+    field bundleType : def:BundleType
+    field autoLoadAssets : Boolean
+    field $this : def:AssetManager
+    field $current : Object
+    field $disposing : Boolean
+    field $PC : Int32
+    field $locvar0 : def:<_LoadBundleAsync>c__AnonStorey4
+
+TYPE <_LoadBundleAsync>c__AnonStorey4  : System.Object
+    field lowercaseBundleName : String
+    field <>f__ref$2 : def:<_LoadBundleAsync>c__Iterator2
+
+TYPE <UnloadSceneAsync>c__Iterator3  : System.Object
+    field sceneName : String
+    field $this : def:AssetManager
+    field $current : Object
+    field $disposing : Boolean
+    field $PC : Int32
+
+TYPE CrossplayLobbyManager  : UnityEngine.MonoBehaviour
+    public RegisterLobbyMemberRPC()
+    private RPC_RegisterLobbyMember(platform:def:SupportedPlatforms, info:def:PhotonMessageInfo)
+    private RPC_SetLobbyMembers(players:def:PhotonPlayer[], platforms:def:SupportedPlatforms[], lobbyStates:def:LobbyState[], info:def:PhotonMessageInfo)
+    private RPC_UpdateLobbyMembers(players:def:PhotonPlayer[], platform:def:SupportedPlatforms, info:def:PhotonMessageInfo)
+    private RPC_AddLobbyMember(player:def:PhotonPlayer, platform:def:SupportedPlatforms, info:def:PhotonMessageInfo)
+    private RPC_RemoveLobbyMemeber(player:def:PhotonPlayer, platform:def:SupportedPlatforms, info:def:PhotonMessageInfo)
+    private RPC_UpdateLobbyState(state:def:LobbyState, platform:def:SupportedPlatforms, info:def:PhotonMessageInfo)
+    private RPC_MakePlatformLobby(info:def:PhotonMessageInfo)
+    public OnPlatformLobbyMade(bSucceeded:Boolean)
+    private RPC_PlatformLobbyMade(platform:def:SupportedPlatforms, bSucceeded:Boolean, info:def:PhotonMessageInfo)
+    private RPC_JoinPlatformLobby(info:def:PhotonMessageInfo)
+    public IsWaitingForPlatformLobby()
+    field m_MyPlatform : def:SupportedPlatforms
+    field m_MyPlatformIndex : Int32
+    field m_PhotonPlayers : System.Collections.Generic.List`1<def:PhotonPlayer>[]
+    field m_LobbyStates : def:LobbyState[]
+    field m_NetView : def:T17NetView
+    field m_PhotonRoom : def:Room
+    field m_CurrentPlayerCount : Int32
+
+TYPE LobbyState  : System.Enum
+    field value__ : Int32
+    field None : def:LobbyState
+    field Creating : def:LobbyState
+    field Created : def:LobbyState
+
+TYPE <RequestStartGameWithRoomtype>c__AnonStorey1  : System.Object
+    field roomType : def:GameRoomType
+    field $this : def:SaveManager
+
+TYPE T17NetworkManager  : T17NetSendMonoMessageTarget
+    public RequestPhotonSerialiseViewRPC()
+    public RPC_RequestPhotonSerialiseView(info:def:PhotonMessageInfo)
+    public EndLevelRPC()
+    public RPC_EndLevel(info:def:PhotonMessageInfo)
+    internal SendNetViewIDs(sceneViewID:Int32, viewsIDs:Int32[])
+    public RPC_SetNetViewIDs(sceneViewID:Int32, len:Int32, strViewsIDs:String)
+    public RequestPlayerOwnershipRPC()
+    public RequestPlayerOwnershipRPC(netView:Int32, playerGamer:def:Gamer)
+    public RPC_RequestPlayerOwnership(RPCID:Int32, viewID:Int32, controllerID:Int32, senderID:Int32)
+    public RequestPlayerOwnership_ResponseDeniedRPC(RPCID:Int32, viewID:Int32)
+    public RPC_PlayerOwnershipChanged(RPCID:Int32, ownerID:Int32, viewID:Int32, controllerID:Int32)
+    public RequestNativeSessionInviteInformationRPC()
+    private RPC_MasterRespondWithSessionInviteInformation(info:def:PhotonMessageInfo)
+    private RPC_ClientRecieveSessionInviteInformation(requiresPassword:Boolean)
+    public RequestJoinNativeSessionRPC()
+    private RPC_MasterRespondToClientWhenSessionSetup(info:def:PhotonMessageInfo)
+    public SignalToClientThatSessionIsSetUpRPC(photonPlayer:def:PhotonPlayer, roomToSearchFor:String)
+    private RPC_ClientRecieveSessionIsSetUpMessage(roomToSearchFor:String, info:def:PhotonMessageInfo)
+    public BroadcastSessionTypeChangedRPC(isSessionPrivate:Boolean)
+    private RPC_AllRecieveUpdatedNativeSessionSetup(isSessionPrivate:Boolean)
+    public RPC_RequestSplitscreenPlayer(RPCID:Int32, rewiredID:Int32, info:def:PhotonMessageInfo)
+    private RPC_InsertGamer(iPhotonID:Int32, iControllerIndex:Int32, info:def:PhotonMessageInfo)
+    private RPC_InsertGamerResponse(allowed:Boolean, rewiredID:Int32, info:def:PhotonMessageInfo)
+    private RPC_DeleteGamer(iPhotonID:Int32, info:def:PhotonMessageInfo)
+    private ConfirmedCantJoinCallback(dialog:def:T17DialogBox)
+    field m_NetView : def:T17NetView
+    field m_Instance : def:T17NetworkManager
+    field m_LogInt : Int32
+    field m_bWaitingOnSplitscreenResponse : Boolean
+    field m_PlayerObjectPrefab : UnityEngine.GameObject
+    field m_SplitscreenRequestCount : Int32
+    field m_SplitscreenRequestTimer : Single
+    field m_SplitscreenRequestResetTime : Single
+    field m_bWaitingForSignIn : Boolean
+    field m_RewiredSignInIndex : Int32
+
+TYPE NetConnectAndJoinRoom  : T17MonoBehaviour
+    public static GetLobbyName(config:def:ConfigType)
+    public static GenerateCampaignMatchmakingLobbyName(prison:def:PRISON_ENUM)
+    public static GenerateCampaignBrowseGamesLobbyName(config:def:ConfigType)
+    public static Init_OnlineMode_JoinSpecific(strRoomName:String)
+    public static Init_OnlineMode_JoinFilter(lobbyName:String, strSQLGameSearch:String, maxPlayers:Byte)
+    public static Init_OnlineMode_CreateRoom(type:def:ConfigType, lobbyName:String, customPropertiesForLobby:String[], roomPropertyValues:ExitGames.Client.Photon.Hashtable)
+    public static Init_OnlineMode_RoomLobbyList(lobbyName:String)
+    public static Init_OnlineMode_RoomSearchList(lobbyName:String, strSQLGameSearch:String)
+    public static RequestConnectionState(state:def:NetConnectionState, silentErrorDialogMode:Boolean)
+    public static GetRequestedConnectionState()
+    field PhotonRegion : def:CloudRegionCode
+
+TYPE PhotonTestEvents  : System.Object
+    public OnConnected(bOnline:Boolean)
+
+TYPE T17NetConnectAgent  : System.Object
+    protected Connect()
+    private ConnectToRegion(region:def:CloudRegionCode)
+    public OnConnectedToMaster()
+    public OnJoinedRoom()
+    public OnLeftRoom()
+    public OnCreateRoomFailed()
+    public OnJoinedRoomFailed()
+    public OnPlatformReadyToConnect()
+    field m_fStartConnectTime : Single
+    field m_fDisconnectedRetryDelayStartTime : Single
+    field m_State : def:ConnectingState
+
+TYPE ConnectingState  : System.Enum
+    field value__ : Int32
+    field Idle : def:ConnectingState
+    field Connecting : def:ConnectingState
+    field DisconnectRetryDelay : def:ConnectingState
+
+TYPE NetConnectionState  : System.Enum
+    field value__ : Int32
+    field OfflineMode : def:NetConnectionState
+    field OnlineMode_Idle : def:NetConnectionState
+    field OnlineMode_CreateRoom : def:NetConnectionState
+    field OnlineMode_JoinRandom : def:NetConnectionState
+    field OnlineMode_JoinSpecific : def:NetConnectionState
+    field OnlineMode_JoinFilter : def:NetConnectionState
+    field OnlineMode_RoomLobbyList : def:NetConnectionState
+    field OnlineMode_Matchmake : def:NetConnectionState
+    field OnlineMode_RoomSearchList : def:NetConnectionState
+    field COUNT : def:NetConnectionState
+
+TYPE T17NetConnectAndJoinRoom  : T17NetSendMonoMessageTarget
+    public Init_OnlineMode_JoinSpecific(strRoomName:String)
+    public Init_OnlineMode_CreateRoom(roomName:String, lobbyName:String, customPropertiesForLobby:String[], roomPropertyValues:ExitGames.Client.Photon.Hashtable)
+    public Init_OnlineMode_JoinFilter(lobbyName:String, strSQLGameSearch:String, maxPlayers:Byte)
+    public Init_OnlineMode_RoomLobbyList(lobbyName:String)
+    public Init_OnlineMode_RoomSearchList(lobbyName:String, strSQLGameSearch:String)
+    public RequestConnectionState(state:def:NetConnectionState, silentErrorDialogMode:Boolean)
+    public GetRequestedConnectionState()
+    public OnConnectedToMaster()
+    public OnJoinedRoom()
+    public OnLeftRoom()
+    public OnPhotonCreateRoomFailed()
+    public OnPhotonRandomJoinFailed()
+    public OnPlatformReadyToConnect()
+    field m_version_major : Byte
+    field m_version_minor : Byte
+    field m_applicationVersion : String
+    field m_OfflineModeAgent : def:T17NetOfflineModeAgent
+    field m_OnlineModeIdleAgent : def:T17NetOnlineModeIdleAgent
+    field m_CreateRoomAgent : def:T17NetCreateRoomAgent
+    field m_JoinRandomRoomAgent : def:T17NetJoinRandomRoomAgent
+    field m_JoinSpecificRoomAgent : def:T17NetJoinSpecificRoomAgent
+    field m_RoomLobbyListAgent : def:T17NetRoomListAgent
+    field m_JoinFilterAgent : def:T17NetJoinFilterRoomAgent
+    field m_MatchmakingAgent : def:T17NetMatchmakingAgent
+    field m_RoomSearchListAgent : def:T17NetRoomListSearchAgent
+    field m_AgentMap : System.Collections.Generic.Dictionary`2<def:NetConnectionState,def:T17NetAgentBase>
+    field m_CurrentAgent : def:T17NetAgentBase
+    field m_CurrentAgentState : def:NetConnectionState
+    field m_instance : def:T17NetConnectAndJoinRoom
+
+TYPE T17NetCreateRoomAgent  : T17NetConnectAgent
+    private CreateAndJoinRoom()
+    public OnConnectedToMaster()
+    public OnCreateRoomFailed()
+    public OnJoinedRoom()
+    field m_CreatedRoomName : String
+    field m_LobbyName : String
+    field m_RoomName : String
+    field m_CustomPropertiesForLobby : String[]
+    field m_RoomPropertyValues : ExitGames.Client.Photon.Hashtable
+
+TYPE T17NetJoinFilterRoomAgent  : T17NetConnectAgent
+    public OnConnectedToMaster()
+    public OnLeftRoom()
+    public OnJoinedRoomFailed()
+    private JoinRandomRoom()
+    field m_strLobbyName : String
+    field m_strSQLGameSearch : String
+    field m_iMaxPlayers : Byte
+
+TYPE T17NetJoinRandomRoomAgent  : T17NetConnectAgent
+    public OnConnectedToMaster()
+    public OnLeftRoom()
+
+TYPE T17NetJoinSpecificRoomAgent  : T17NetConnectAgent
+    public SetRoomName(strRoomName:String)
+    private static AttemptJoinRoom(roomName:String)
+    public OnConnectedToMaster()
+    public OnLeftRoom()
+    field m_strRoomName : String
+
+TYPE T17NetMatchmakingAgent  : System.Object
+    public OnConnectedToMaster()
+    public OnLeftRoom()
+    public OnJoinedRoomFailed()
+    public OnJoinedRoom()
+    public OnCreateRoomFailed()
+    public OnPlatformReadyToConnect()
+    field OnCompleted : def:OnComplete
+    field m_Config : def:NetMatchmakingConfig
+    field m_strLobbyName : String
+    field m_iMaxPlayers : Byte
+    field m_CurrentSearch : Enumerator<String>
+    field m_CurrentSeachTimeoutMillis : Enumerator<Int32>
+    field m_Timer : System.Diagnostics.Stopwatch
+    field m_JoinFilterAgent : def:T17NetJoinFilterRoomAgent
+
+TYPE T17NetRoomListAgent  : T17NetConnectAgent
+    public SetLobby(strLobbyName:String)
+    public OnConnectedToMaster()
+    field m_strLobbyName : String
+
+TYPE T17NetRoomListSearchAgent  : T17NetConnectAgent
+    public OnConnectedToMaster()
+    public OnLeftRoom()
+    public OnJoinedRoomFailed()
+    private SearchForRooms()
+    field m_strLobbyName : String
+    field m_strSQLGameSearch : String
+
+TYPE NetworkLoadable.LOADSTATE  : System.Enum
+    field value__ : Int32
+    field NotStarted : def:LOADSTATE
+    field Requested : def:LOADSTATE
+    field Finished_OK : def:LOADSTATE
+    field Finished_Error : def:LOADSTATE
+
+TYPE INetworkLoadable
+    public SendLoadDataToClientRPC(player:def:PhotonPlayer)
+
+TYPE NetLoadManagerSync  : T17NetworkBehaviour
+    public RequestLoadDataRPC()
+    public RPC_RequestLoadStates(RPCID:Int32, playerID:Int32, info:def:PhotonMessageInfo)
+    public RPC_RequestConfirmed(info:def:PhotonMessageInfo)
+    field m_AllNetworkLoadables : System.Collections.Generic.List`1<def:INetworkLoadable>
+    field m_NetView : def:T17NetView
+    field Instance : def:NetLoadManagerSync
+    field m_eLoadState : def:LOADSTATE
+
+TYPE NetLoadSync  : System.Object
+    public static RecordPreLoadRoomVars(numPlayers:Int32)
+    public static EventSend(eventType:def:NetEventTypes)
+    field m_PreLoadNumPlayers : Int32
+    field m_LevelLoadedStates : System.Collections.Generic.List`1<def:PlayerLoadState>
+    field m_LevelLoadedStatesInit : Boolean
+    field m_LevelInitStates : System.Collections.Generic.List`1<def:PlayerLoadState>
+    field m_LevelInitStatesInit : Boolean
+    field m_InventoryStates : System.Collections.Generic.List`1<def:PlayerLoadState>
+    field m_InventoryStatesInit : Boolean
+    field m_SpawnedStates : System.Collections.Generic.List`1<def:PlayerLoadState>
+    field m_SpawnedStatesInit : Boolean
+    field m_ManagerStates : System.Collections.Generic.List`1<def:PlayerLoadState>
+    field m_ManagerStatesInit : Boolean
+
+TYPE T17NetLoadSync  : T17NetSendMonoMessageTarget
+    public GetRoomStateByPhotonID(photonID:Int32)
+    public GetEmptyRoomState()
+    public EventSend(eventType:def:NetEventTypes)
+    public OnLeftRoom()
+    public GetClientsReadyForGameplayRPC(clientsNotReady:ref System.Collections.Generic.List`1<Int32>)
+    field m_netRoomPlayerLoadStateView : def:RoomState[]
+    field m_updatePlayerStateCustomProperty : Boolean
+    field m_LevelLoadActive : Boolean
+    field m_levelLoadingStarted : UInt32
+    field m_levelLoadingTimeout : UInt32
+    field m_tslevelLoadingStarted : String
+    field m_maxLevelLoadingTimeout : UInt32
+    field c_OnPlayerReadyToPlay : def:OnSuccess_PlayerReadyToPlay
+    field c_OnTimedOut : def:OnLoadTimedOut
+    field c_OnDisconnected : def:OnLoadDisconnected
+    field _instance : def:T17NetLoadSync
+    field TimedOutState : def:PlayerLoadState
+    field m_bTimedOut : Boolean
+    field m_bDisconnected : Boolean
+    field LoadStateTimeouts : System.Collections.Generic.Dictionary`2<def:PlayerLoadState,UInt32>
+    field m_userManager : def:NetUserManager
+
+TYPE RoomStateConverter  : System.ComponentModel.TypeConverter
+
+TYPE RoomState  : System.Object
+    public SetIsPrimaryLocalRoom()
+    field m_photonID : Int32
+    field m_State : def:PlayerLoadState
+    field m_StateStartTime : UInt32
+    field m_Synced : Boolean
+    field m_PrimaryLocalID : Int32
+
+TYPE OnLoadDisconnected  : System.MulticastDelegate
+
+TYPE T17NetViewOwnershipLoadSync  : UnityEngine.MonoBehaviour
+    public SendLoadDataToClientRPC(player:def:PhotonPlayer)
+    private RPC_RequestStateResponce_NetViewOwners(allocatedViewIds:Int32[], allocatedOwnerIds:Int32[], info:def:PhotonMessageInfo)
+    field m_NetView : def:T17NetView
+    field m_LoadError : String
+    field m_LoadState : def:LOADSTATE
+
+TYPE NetMatchmakingConfig  : UnityEngine.MonoBehaviour
+    field m_Instances : System.Collections.Generic.Dictionary`2<def:ConfigType,def:NetMatchmakingConfig>
+    field m_strSearchPrefix : String
+    field m_Type : def:ConfigType
+    field m_strGameSearches : System.Collections.Generic.List`1<String>
+    field m_iGameSearchDurations : System.Collections.Generic.List`1<Int32>
+    field m_MatchmakingParametersMap : ExitGames.Client.Photon.Hashtable
+
+TYPE PeerLatency  : T17MonoBehaviour
+    public static GetPeerLatency(peerID:Int32, fLatency:ref Single)
+    private SendLatencyCheck(index:Int32)
+    private ResetPeers()
+    private OnLeftRoom()
+    field PeerCount : Int32
+    field SendFrequency : Single
+    field SendFlag : Byte
+    field RecvFlag : Byte
+    field PastWeightValue : Single
+    field ms_Latencies : Single[]
+    field ms_PeerID : Int32[]
+    field m_SendCount : Int32[]
+    field m_LastSent : Single[]
+    field m_PeerCount : Int32
+
+TYPE ServerHashCheck  : System.Object
+    field m_EncryptedServerURL : String
+    field m_bCheckResult : Boolean
+    field m_WWW : UnityEngine.WWW
+    field m_FoundString : String
+
+TYPE T17NetLobbyManager  : T17NetSendMonoMessageTarget
+    public OnJoinedLobby()
+    public OnJoinedRoom()
+    public OnLeftRoom()
+    public OnConnectedToMaster()
+    public OnFailedToConnectToPhoton(cause:def:DisconnectCause)
+    public get_RoomName()
+    public FindRoom(onlineID:String, onRoomFound:def:OnRoomFound)
+    public CancelFindRoom()
+    private FindRoomSequence(onlineID:String, onRoomFound:def:OnRoomFound)
+    field JOINING_TIMEOUT : Single
+    field m_instance : def:T17NetLobbyManager
+    field Skin : UnityEngine.GUISkin
+    field m_bIsJoining : Boolean
+    field m_bIsUpdated : Boolean
+
+TYPE OnRoomFound  : System.MulticastDelegate
+
+TYPE <FindRoomSequence>c__Iterator0  : System.Object
+    field <time>__0 : Single
+    field <strRoomName>__1 : String
+    field onlineID : String
+    field <friendsToFind>__2 : String[]
+    field <findingFriends>__3 : Boolean
+    field onRoomFound : def:OnRoomFound
+    field $this : def:T17NetLobbyManager
+    field $current : Object
+    field $disposing : Boolean
+    field $PC : Int32
+
+TYPE T17NetConnectState  : System.Enum
+    field value__ : Int32
+    field Disconnected : def:T17NetConnectState
+    field Connecting : def:T17NetConnectState
+    field Connected : def:T17NetConnectState
+    field Disconnecting : def:T17NetConnectState
+    field InitializingApplication : def:T17NetConnectState
+
+TYPE T17NetPeerState  : System.Enum
+    field value__ : Int32
+    field Uninitialized : def:T17NetPeerState
+    field PeerCreated : def:T17NetPeerState
+    field Queued : def:T17NetPeerState
+    field Authenticated : def:T17NetPeerState
+    field JoinedLobby : def:T17NetPeerState
+    field DisconnectingFromMasterserver : def:T17NetPeerState
+    field ConnectingToGameserver : def:T17NetPeerState
+    field ConnectedToGameserver : def:T17NetPeerState
+    field Joining : def:T17NetPeerState
+    field Joined : def:T17NetPeerState
+    field Leaving : def:T17NetPeerState
+    field DisconnectingFromGameserver : def:T17NetPeerState
+    field ConnectingToMasterserver : def:T17NetPeerState
+    field QueuedComingFromGameserver : def:T17NetPeerState
+    field Disconnecting : def:T17NetPeerState
+    field Disconnected : def:T17NetPeerState
+    field ConnectedToMaster : def:T17NetPeerState
+    field ConnectingToNameServer : def:T17NetPeerState
+    field ConnectedToNameServer : def:T17NetPeerState
+    field DisconnectingFromNameServer : def:T17NetPeerState
+    field Authenticating : def:T17NetPeerState
+
+TYPE OnPhotonConnectionChangeHandler  : System.MulticastDelegate
+
+TYPE OnJoinedRoomHandler  : System.MulticastDelegate
+
+TYPE OnCreatedRoomHandler  : System.MulticastDelegate
+
+TYPE OnLobbyHandler  : System.MulticastDelegate
+
+TYPE OnJoinedRoomPlatformHandler  : System.MulticastDelegate
+
+TYPE OnPhotonCustomRoomPropertiesChangedHandler  : System.MulticastDelegate
+
+TYPE OnLeftRoomHandler  : System.MulticastDelegate
+
+TYPE OnRoomListUpdatedHandler  : System.MulticastDelegate
+
+TYPE OnPhotonPlayerConnectionChangeHandler  : System.MulticastDelegate
+
+TYPE OnLobbyStatisticsUpdatedHandler  : System.MulticastDelegate
+
+TYPE T17NetDisconnectCause  : System.Enum
+    field value__ : Int32
+    field ExceptionOnConnect : def:T17NetDisconnectCause
+    field SecurityExceptionOnConnect : def:T17NetDisconnectCause
+    field DisconnectByClientTimeout : def:T17NetDisconnectCause
+    field InternalReceiveException : def:T17NetDisconnectCause
+    field DisconnectByServerTimeout : def:T17NetDisconnectCause
+    field DisconnectByServerLogic : def:T17NetDisconnectCause
+    field DisconnectByServerUserLimit : def:T17NetDisconnectCause
+    field Exception : def:T17NetDisconnectCause
+    field InvalidRegion : def:T17NetDisconnectCause
+    field MaxCcuReached : def:T17NetDisconnectCause
+    field InvalidAuthentication : def:T17NetDisconnectCause
+    field AuthenticationTicketExpired : def:T17NetDisconnectCause
+
+TYPE NetDisconnectCauseAttribute  : System.Attribute
+    field <LocalisationID>k__BackingField : String
+
+TYPE T17NetPhotonLagSimulationGui  : UnityEngine.MonoBehaviour
+    private get_PeerConfig()
+    private set_PeerConfig(value:ExitGames.Client.Photon.PhotonPeer)
+    private NetSimHasNoPeerWindow(windowId:Int32)
+    field m_instance : def:T17NetPhotonLagSimulationGui
+    field m_windowRect : UnityEngine.Rect
+    field m_lagSimulationGuiVisible : Boolean
+    field <PeerConfig>k__BackingField : ExitGames.Client.Photon.PhotonPeer
+
+TYPE T17NetPhotonTrafficStats  : System.Object
+    public static get_RPCStatMethodRecords()
+    public static CaptureRPCStats(inbound:Boolean, customEventContent:Object, byteCountLastOperation:Int32)
+    private static CaptureRPCStats(inbound:Boolean, methodName:String, byteCountLastOperation:Int32, netViewID:Int32, sendTime:Int32, inMethodParameters:Object[])
+    field m_RPCStatMethodRecords : System.Collections.Generic.Dictionary`2<String,def:RPCStatMethodRecord>
+    field m_SerializerStatViewIDRecords : System.Collections.Generic.Dictionary`2<Int32,def:StatViewIDRecord>
+    field m_ViewIDLookup : System.Collections.Generic.Dictionary`2<Int32,UnityEngine.GameObject>
+    field <EditorDirty>k__BackingField : Boolean
+    field <ResetOnLevelLoad>k__BackingField : Boolean
+    field <CaptureDisabled>k__BackingField : Boolean
+    field m_scrollPosition : UnityEngine.Vector2
+    field <ShowWindow>k__BackingField : Boolean
+    field m_windowRect : UnityEngine.Rect
+    field m_windowID : Int32
+
+TYPE T17NetPhotonTrafficStatsGui  : UnityEngine.MonoBehaviour
+    public SendingMessageStatsInfo()
+    field m_instance : def:T17NetPhotonTrafficStatsGui
+    field m_statsWindowOn : Boolean
+    field m_statsOn : Boolean
+    field m_healthStatsVisible : Boolean
+    field m_trafficStatsOn : Boolean
+    field m_nextBytesPerSecCapture : Single
+    field m_bytesPerSecIn : def:BytesPerSec
+    field m_bytesPerSecOut : def:BytesPerSec
+    field m_bytesPerSecIn_GlobalStart : def:BytesPerSec
+    field m_bytesPerSecOut_GlobalStart : def:BytesPerSec
+    field m_buttonsOn : Boolean
+    field m_statsRect : UnityEngine.Rect
+    field m_lastElapsedTimeInMs : Int64
+    field m_elapsedTimeInSec : Int32
+    field SizeSuffixes : String[]
+
+TYPE T17NetRoomGameView  : T17NetSendMonoMessageTarget
+    public static add_OnRoomSignalEvent(value:def:RoomSignalHandler)
+    public static remove_OnRoomSignalEvent(value:def:RoomSignalHandler)
+    public ForceClientsToNextLevelRPC(nextLevelToLoad:String)
+    public RPC_ForceClientsToNextLevel(nextLevelToLoad:String)
+    public RPC_SetMasterLoadLevel(levelName:String)
+    public TransmitNewMasterClientRPC()
+    public SignalToRoomEvent(signal:def:NetEventTypes, payload:Object, viaServer:Boolean)
+    public SignalToRoomEvent(signal:def:NetEventTypes, channel:def:NetSequenceChannel, payload:Object, viaServer:Boolean, bCached:Boolean)
+    public SignalEventToPeers(signal:def:NetEventTypes, channel:def:NetSequenceChannel, photonID:Int32[], payload:Object, reliable:Boolean)
+    public static EncryptRoomProperty(key:def:CustomProperty, value:Object, hashTable:ref ExitGames.Client.Photon.Hashtable)
+    private DecryptRoomProperty(encryptedKey:Object, encryptedValue:Object, key:ref String, value:ref String)
+    public OnPhotonCustomRoomPropertiesChanged(propertiesThatChanged:ExitGames.Client.Photon.Hashtable)
+    private OnJoinedRoom_Delayed(result:Int16)
+    private OnLeftRoom()
+    field LOGTITLE : String
+    field m_updateCustomProperty : Boolean[]
+    field m_EncodedKeys : System.Collections.Generic.Dictionary`2<def:CustomProperty,String>
+    field m_properties : ExitGames.Client.Photon.Hashtable
+    field m_netView : def:T17NetView
+    field m_bluePrintDetails : def:NetBluePrintDetails
+    field OnPropertyChanged : def:PropertyChangedDelegate
+    field m_instance : def:T17NetRoomGameView
+    field OnRoomSignalEvent : def:RoomSignalHandler
+    field m_TempProperties : ExitGames.Client.Photon.Hashtable
+
+TYPE RoomPlatformProperty  : System.Enum
+    field value__ : Int32
+    field Undefined : def:RoomPlatformProperty
+    field PS4 : def:RoomPlatformProperty
+    field XBoxOne : def:RoomPlatformProperty
+    field Windows : def:RoomPlatformProperty
+
+TYPE GameRoomType  : System.Enum
+    field value__ : Int32
+    field Undefined : def:GameRoomType
+    field Offline : def:GameRoomType
+    field Public : def:GameRoomType
+    field Private : def:GameRoomType
+
+TYPE RoomSignalHandler  : System.MulticastDelegate
+
+TYPE T17NetRoomListManager  : T17NetSendMonoMessageTarget
+    public GetRoomState()
+    public GetLobbyRoomList()
+    public OnReceivedRoomList()
+    public OnReceivedRoomListUpdate()
+    field _instance : def:T17NetRoomListManager
+    field m_logScreenLogActive : Boolean
+
+TYPE NetPhotonRoom  : System.Object
+    field Name : String
+    field NumPlayers : Int32
+    field MaxPlayers : Int32
+    field Visible : Boolean
+    field Open : Boolean
+    field RoomGameState : Int32
+    field TierLevel : Int32
+    field Plaform : String
+    field RoomDays : Int32
+    field PrisonEnum : def:PRISON_ENUM
+    field RoomType : def:GameRoomType
+    field RoomPassword : String
+    field MapRotationIndex : Int32
+    field PlaylistId : String
+    field DisplayName : String
+    field HostName : String
+
+TYPE T17NetRoomManager  : T17NetSendMonoMessageTarget
+    public static GetCurrentRoomPassword()
+    private ChangeRoomType(type:def:GameRoomType)
+    private ChangeRoomPassword(password:String)
+    public static IsInRoom()
+    public static get_CurrentGameRoomType()
+    public static get_CurrentRoomPassword()
+    field _instance : def:T17NetRoomManager
+    field m_LastKnownRoomType : def:GameRoomType
+    field m_DeferredRoomTypeChange : def:GameRoomType
+    field m_DeferredRoomPasswordChange : String
+    field m_UpdatePassword : Boolean
+    field m_CurrentRoomPassword : String
+    field OnRoomTypeChanged : def:RoomTypeChanged
+    field Skin : UnityEngine.GUISkin
+
+TYPE RoomTypeChanged  : System.MulticastDelegate
+
+TYPE T17NetSceneCameraSync  : UnityEngine.MonoBehaviour
+    field SyncEnabled : Boolean
+    field m_NetView : def:T17NetView
+
+TYPE ServerTimeMode  : System.Enum
+    field value__ : Int32
+    field LocalTimeMode : def:ServerTimeMode
+    field MasterServerTimeMode : def:ServerTimeMode
+    field GameServerTimeMode : def:ServerTimeMode
+    field UndefinedTimeMode : def:ServerTimeMode
+
+TYPE T17NetViewSynchronization  : System.Enum
+    field value__ : Int32
+    field Off : def:T17NetViewSynchronization
+    field ReliableDeltaCompressed : def:T17NetViewSynchronization
+    field Unreliable : def:T17NetViewSynchronization
+    field UnreliableOnChange : def:T17NetViewSynchronization
+
+TYPE T17NetView  : Photon.MonoBehaviour
+    public OnLeftRoomEvent()
+    private RemoveRPCs()
+    public RPCQuestion(methodName:String, target:def:PhotonPlayer, parameters:Object[])
+    public RPCQuestion(methodName:String, target:def:NetTargets, parameters:Object[])
+    public RPCResponse(methodName:String, RPCID:Int32, parameters:Object[])
+    private RPC_ReceiveQuestion(q:Byte[], info:def:PhotonMessageInfo)
+    public RPC_ReceiveResponse(bytes:Byte[], info:def:PhotonMessageInfo)
+    public GameplayRPC(methodName:String, target:def:NetTargets, parameters:Object[])
+    public PostLevelLoadRPC(methodName:String, target:def:NetTargets, parameters:Object[])
+    public RPC(methodName:String, target:def:NetTargets, parameters:Object[])
+    public RPC(methodName:String, target:def:T17NetView, parameters:Object[])
+    public RPC(methodName:String, photonPlayer:def:PhotonPlayer, parameters:Object[])
+    public OnExecuteRPC(methodNameAndParameters:Object[])
+    field ShowInfoOfPlayerCharacterSize : Single
+    field <ShowInfoOfPlayer>k__BackingField : def:T17NetShowInfo
+    field m_PhotonView : def:PhotonView
+    field m_hookedUp : Boolean
+    field m_offlineOwnerName : String
+    field m_WrappedQuestions : System.Collections.Generic.List`1<def:RPCWrapper>
+    field m_PendingResponses : System.Collections.Generic.List`1<System.Collections.Generic.KeyValuePair`2<Int32,def:PhotonPlayer>>
+    field fResentDelayTime : Single
+    field QuestionNetViews : System.Collections.Generic.List`1<def:T17NetView>
+    field m_ResuableIntList : System.Collections.Generic.List`1<Int32>
+
+TYPE T17NetViewReserved  : UnityEngine.MonoBehaviour
+
+TYPE TriggerObjectiveObserver  : UnityEngine.MonoBehaviour
+    field m_Data : def:ObjectiveTriggerData
+    field m_bIsCompleted : Boolean
+    field m_CurrentPlayerCount : Int32
+    field m_bOwnerInTrigger : Boolean
+    field m_bReachedEnoughPeople : Boolean
+    field m_bIncrementStayTimer : Boolean
+    field m_ElapsedStayTime : Single
+
+TYPE Epic.OnlineServices.Connect.AddNotifyAuthExpirationOptions  : System.Object
+
+TYPE Epic.OnlineServices.Connect.AddNotifyAuthExpirationOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Connect.AddNotifyLoginStatusChangedOptions  : System.Object
+
+TYPE Epic.OnlineServices.Connect.AddNotifyLoginStatusChangedOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Connect.AuthExpirationCallbackInfo  : System.Object
+    field <ClientData>k__BackingField : Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Connect.AuthExpirationCallbackInfoInternal  : System.ValueType
+    field m_ClientData : IntPtr
+    field m_LocalUserId : IntPtr
+
+TYPE Epic.OnlineServices.Connect.ConnectInterface  : Epic.OnlineServices.Handle
+    private static EOS_Connect_RemoveNotifyLoginStatusChanged(handle:IntPtr, inId:UInt64)
+    private static EOS_Connect_AddNotifyLoginStatusChanged(handle:IntPtr, options:ref def:AddNotifyLoginStatusChangedOptionsInternal, clientData:IntPtr, notification:def:OnLoginStatusChangedCallbackInternal)
+    private static EOS_Connect_RemoveNotifyAuthExpiration(handle:IntPtr, inId:UInt64)
+    private static EOS_Connect_AddNotifyAuthExpiration(handle:IntPtr, options:ref def:AddNotifyAuthExpirationOptionsInternal, clientData:IntPtr, notification:def:OnAuthExpirationCallbackInternal)
+    private static EOS_Connect_GetLoginStatus(handle:IntPtr, localUserId:IntPtr)
+    private static EOS_Connect_GetLoggedInUserByIndex(handle:IntPtr, index:Int32)
+    private static EOS_Connect_GetLoggedInUsersCount(handle:IntPtr)
+    private static EOS_Connect_GetProductUserIdMapping(handle:IntPtr, options:ref def:GetProductUserIdMappingOptionsInternal, outBuffer:System.Text.StringBuilder, inOutBufferLength:ref Int32)
+    private static EOS_Connect_GetExternalAccountMapping(handle:IntPtr, options:ref def:GetExternalAccountMappingsOptionsInternal)
+    private static EOS_Connect_QueryProductUserIdMappings(handle:IntPtr, options:ref def:QueryProductUserIdMappingsOptionsInternal, clientData:IntPtr, completionDelegate:def:OnQueryProductUserIdMappingsCallbackInternal)
+    private static EOS_Connect_QueryExternalAccountMappings(handle:IntPtr, options:ref def:QueryExternalAccountMappingsOptionsInternal, clientData:IntPtr, completionDelegate:def:OnQueryExternalAccountMappingsCallbackInternal)
+    private static EOS_Connect_LinkAccount(handle:IntPtr, options:ref def:LinkAccountOptionsInternal, clientData:IntPtr, completionDelegate:def:OnLinkAccountCallbackInternal)
+    private static EOS_Connect_CreateUser(handle:IntPtr, options:ref def:CreateUserOptionsInternal, clientData:IntPtr, completionDelegate:def:OnCreateUserCallbackInternal)
+    private static EOS_Connect_Login(handle:IntPtr, options:ref def:LoginOptionsInternal, clientData:IntPtr, completionDelegate:def:OnLoginCallbackInternal)
+
+TYPE Epic.OnlineServices.Connect.CreateUserCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Connect.CreateUserCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LocalUserId : IntPtr
+
+TYPE Epic.OnlineServices.Connect.CreateUserOptions  : System.Object
+    field <ContinuanceToken>k__BackingField : def:ContinuanceToken
+
+TYPE Epic.OnlineServices.Connect.CreateUserOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_ContinuanceToken : IntPtr
+
+TYPE Epic.OnlineServices.Connect.Credentials  : System.Object
+    field <Token>k__BackingField : String
+    field <Type>k__BackingField : def:ExternalCredentialType
+
+TYPE Epic.OnlineServices.Connect.CredentialsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Token : String
+    field m_Type : def:ExternalCredentialType
+
+TYPE Epic.OnlineServices.Connect.ExternalAccountType  : System.Enum
+    field value__ : Int32
+    field Epic : def:ExternalAccountType
+    field Steam : def:ExternalAccountType
+    field Psn : def:ExternalAccountType
+    field Xbl : def:ExternalAccountType
+
+TYPE Epic.OnlineServices.Connect.ExternalCredentialType  : System.Enum
+    field value__ : Int32
+    field Epic : def:ExternalCredentialType
+    field SteamAppTicket : def:ExternalCredentialType
+    field PsnIdToken : def:ExternalCredentialType
+    field XblXstsToken : def:ExternalCredentialType
+
+TYPE Epic.OnlineServices.Connect.GetExternalAccountMappingsOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <AccountIdType>k__BackingField : def:ExternalAccountType
+    field <TargetExternalUserId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Connect.GetExternalAccountMappingsOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_AccountIdType : def:ExternalAccountType
+    field m_TargetExternalUserId : String
+
+TYPE Epic.OnlineServices.Connect.GetProductUserIdMappingOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <AccountIdType>k__BackingField : def:ExternalAccountType
+    field <TargetProductUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Connect.GetProductUserIdMappingOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_AccountIdType : def:ExternalAccountType
+    field m_TargetProductUserId : IntPtr
+
+TYPE Epic.OnlineServices.Connect.LinkAccountCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Connect.LinkAccountCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LocalUserId : IntPtr
+
+TYPE Epic.OnlineServices.Connect.LinkAccountOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <ContinuanceToken>k__BackingField : def:ContinuanceToken
+
+TYPE Epic.OnlineServices.Connect.LinkAccountOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_ContinuanceToken : IntPtr
+
+TYPE Epic.OnlineServices.Connect.LoginCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <ContinuanceToken>k__BackingField : def:ContinuanceToken
+
+TYPE Epic.OnlineServices.Connect.LoginCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LocalUserId : IntPtr
+    field m_ContinuanceToken : IntPtr
+
+TYPE Epic.OnlineServices.Connect.LoginOptions  : System.Object
+    field <Credentials>k__BackingField : def:Credentials
+
+TYPE Epic.OnlineServices.Connect.LoginOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Credentials : IntPtr
+
+TYPE Epic.OnlineServices.Connect.LoginStatusChangedCallbackInfo  : System.Object
+    field <ClientData>k__BackingField : Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <PreviousStatus>k__BackingField : def:LoginStatus
+    field <CurrentStatus>k__BackingField : def:LoginStatus
+
+TYPE Epic.OnlineServices.Connect.LoginStatusChangedCallbackInfoInternal  : System.ValueType
+    field m_ClientData : IntPtr
+    field m_LocalUserId : IntPtr
+    field m_PreviousStatus : def:LoginStatus
+    field m_CurrentStatus : def:LoginStatus
+
+TYPE Epic.OnlineServices.Connect.OnAuthExpirationCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnAuthExpirationCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnCreateUserCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnCreateUserCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnLinkAccountCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnLinkAccountCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnLoginCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnLoginCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnLoginStatusChangedCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnLoginStatusChangedCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnQueryExternalAccountMappingsCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnQueryExternalAccountMappingsCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnQueryProductUserIdMappingsCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.OnQueryProductUserIdMappingsCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Connect.QueryExternalAccountMappingsCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Connect.QueryExternalAccountMappingsCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LocalUserId : IntPtr
+
+TYPE Epic.OnlineServices.Connect.QueryExternalAccountMappingsOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <AccountIdType>k__BackingField : def:ExternalAccountType
+    field <ExternalAccountIds>k__BackingField : String[]
+
+TYPE Epic.OnlineServices.Connect.QueryExternalAccountMappingsOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_AccountIdType : def:ExternalAccountType
+    field m_ExternalAccountIds : IntPtr
+    field m_ExternalAccountIdCount : UInt32
+
+TYPE Epic.OnlineServices.Connect.QueryProductUserIdMappingsCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Connect.QueryProductUserIdMappingsCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LocalUserId : IntPtr
+
+TYPE Epic.OnlineServices.Connect.QueryProductUserIdMappingsOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <AccountIdType>k__BackingField : def:ExternalAccountType
+    field <ProductUserIds>k__BackingField : def:ProductUserId[]
+
+TYPE Epic.OnlineServices.Connect.QueryProductUserIdMappingsOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_AccountIdType : def:ExternalAccountType
+    field m_ProductUserIds : IntPtr
+    field m_ProductUserIdCount : UInt32
+
+TYPE Epic.OnlineServices.Lobby.AddNotifyLobbyInviteReceivedOptions  : System.Object
+
+TYPE Epic.OnlineServices.Lobby.AddNotifyLobbyInviteReceivedOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Lobby.AddNotifyLobbyMemberStatusReceivedOptions  : System.Object
+
+TYPE Epic.OnlineServices.Lobby.AddNotifyLobbyMemberStatusReceivedOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Lobby.AddNotifyLobbyMemberUpdateReceivedOptions  : System.Object
+
+TYPE Epic.OnlineServices.Lobby.AddNotifyLobbyMemberUpdateReceivedOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Lobby.AddNotifyLobbyUpdateReceivedOptions  : System.Object
+
+TYPE Epic.OnlineServices.Lobby.AddNotifyLobbyUpdateReceivedOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Lobby.Attribute  : System.Object
+    field <Data>k__BackingField : def:AttributeData
+    field <Visbility>k__BackingField : def:LobbyAttributeVisibility
+
+TYPE Epic.OnlineServices.Lobby.AttributeInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Data : IntPtr
+    field m_Visbility : def:LobbyAttributeVisibility
+
+TYPE Epic.OnlineServices.Lobby.AttributeData  : System.Object
+    field <Key>k__BackingField : String
+    field <Value>k__BackingField : IntPtr
+    field <ValueType>k__BackingField : def:AttributeType
+
+TYPE Epic.OnlineServices.Lobby.AttributeDataInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Key : String
+    field m_Value : IntPtr
+    field m_ValueType : def:AttributeType
+
+TYPE Epic.OnlineServices.Lobby.CopyLobbyDetailsHandleByInviteIdOptions  : System.Object
+    field <InviteId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.CopyLobbyDetailsHandleByInviteIdOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_InviteId : String
+
+TYPE Epic.OnlineServices.Lobby.CopyLobbyDetailsHandleOptions  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <LobbyId>k__BackingField : String
+    field <LocalUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Lobby.CopyLobbyDetailsHandleOptionsInternal  : System.ValueType
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field m_ApiVersion : Int32
+    field m_LobbyId : String
+    field m_LocalUserId : IntPtr
+
+TYPE Epic.OnlineServices.Lobby.CreateLobbyCallbackInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.CreateLobbyCallbackInfoInternal  : System.ValueType
+    public get_LobbyId()
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.CreateLobbyOptions  : System.Object
+    public get_MaxLobbyMembers()
+    public set_MaxLobbyMembers(value:UInt32)
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <MaxLobbyMembers>k__BackingField : UInt32
+    field <PermissionLevel>k__BackingField : def:LobbyPermissionLevel
+
+TYPE Epic.OnlineServices.Lobby.CreateLobbyOptionsInternal  : System.ValueType
+    public get_MaxLobbyMembers()
+    public set_MaxLobbyMembers(value:UInt32)
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_MaxLobbyMembers : UInt32
+    field m_PermissionLevel : def:LobbyPermissionLevel
+
+TYPE Epic.OnlineServices.Lobby.CreateLobbySearchOptions  : System.Object
+    field <MaxResults>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Lobby.CreateLobbySearchOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_MaxResults : UInt32
+
+TYPE Epic.OnlineServices.Lobby.DestroyLobbyCallbackInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.DestroyLobbyCallbackInfoInternal  : System.ValueType
+    public get_LobbyId()
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.DestroyLobbyOptions  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.DestroyLobbyOptionsInternal  : System.ValueType
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.JoinLobbyCallbackInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.JoinLobbyCallbackInfoInternal  : System.ValueType
+    public get_LobbyId()
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.JoinLobbyOptions  : System.Object
+    public get_LobbyDetailsHandle()
+    public set_LobbyDetailsHandle(value:def:LobbyDetails)
+    field <LobbyDetailsHandle>k__BackingField : def:LobbyDetails
+    field <LocalUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Lobby.JoinLobbyOptionsInternal  : System.ValueType
+    public get_LobbyDetailsHandle()
+    public set_LobbyDetailsHandle(value:def:LobbyDetails)
+    field m_ApiVersion : Int32
+    field m_LobbyDetailsHandle : IntPtr
+    field m_LocalUserId : IntPtr
+
+TYPE Epic.OnlineServices.Lobby.KickMemberCallbackInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.KickMemberCallbackInfoInternal  : System.ValueType
+    public get_LobbyId()
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.KickMemberOptions  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <LobbyId>k__BackingField : String
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <TargetUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Lobby.KickMemberOptionsInternal  : System.ValueType
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field m_ApiVersion : Int32
+    field m_LobbyId : String
+    field m_LocalUserId : IntPtr
+    field m_TargetUserId : IntPtr
+
+TYPE Epic.OnlineServices.Lobby.LeaveLobbyCallbackInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.LeaveLobbyCallbackInfoInternal  : System.ValueType
+    public get_LobbyId()
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.LeaveLobbyOptions  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.LeaveLobbyOptionsInternal  : System.ValueType
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.LobbyAttributeVisibility  : System.Enum
+    field value__ : Int32
+    field Public : def:LobbyAttributeVisibility
+    field Private : def:LobbyAttributeVisibility
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetails  : Epic.OnlineServices.Handle
+    public GetLobbyOwner(options:def:LobbyDetailsGetLobbyOwnerOptions)
+    private static EOS_Lobby_Attribute_Release(lobbyAttribute:IntPtr)
+    private static EOS_LobbyDetails_Info_Release(lobbyDetailsInfo:IntPtr)
+    private static EOS_LobbyDetails_Release(lobbyHandle:IntPtr)
+    private static EOS_LobbyDetails_CopyMemberAttributeByKey(handle:IntPtr, options:ref def:LobbyDetailsCopyMemberAttributeByKeyOptionsInternal, outAttribute:ref IntPtr)
+    private static EOS_LobbyDetails_CopyMemberAttributeByIndex(handle:IntPtr, options:ref def:LobbyDetailsCopyMemberAttributeByIndexOptionsInternal, outAttribute:ref IntPtr)
+    private static EOS_LobbyDetails_GetMemberAttributeCount(handle:IntPtr, options:ref def:LobbyDetailsGetMemberAttributeCountOptionsInternal)
+    private static EOS_LobbyDetails_GetMemberByIndex(handle:IntPtr, options:ref def:LobbyDetailsGetMemberByIndexOptionsInternal)
+    private static EOS_LobbyDetails_GetMemberCount(handle:IntPtr, options:ref def:LobbyDetailsGetMemberCountOptionsInternal)
+    private static EOS_LobbyDetails_CopyAttributeByKey(handle:IntPtr, options:ref def:LobbyDetailsCopyAttributeByKeyOptionsInternal, outAttribute:ref IntPtr)
+    private static EOS_LobbyDetails_CopyAttributeByIndex(handle:IntPtr, options:ref def:LobbyDetailsCopyAttributeByIndexOptionsInternal, outAttribute:ref IntPtr)
+    private static EOS_LobbyDetails_GetAttributeCount(handle:IntPtr, options:ref def:LobbyDetailsGetAttributeCountOptionsInternal)
+    private static EOS_LobbyDetails_CopyInfo(handle:IntPtr, options:ref def:LobbyDetailsCopyInfoOptionsInternal, outLobbyDetailsInfo:ref IntPtr)
+    private static EOS_LobbyDetails_GetLobbyOwner(handle:IntPtr, options:ref def:LobbyDetailsGetLobbyOwnerOptionsInternal)
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsCopyAttributeByIndexOptions  : System.Object
+    field <AttrIndex>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsCopyAttributeByIndexOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_AttrIndex : UInt32
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsCopyAttributeByKeyOptions  : System.Object
+    field <AttrKey>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsCopyAttributeByKeyOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_AttrKey : String
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsCopyInfoOptions  : System.Object
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsCopyInfoOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsCopyMemberAttributeByIndexOptions  : System.Object
+    field <TargetUserId>k__BackingField : def:ProductUserId
+    field <AttrIndex>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsCopyMemberAttributeByIndexOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_TargetUserId : IntPtr
+    field m_AttrIndex : UInt32
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsCopyMemberAttributeByKeyOptions  : System.Object
+    field <TargetUserId>k__BackingField : def:ProductUserId
+    field <AttrKey>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsCopyMemberAttributeByKeyOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_TargetUserId : IntPtr
+    field m_AttrKey : String
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsGetAttributeCountOptions  : System.Object
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsGetAttributeCountOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsGetLobbyOwnerOptions  : System.Object
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsGetLobbyOwnerOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsGetMemberAttributeCountOptions  : System.Object
+    field <TargetUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsGetMemberAttributeCountOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_TargetUserId : IntPtr
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsGetMemberByIndexOptions  : System.Object
+    field <MemberIndex>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsGetMemberByIndexOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_MemberIndex : UInt32
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsGetMemberCountOptions  : System.Object
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsGetMemberCountOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    public get_LobbyOwnerUserId()
+    public set_LobbyOwnerUserId(value:def:ProductUserId)
+    field <LobbyId>k__BackingField : String
+    field <LobbyOwnerUserId>k__BackingField : def:ProductUserId
+    field <PermissionLevel>k__BackingField : def:LobbyPermissionLevel
+    field <AvailableSlots>k__BackingField : UInt32
+    field <MaxMembers>k__BackingField : UInt32
+    field <AllowInvites>k__BackingField : Boolean
+
+TYPE Epic.OnlineServices.Lobby.LobbyDetailsInfoInternal  : System.ValueType
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    public get_LobbyOwnerUserId()
+    public set_LobbyOwnerUserId(value:def:ProductUserId)
+    field m_ApiVersion : Int32
+    field m_LobbyId : String
+    field m_LobbyOwnerUserId : IntPtr
+    field m_PermissionLevel : def:LobbyPermissionLevel
+    field m_AvailableSlots : UInt32
+    field m_MaxMembers : UInt32
+    field m_AllowInvites : Int32
+
+TYPE Epic.OnlineServices.Lobby.LobbyInterface  : Epic.OnlineServices.Handle
+    public CreateLobby(options:def:CreateLobbyOptions, clientData:Object, completionDelegate:def:OnCreateLobbyCallback)
+    public DestroyLobby(options:def:DestroyLobbyOptions, clientData:Object, completionDelegate:def:OnDestroyLobbyCallback)
+    public JoinLobby(options:def:JoinLobbyOptions, clientData:Object, completionDelegate:def:OnJoinLobbyCallback)
+    public LeaveLobby(options:def:LeaveLobbyOptions, clientData:Object, completionDelegate:def:OnLeaveLobbyCallback)
+    public UpdateLobbyModification(options:def:UpdateLobbyModificationOptions, outLobbyModificationHandle:ref def:LobbyModification)
+    public UpdateLobby(options:def:UpdateLobbyOptions, clientData:Object, completionDelegate:def:OnUpdateLobbyCallback)
+    public AddNotifyLobbyUpdateReceived(options:def:AddNotifyLobbyUpdateReceivedOptions, clientData:Object, notificationFn:def:OnLobbyUpdateReceivedCallback)
+    public RemoveNotifyLobbyUpdateReceived(inId:UInt64)
+    public AddNotifyLobbyMemberUpdateReceived(options:def:AddNotifyLobbyMemberUpdateReceivedOptions, clientData:Object, notificationFn:def:OnLobbyMemberUpdateReceivedCallback)
+    public RemoveNotifyLobbyMemberUpdateReceived(inId:UInt64)
+    public AddNotifyLobbyMemberStatusReceived(options:def:AddNotifyLobbyMemberStatusReceivedOptions, clientData:Object, notificationFn:def:OnLobbyMemberStatusReceivedCallback)
+    public RemoveNotifyLobbyMemberStatusReceived(inId:UInt64)
+    public SendInvite(options:def:SendInviteOptions, clientData:Object, completionDelegate:def:OnSendInviteCallback)
+    public CreateLobbySearch(options:def:CreateLobbySearchOptions, outLobbySearchHandle:ref def:LobbySearch)
+    public AddNotifyLobbyInviteReceived(options:def:AddNotifyLobbyInviteReceivedOptions, clientData:Object, notificationFn:def:OnLobbyInviteReceivedCallback)
+    public RemoveNotifyLobbyInviteReceived(inId:UInt64)
+    public CopyLobbyDetailsHandleByInviteId(options:def:CopyLobbyDetailsHandleByInviteIdOptions, outLobbyDetailsHandle:ref def:LobbyDetails)
+    public CopyLobbyDetailsHandle(options:def:CopyLobbyDetailsHandleOptions, outLobbyDetailsHandle:ref def:LobbyDetails)
+    internal static OnLobbyInviteReceived(address:IntPtr)
+    internal static OnSendInvite(address:IntPtr)
+    internal static OnLobbyMemberStatusReceived(address:IntPtr)
+    internal static OnLobbyMemberUpdateReceived(address:IntPtr)
+    internal static OnLobbyUpdateReceived(address:IntPtr)
+    internal static OnUpdateLobby(address:IntPtr)
+    internal static OnLeaveLobby(address:IntPtr)
+    internal static OnJoinLobby(address:IntPtr)
+    internal static OnDestroyLobby(address:IntPtr)
+    internal static OnCreateLobby(address:IntPtr)
+    private static EOS_Lobby_Attribute_Release(lobbyAttribute:IntPtr)
+    private static EOS_Lobby_CopyLobbyDetailsHandle(handle:IntPtr, options:ref def:CopyLobbyDetailsHandleOptionsInternal, outLobbyDetailsHandle:ref IntPtr)
+    private static EOS_Lobby_CopyLobbyDetailsHandleByInviteId(handle:IntPtr, options:ref def:CopyLobbyDetailsHandleByInviteIdOptionsInternal, outLobbyDetailsHandle:ref IntPtr)
+    private static EOS_Lobby_RemoveNotifyLobbyInviteReceived(handle:IntPtr, inId:UInt64)
+    private static EOS_Lobby_AddNotifyLobbyInviteReceived(handle:IntPtr, options:ref def:AddNotifyLobbyInviteReceivedOptionsInternal, clientData:IntPtr, notificationFn:def:OnLobbyInviteReceivedCallbackInternal)
+    private static EOS_Lobby_CreateLobbySearch(handle:IntPtr, options:ref def:CreateLobbySearchOptionsInternal, outLobbySearchHandle:ref IntPtr)
+    private static EOS_Lobby_RejectInvite(handle:IntPtr, options:ref def:RejectInviteOptionsInternal, clientData:IntPtr, completionDelegate:def:OnRejectInviteCallbackInternal)
+    private static EOS_Lobby_SendInvite(handle:IntPtr, options:ref def:SendInviteOptionsInternal, clientData:IntPtr, completionDelegate:def:OnSendInviteCallbackInternal)
+    private static EOS_Lobby_RemoveNotifyLobbyMemberStatusReceived(handle:IntPtr, inId:UInt64)
+    private static EOS_Lobby_AddNotifyLobbyMemberStatusReceived(handle:IntPtr, options:ref def:AddNotifyLobbyMemberStatusReceivedOptionsInternal, clientData:IntPtr, notificationFn:def:OnLobbyMemberStatusReceivedCallbackInternal)
+    private static EOS_Lobby_RemoveNotifyLobbyMemberUpdateReceived(handle:IntPtr, inId:UInt64)
+    private static EOS_Lobby_AddNotifyLobbyMemberUpdateReceived(handle:IntPtr, options:ref def:AddNotifyLobbyMemberUpdateReceivedOptionsInternal, clientData:IntPtr, notificationFn:def:OnLobbyMemberUpdateReceivedCallbackInternal)
+    private static EOS_Lobby_RemoveNotifyLobbyUpdateReceived(handle:IntPtr, inId:UInt64)
+    private static EOS_Lobby_AddNotifyLobbyUpdateReceived(handle:IntPtr, options:ref def:AddNotifyLobbyUpdateReceivedOptionsInternal, clientData:IntPtr, notificationFn:def:OnLobbyUpdateReceivedCallbackInternal)
+    private static EOS_Lobby_KickMember(handle:IntPtr, options:ref def:KickMemberOptionsInternal, clientData:IntPtr, completionDelegate:def:OnKickMemberCallbackInternal)
+    private static EOS_Lobby_PromoteMember(handle:IntPtr, options:ref def:PromoteMemberOptionsInternal, clientData:IntPtr, completionDelegate:def:OnPromoteMemberCallbackInternal)
+    private static EOS_Lobby_UpdateLobby(handle:IntPtr, options:ref def:UpdateLobbyOptionsInternal, clientData:IntPtr, completionDelegate:def:OnUpdateLobbyCallbackInternal)
+    private static EOS_Lobby_UpdateLobbyModification(handle:IntPtr, options:ref def:UpdateLobbyModificationOptionsInternal, outLobbyModificationHandle:ref IntPtr)
+    private static EOS_Lobby_LeaveLobby(handle:IntPtr, options:ref def:LeaveLobbyOptionsInternal, clientData:IntPtr, completionDelegate:def:OnLeaveLobbyCallbackInternal)
+    private static EOS_Lobby_JoinLobby(handle:IntPtr, options:ref def:JoinLobbyOptionsInternal, clientData:IntPtr, completionDelegate:def:OnJoinLobbyCallbackInternal)
+    private static EOS_Lobby_DestroyLobby(handle:IntPtr, options:ref def:DestroyLobbyOptionsInternal, clientData:IntPtr, completionDelegate:def:OnDestroyLobbyCallbackInternal)
+    private static EOS_Lobby_CreateLobby(handle:IntPtr, options:ref def:CreateLobbyOptionsInternal, clientData:IntPtr, completionDelegate:def:OnCreateLobbyCallbackInternal)
+
+TYPE Epic.OnlineServices.Lobby.LobbyInviteReceivedCallbackInfo  : System.Object
+    field <ClientData>k__BackingField : Object
+    field <InviteId>k__BackingField : String
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <TargetUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Lobby.LobbyInviteReceivedCallbackInfoInternal  : System.ValueType
+    field m_ClientData : IntPtr
+    field m_InviteId : String
+    field m_LocalUserId : IntPtr
+    field m_TargetUserId : IntPtr
+
+TYPE Epic.OnlineServices.Lobby.LobbyMemberStatus  : System.Enum
+    field value__ : Int32
+    field Joined : def:LobbyMemberStatus
+    field Left : def:LobbyMemberStatus
+    field Disconnected : def:LobbyMemberStatus
+    field Kicked : def:LobbyMemberStatus
+    field Promoted : def:LobbyMemberStatus
+    field Closed : def:LobbyMemberStatus
+
+TYPE Epic.OnlineServices.Lobby.LobbyMemberStatusReceivedCallbackInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <ClientData>k__BackingField : Object
+    field <LobbyId>k__BackingField : String
+    field <TargetUserId>k__BackingField : def:ProductUserId
+    field <CurrentStatus>k__BackingField : def:LobbyMemberStatus
+
+TYPE Epic.OnlineServices.Lobby.LobbyMemberStatusReceivedCallbackInfoInternal  : System.ValueType
+    public get_LobbyId()
+    field m_ClientData : IntPtr
+    field m_LobbyId : String
+    field m_TargetUserId : IntPtr
+    field m_CurrentStatus : def:LobbyMemberStatus
+
+TYPE Epic.OnlineServices.Lobby.LobbyMemberUpdateReceivedCallbackInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <ClientData>k__BackingField : Object
+    field <LobbyId>k__BackingField : String
+    field <TargetUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Lobby.LobbyMemberUpdateReceivedCallbackInfoInternal  : System.ValueType
+    public get_LobbyId()
+    field m_ClientData : IntPtr
+    field m_LobbyId : String
+    field m_TargetUserId : IntPtr
+
+TYPE Epic.OnlineServices.Lobby.LobbyModification  : Epic.OnlineServices.Handle
+    private static EOS_LobbyModification_Release(lobbyModificationHandle:IntPtr)
+    private static EOS_LobbyModification_RemoveMemberAttribute(handle:IntPtr, options:ref def:LobbyModificationRemoveMemberAttributeOptionsInternal)
+    private static EOS_LobbyModification_AddMemberAttribute(handle:IntPtr, options:ref def:LobbyModificationAddMemberAttributeOptionsInternal)
+    private static EOS_LobbyModification_RemoveAttribute(handle:IntPtr, options:ref def:LobbyModificationRemoveAttributeOptionsInternal)
+    private static EOS_LobbyModification_AddAttribute(handle:IntPtr, options:ref def:LobbyModificationAddAttributeOptionsInternal)
+    private static EOS_LobbyModification_SetMaxMembers(handle:IntPtr, options:ref def:LobbyModificationSetMaxMembersOptionsInternal)
+    private static EOS_LobbyModification_SetPermissionLevel(handle:IntPtr, options:ref def:LobbyModificationSetPermissionLevelOptionsInternal)
+
+TYPE Epic.OnlineServices.Lobby.LobbyModificationAddAttributeOptions  : System.Object
+    field <Attribute>k__BackingField : def:AttributeData
+    field <Visibility>k__BackingField : def:LobbyAttributeVisibility
+
+TYPE Epic.OnlineServices.Lobby.LobbyModificationAddAttributeOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Attribute : IntPtr
+    field m_Visibility : def:LobbyAttributeVisibility
+
+TYPE Epic.OnlineServices.Lobby.LobbyModificationAddMemberAttributeOptions  : System.Object
+    field <Attribute>k__BackingField : def:AttributeData
+    field <Visibility>k__BackingField : def:LobbyAttributeVisibility
+
+TYPE Epic.OnlineServices.Lobby.LobbyModificationAddMemberAttributeOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Attribute : IntPtr
+    field m_Visibility : def:LobbyAttributeVisibility
+
+TYPE Epic.OnlineServices.Lobby.LobbyModificationRemoveAttributeOptions  : System.Object
+    field <Key>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.LobbyModificationRemoveAttributeOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Key : String
+
+TYPE Epic.OnlineServices.Lobby.LobbyModificationRemoveMemberAttributeOptions  : System.Object
+    field <Key>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.LobbyModificationRemoveMemberAttributeOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Key : String
+
+TYPE Epic.OnlineServices.Lobby.LobbyModificationSetMaxMembersOptions  : System.Object
+    field <MaxMembers>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Lobby.LobbyModificationSetMaxMembersOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_MaxMembers : UInt32
+
+TYPE Epic.OnlineServices.Lobby.LobbyModificationSetPermissionLevelOptions  : System.Object
+    field <PermissionLevel>k__BackingField : def:LobbyPermissionLevel
+
+TYPE Epic.OnlineServices.Lobby.LobbyModificationSetPermissionLevelOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_PermissionLevel : def:LobbyPermissionLevel
+
+TYPE Epic.OnlineServices.Lobby.LobbyPermissionLevel  : System.Enum
+    field value__ : Int32
+    field Publicadvertised : def:LobbyPermissionLevel
+    field Joinviapresence : def:LobbyPermissionLevel
+    field Inviteonly : def:LobbyPermissionLevel
+
+TYPE Epic.OnlineServices.Lobby.LobbySearch  : Epic.OnlineServices.Handle
+    public SetLobbyId(options:def:LobbySearchSetLobbyIdOptions)
+    internal static LobbySearchOnFind(address:IntPtr)
+    private static EOS_LobbySearch_Release(lobbySearchHandle:IntPtr)
+    private static EOS_LobbySearch_CopySearchResultByIndex(handle:IntPtr, options:ref def:LobbySearchCopySearchResultByIndexOptionsInternal, outLobbyDetailsHandle:ref IntPtr)
+    private static EOS_LobbySearch_GetSearchResultCount(handle:IntPtr, options:ref def:LobbySearchGetSearchResultCountOptionsInternal)
+    private static EOS_LobbySearch_SetMaxResults(handle:IntPtr, options:ref def:LobbySearchSetMaxResultsOptionsInternal)
+    private static EOS_LobbySearch_RemoveParameter(handle:IntPtr, options:ref def:LobbySearchRemoveParameterOptionsInternal)
+    private static EOS_LobbySearch_SetParameter(handle:IntPtr, options:ref def:LobbySearchSetParameterOptionsInternal)
+    private static EOS_LobbySearch_SetTargetUserId(handle:IntPtr, options:ref def:LobbySearchSetTargetUserIdOptionsInternal)
+    private static EOS_LobbySearch_SetLobbyId(handle:IntPtr, options:ref def:LobbySearchSetLobbyIdOptionsInternal)
+    private static EOS_LobbySearch_Find(handle:IntPtr, options:ref def:LobbySearchFindOptionsInternal, clientData:IntPtr, completionDelegate:def:LobbySearchOnFindCallbackInternal)
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchCopySearchResultByIndexOptions  : System.Object
+    public get_LobbyIndex()
+    public set_LobbyIndex(value:UInt32)
+    field <LobbyIndex>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchCopySearchResultByIndexOptionsInternal  : System.ValueType
+    public get_LobbyIndex()
+    public set_LobbyIndex(value:UInt32)
+    field m_ApiVersion : Int32
+    field m_LobbyIndex : UInt32
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchFindCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchFindCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchFindOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchFindOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchGetSearchResultCountOptions  : System.Object
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchGetSearchResultCountOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchOnFindCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchOnFindCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchRemoveParameterOptions  : System.Object
+    field <Key>k__BackingField : String
+    field <ComparisonOp>k__BackingField : def:ComparisonOp
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchRemoveParameterOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Key : String
+    field m_ComparisonOp : def:ComparisonOp
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchSetLobbyIdOptions  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchSetLobbyIdOptionsInternal  : System.ValueType
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field m_ApiVersion : Int32
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchSetMaxResultsOptions  : System.Object
+    field <MaxResults>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchSetMaxResultsOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_MaxResults : UInt32
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchSetParameterOptions  : System.Object
+    field <Parameter>k__BackingField : def:AttributeData
+    field <ComparisonOp>k__BackingField : def:ComparisonOp
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchSetParameterOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Parameter : IntPtr
+    field m_ComparisonOp : def:ComparisonOp
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchSetTargetUserIdOptions  : System.Object
+    field <TargetUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Lobby.LobbySearchSetTargetUserIdOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_TargetUserId : IntPtr
+
+TYPE Epic.OnlineServices.Lobby.LobbyUpdateReceivedCallbackInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <ClientData>k__BackingField : Object
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.LobbyUpdateReceivedCallbackInfoInternal  : System.ValueType
+    public get_LobbyId()
+    field m_ClientData : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.OnCreateLobbyCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnCreateLobbyCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnDestroyLobbyCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnDestroyLobbyCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnJoinLobbyCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnJoinLobbyCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnKickMemberCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnKickMemberCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnLeaveLobbyCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnLeaveLobbyCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnLobbyInviteReceivedCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnLobbyInviteReceivedCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnLobbyMemberStatusReceivedCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnLobbyMemberStatusReceivedCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnLobbyMemberUpdateReceivedCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnLobbyMemberUpdateReceivedCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnLobbyUpdateReceivedCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnLobbyUpdateReceivedCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnPromoteMemberCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnPromoteMemberCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnRejectInviteCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnRejectInviteCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnSendInviteCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnSendInviteCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnUpdateLobbyCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.OnUpdateLobbyCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Lobby.PromoteMemberCallbackInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.PromoteMemberCallbackInfoInternal  : System.ValueType
+    public get_LobbyId()
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.PromoteMemberOptions  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <LobbyId>k__BackingField : String
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <TargetUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Lobby.PromoteMemberOptionsInternal  : System.ValueType
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field m_ApiVersion : Int32
+    field m_LobbyId : String
+    field m_LocalUserId : IntPtr
+    field m_TargetUserId : IntPtr
+
+TYPE Epic.OnlineServices.Lobby.RejectInviteCallbackInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.RejectInviteCallbackInfoInternal  : System.ValueType
+    public get_LobbyId()
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.RejectInviteOptions  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <LobbyId>k__BackingField : String
+    field <LocalUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Lobby.RejectInviteOptionsInternal  : System.ValueType
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field m_ApiVersion : Int32
+    field m_LobbyId : String
+    field m_LocalUserId : IntPtr
+
+TYPE Epic.OnlineServices.Lobby.SendInviteCallbackInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.SendInviteCallbackInfoInternal  : System.ValueType
+    public get_LobbyId()
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.SendInviteOptions  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <LobbyId>k__BackingField : String
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <TargetUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Lobby.SendInviteOptionsInternal  : System.ValueType
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field m_ApiVersion : Int32
+    field m_LobbyId : String
+    field m_LocalUserId : IntPtr
+    field m_TargetUserId : IntPtr
+
+TYPE Epic.OnlineServices.Lobby.UpdateLobbyCallbackInfo  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.UpdateLobbyCallbackInfoInternal  : System.ValueType
+    public get_LobbyId()
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.UpdateLobbyModificationOptions  : System.Object
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <LobbyId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Lobby.UpdateLobbyModificationOptionsInternal  : System.ValueType
+    public get_LobbyId()
+    public set_LobbyId(value:String)
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_LobbyId : String
+
+TYPE Epic.OnlineServices.Lobby.UpdateLobbyOptions  : System.Object
+    public get_LobbyModificationHandle()
+    public set_LobbyModificationHandle(value:def:LobbyModification)
+    field <LobbyModificationHandle>k__BackingField : def:LobbyModification
+
+TYPE Epic.OnlineServices.Lobby.UpdateLobbyOptionsInternal  : System.ValueType
+    public get_LobbyModificationHandle()
+    public set_LobbyModificationHandle(value:def:LobbyModification)
+    field m_ApiVersion : Int32
+    field m_LobbyModificationHandle : IntPtr
+
+TYPE Epic.OnlineServices.Metrics.BeginPlayerSessionOptions  : System.Object
+    public get_ServerIp()
+    public set_ServerIp(value:String)
+    field <AccountIdType>k__BackingField : def:MetricsAccountIdType
+    field <AccountId>k__BackingField : IntPtr
+    field <DisplayName>k__BackingField : String
+    field <ControllerType>k__BackingField : def:UserControllerType
+    field <ServerIp>k__BackingField : String
+    field <GameSessionId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Metrics.BeginPlayerSessionOptionsInternal  : System.ValueType
+    public get_ServerIp()
+    public set_ServerIp(value:String)
+    field m_ApiVersion : Int32
+    field m_AccountIdType : def:MetricsAccountIdType
+    field m_AccountId : IntPtr
+    field m_DisplayName : String
+    field m_ControllerType : def:UserControllerType
+    field m_ServerIp : String
+    field m_GameSessionId : String
+
+TYPE Epic.OnlineServices.Metrics.EndPlayerSessionOptions  : System.Object
+    field <AccountIdType>k__BackingField : def:MetricsAccountIdType
+    field <AccountId>k__BackingField : IntPtr
+
+TYPE Epic.OnlineServices.Metrics.EndPlayerSessionOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_AccountIdType : def:MetricsAccountIdType
+    field m_AccountId : IntPtr
+
+TYPE Epic.OnlineServices.P2P.AcceptConnectionOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <RemoteUserId>k__BackingField : def:ProductUserId
+    field <SocketId>k__BackingField : def:SocketId
+
+TYPE Epic.OnlineServices.P2P.AcceptConnectionOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_RemoteUserId : IntPtr
+    field m_SocketId : IntPtr
+
+TYPE Epic.OnlineServices.P2P.AddNotifyPeerConnectionClosedOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <SocketId>k__BackingField : def:SocketId
+
+TYPE Epic.OnlineServices.P2P.AddNotifyPeerConnectionClosedOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_SocketId : IntPtr
+
+TYPE Epic.OnlineServices.P2P.AddNotifyPeerConnectionRequestOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <SocketId>k__BackingField : def:SocketId
+
+TYPE Epic.OnlineServices.P2P.AddNotifyPeerConnectionRequestOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_SocketId : IntPtr
+
+TYPE Epic.OnlineServices.P2P.CloseConnectionOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <RemoteUserId>k__BackingField : def:ProductUserId
+    field <SocketId>k__BackingField : def:SocketId
+
+TYPE Epic.OnlineServices.P2P.CloseConnectionOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_RemoteUserId : IntPtr
+    field m_SocketId : IntPtr
+
+TYPE Epic.OnlineServices.P2P.CloseConnectionsOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <SocketId>k__BackingField : def:SocketId
+
+TYPE Epic.OnlineServices.P2P.CloseConnectionsOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_SocketId : IntPtr
+
+TYPE Epic.OnlineServices.P2P.ConnectionClosedReason  : System.Enum
+    field value__ : Int32
+    field Unknown : def:ConnectionClosedReason
+    field ClosedByLocalUser : def:ConnectionClosedReason
+    field ClosedByPeer : def:ConnectionClosedReason
+    field TimedOut : def:ConnectionClosedReason
+    field TooManyConnections : def:ConnectionClosedReason
+    field InvalidMessage : def:ConnectionClosedReason
+    field InvalidData : def:ConnectionClosedReason
+    field ConnectionFailed : def:ConnectionClosedReason
+    field ConnectionClosed : def:ConnectionClosedReason
+    field NegotiationFailed : def:ConnectionClosedReason
+    field UnexpectedError : def:ConnectionClosedReason
+
+TYPE Epic.OnlineServices.P2P.GetNATTypeOptions  : System.Object
+
+TYPE Epic.OnlineServices.P2P.GetNATTypeOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.P2P.GetNextReceivedPacketSizeOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <RequestedChannel>k__BackingField : Byte
+
+TYPE Epic.OnlineServices.P2P.GetNextReceivedPacketSizeOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_RequestedChannel : Byte
+
+TYPE Epic.OnlineServices.P2P.NATType  : System.Enum
+    field value__ : Int32
+    field Unknown : def:NATType
+    field Open : def:NATType
+    field Moderate : def:NATType
+    field Strict : def:NATType
+
+TYPE Epic.OnlineServices.P2P.OnIncomingConnectionRequestCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.P2P.OnIncomingConnectionRequestCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.P2P.OnIncomingConnectionRequestInfo  : System.Object
+    field <ClientData>k__BackingField : Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <RemoteUserId>k__BackingField : def:ProductUserId
+    field <SocketId>k__BackingField : def:SocketId
+
+TYPE Epic.OnlineServices.P2P.OnIncomingConnectionRequestInfoInternal  : System.ValueType
+    field m_ClientData : IntPtr
+    field m_LocalUserId : IntPtr
+    field m_RemoteUserId : IntPtr
+    field m_SocketId : IntPtr
+
+TYPE Epic.OnlineServices.P2P.OnQueryNATTypeCompleteCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.P2P.OnQueryNATTypeCompleteCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.P2P.OnQueryNATTypeCompleteInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <NATType>k__BackingField : def:NATType
+
+TYPE Epic.OnlineServices.P2P.OnQueryNATTypeCompleteInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_NATType : def:NATType
+
+TYPE Epic.OnlineServices.P2P.OnRemoteConnectionClosedCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.P2P.OnRemoteConnectionClosedCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.P2P.OnRemoteConnectionClosedInfo  : System.Object
+    field <ClientData>k__BackingField : Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <RemoteUserId>k__BackingField : def:ProductUserId
+    field <SocketId>k__BackingField : def:SocketId
+    field <Reason>k__BackingField : def:ConnectionClosedReason
+
+TYPE Epic.OnlineServices.P2P.OnRemoteConnectionClosedInfoInternal  : System.ValueType
+    field m_ClientData : IntPtr
+    field m_LocalUserId : IntPtr
+    field m_RemoteUserId : IntPtr
+    field m_SocketId : IntPtr
+    field m_Reason : def:ConnectionClosedReason
+
+TYPE Epic.OnlineServices.P2P.P2PInterface  : Epic.OnlineServices.Handle
+    public SendPacket(options:def:SendPacketOptions)
+    public AddNotifyPeerConnectionRequest(options:def:AddNotifyPeerConnectionRequestOptions, clientData:Object, connectionRequestHandler:def:OnIncomingConnectionRequestCallback)
+    public RemoveNotifyPeerConnectionRequest(notificationId:UInt64)
+    public AddNotifyPeerConnectionClosed(options:def:AddNotifyPeerConnectionClosedOptions, clientData:Object, connectionClosedHandler:def:OnRemoteConnectionClosedCallback)
+    public RemoveNotifyPeerConnectionClosed(notificationId:UInt64)
+    public AcceptConnection(options:def:AcceptConnectionOptions)
+    public CloseConnection(options:def:CloseConnectionOptions)
+    public CloseConnections(options:def:CloseConnectionsOptions)
+    internal static OnRemoteConnectionClosed(address:IntPtr)
+    internal static OnIncomingConnectionRequest(address:IntPtr)
+    private static EOS_P2P_CloseConnections(handle:IntPtr, options:ref def:CloseConnectionsOptionsInternal)
+    private static EOS_P2P_CloseConnection(handle:IntPtr, options:ref def:CloseConnectionOptionsInternal)
+    private static EOS_P2P_AcceptConnection(handle:IntPtr, options:ref def:AcceptConnectionOptionsInternal)
+    private static EOS_P2P_RemoveNotifyPeerConnectionClosed(handle:IntPtr, notificationId:UInt64)
+    private static EOS_P2P_AddNotifyPeerConnectionClosed(handle:IntPtr, options:ref def:AddNotifyPeerConnectionClosedOptionsInternal, clientData:IntPtr, connectionClosedHandler:def:OnRemoteConnectionClosedCallbackInternal)
+    private static EOS_P2P_RemoveNotifyPeerConnectionRequest(handle:IntPtr, notificationId:UInt64)
+    private static EOS_P2P_AddNotifyPeerConnectionRequest(handle:IntPtr, options:ref def:AddNotifyPeerConnectionRequestOptionsInternal, clientData:IntPtr, connectionRequestHandler:def:OnIncomingConnectionRequestCallbackInternal)
+    private static EOS_P2P_SendPacket(handle:IntPtr, options:ref def:SendPacketOptionsInternal)
+
+TYPE Epic.OnlineServices.P2P.QueryNATTypeOptions  : System.Object
+
+TYPE Epic.OnlineServices.P2P.QueryNATTypeOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.P2P.ReceivePacketOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <MaxDataSizeBytes>k__BackingField : UInt32
+    field <RequestedChannel>k__BackingField : Byte
+
+TYPE Epic.OnlineServices.P2P.ReceivePacketOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_MaxDataSizeBytes : UInt32
+    field m_RequestedChannel : Byte
+
+TYPE Epic.OnlineServices.P2P.SendPacketOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <RemoteUserId>k__BackingField : def:ProductUserId
+    field <SocketId>k__BackingField : def:SocketId
+    field <Channel>k__BackingField : Byte
+    field <Data>k__BackingField : Byte[]
+    field <AllowDelayedDelivery>k__BackingField : Boolean
+
+TYPE Epic.OnlineServices.P2P.SendPacketOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_RemoteUserId : IntPtr
+    field m_SocketId : IntPtr
+    field m_Channel : Byte
+    field m_DataLengthBytes : UInt32
+    field m_Data : IntPtr
+    field m_AllowDelayedDelivery : Int32
+
+TYPE Epic.OnlineServices.P2P.SocketId  : System.Object
+    field <SocketName>k__BackingField : String
+
+TYPE Epic.OnlineServices.P2P.SocketIdInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SocketName : Byte[]
+
+TYPE Epic.OnlineServices.Sessions.ActiveSession  : Epic.OnlineServices.Handle
+
+TYPE Epic.OnlineServices.Sessions.ActiveSessionCopyInfoOptions  : System.Object
+
+TYPE Epic.OnlineServices.Sessions.ActiveSessionCopyInfoOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Sessions.ActiveSessionGetRegisteredPlayerByIndexOptions  : System.Object
+    field <PlayerIndex>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Sessions.ActiveSessionGetRegisteredPlayerByIndexOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_PlayerIndex : UInt32
+
+TYPE Epic.OnlineServices.Sessions.ActiveSessionGetRegisteredPlayerCountOptions  : System.Object
+
+TYPE Epic.OnlineServices.Sessions.ActiveSessionGetRegisteredPlayerCountOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Sessions.ActiveSessionInfo  : System.Object
+    field <SessionName>k__BackingField : String
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <State>k__BackingField : def:OnlineSessionState
+    field <SessionDetails>k__BackingField : def:SessionDetailsInfo
+
+TYPE Epic.OnlineServices.Sessions.ActiveSessionInfoInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+    field m_LocalUserId : IntPtr
+    field m_State : def:OnlineSessionState
+    field m_SessionDetails : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.AddNotifySessionInviteAcceptedOptions  : System.Object
+
+TYPE Epic.OnlineServices.Sessions.AddNotifySessionInviteAcceptedOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Sessions.AddNotifySessionInviteReceivedOptions  : System.Object
+
+TYPE Epic.OnlineServices.Sessions.AddNotifySessionInviteReceivedOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Sessions.AttributeData  : System.Object
+    field <Key>k__BackingField : String
+    field <Value>k__BackingField : IntPtr
+    field <ValueType>k__BackingField : def:AttributeType
+
+TYPE Epic.OnlineServices.Sessions.AttributeDataInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Key : String
+    field m_Value : IntPtr
+    field m_ValueType : def:AttributeType
+
+TYPE Epic.OnlineServices.Sessions.CopyActiveSessionHandleOptions  : System.Object
+    field <SessionName>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.CopyActiveSessionHandleOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+
+TYPE Epic.OnlineServices.Sessions.CopySessionHandleByInviteIdOptions  : System.Object
+    field <InviteId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.CopySessionHandleByInviteIdOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_InviteId : String
+
+TYPE Epic.OnlineServices.Sessions.CopySessionHandleForPresenceOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Sessions.CopySessionHandleForPresenceOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.CopySessionInfoOptions  : System.Object
+    field <SessionName>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.CopySessionInfoOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+
+TYPE Epic.OnlineServices.Sessions.CreateSessionModificationOptions  : System.Object
+    field <SessionName>k__BackingField : String
+    field <BucketId>k__BackingField : String
+    field <MaxPlayers>k__BackingField : UInt32
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <PresenceEnabled>k__BackingField : Boolean
+
+TYPE Epic.OnlineServices.Sessions.CreateSessionModificationOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+    field m_BucketId : String
+    field m_MaxPlayers : UInt32
+    field m_LocalUserId : IntPtr
+    field m_PresenceEnabled : Int32
+
+TYPE Epic.OnlineServices.Sessions.CreateSessionSearchOptions  : System.Object
+    field <MaxSearchResults>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Sessions.CreateSessionSearchOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_MaxSearchResults : UInt32
+
+TYPE Epic.OnlineServices.Sessions.DestroySessionCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+
+TYPE Epic.OnlineServices.Sessions.DestroySessionCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.DestroySessionOptions  : System.Object
+    field <SessionName>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.DestroySessionOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+
+TYPE Epic.OnlineServices.Sessions.DumpSessionStateOptions  : System.Object
+    field <SessionName>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.DumpSessionStateOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+
+TYPE Epic.OnlineServices.Sessions.EndSessionCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+
+TYPE Epic.OnlineServices.Sessions.EndSessionCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.EndSessionOptions  : System.Object
+    field <SessionName>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.EndSessionOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+
+TYPE Epic.OnlineServices.Sessions.IsUserInSessionOptions  : System.Object
+    field <SessionName>k__BackingField : String
+    field <TargetUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Sessions.IsUserInSessionOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+    field m_TargetUserId : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.JoinSessionCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+
+TYPE Epic.OnlineServices.Sessions.JoinSessionCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.JoinSessionOptions  : System.Object
+    field <SessionName>k__BackingField : String
+    field <SessionHandle>k__BackingField : def:SessionDetails
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <PresenceEnabled>k__BackingField : Boolean
+
+TYPE Epic.OnlineServices.Sessions.JoinSessionOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+    field m_SessionHandle : IntPtr
+    field m_LocalUserId : IntPtr
+    field m_PresenceEnabled : Int32
+
+TYPE Epic.OnlineServices.Sessions.OnDestroySessionCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnDestroySessionCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnEndSessionCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnEndSessionCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnJoinSessionCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnJoinSessionCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnRegisterPlayersCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnRegisterPlayersCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnRejectInviteCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnRejectInviteCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnSendInviteCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnSendInviteCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnSessionInviteAcceptedCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnSessionInviteAcceptedCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnSessionInviteReceivedCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnSessionInviteReceivedCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnStartSessionCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnStartSessionCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnUnregisterPlayersCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnUnregisterPlayersCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnUpdateSessionCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnUpdateSessionCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.OnlineSessionPermissionLevel  : System.Enum
+    field value__ : Int32
+    field PublicAdvertised : def:OnlineSessionPermissionLevel
+    field JoinViaPresence : def:OnlineSessionPermissionLevel
+    field InviteOnly : def:OnlineSessionPermissionLevel
+
+TYPE Epic.OnlineServices.Sessions.OnlineSessionState  : System.Enum
+    field value__ : Int32
+    field NoSession : def:OnlineSessionState
+    field Creating : def:OnlineSessionState
+    field Pending : def:OnlineSessionState
+    field Starting : def:OnlineSessionState
+    field InProgress : def:OnlineSessionState
+    field Ending : def:OnlineSessionState
+    field Ended : def:OnlineSessionState
+    field Destroying : def:OnlineSessionState
+
+TYPE Epic.OnlineServices.Sessions.RegisterPlayersCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+
+TYPE Epic.OnlineServices.Sessions.RegisterPlayersCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.RegisterPlayersOptions  : System.Object
+    field <SessionName>k__BackingField : String
+    field <PlayersToRegister>k__BackingField : def:ProductUserId[]
+
+TYPE Epic.OnlineServices.Sessions.RegisterPlayersOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+    field m_PlayersToRegister : IntPtr
+    field m_PlayersToRegisterCount : UInt32
+
+TYPE Epic.OnlineServices.Sessions.RejectInviteCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+
+TYPE Epic.OnlineServices.Sessions.RejectInviteCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.RejectInviteOptions  : System.Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <InviteId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.RejectInviteOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_LocalUserId : IntPtr
+    field m_InviteId : String
+
+TYPE Epic.OnlineServices.Sessions.SendInviteCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+
+TYPE Epic.OnlineServices.Sessions.SendInviteCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.SendInviteOptions  : System.Object
+    field <SessionName>k__BackingField : String
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <TargetUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Sessions.SendInviteOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+    field m_LocalUserId : IntPtr
+    field m_TargetUserId : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.SessionAttributeAdvertisementType  : System.Enum
+    field value__ : Int32
+    field DontAdvertise : def:SessionAttributeAdvertisementType
+    field Advertise : def:SessionAttributeAdvertisementType
+
+TYPE Epic.OnlineServices.Sessions.SessionDetails  : Epic.OnlineServices.Handle
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsAttribute  : System.Object
+    field <Data>k__BackingField : def:AttributeData
+    field <AdvertisementType>k__BackingField : def:SessionAttributeAdvertisementType
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsAttributeInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Data : IntPtr
+    field m_AdvertisementType : def:SessionAttributeAdvertisementType
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsCopyInfoOptions  : System.Object
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsCopyInfoOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsCopySessionAttributeByIndexOptions  : System.Object
+    field <AttrIndex>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsCopySessionAttributeByIndexOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_AttrIndex : UInt32
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsCopySessionAttributeByKeyOptions  : System.Object
+    field <AttrKey>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsCopySessionAttributeByKeyOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_AttrKey : String
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsGetSessionAttributeCountOptions  : System.Object
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsGetSessionAttributeCountOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsInfo  : System.Object
+    public get_NumOpenPublicConnections()
+    public set_NumOpenPublicConnections(value:UInt32)
+    field <SessionId>k__BackingField : String
+    field <HostAddress>k__BackingField : String
+    field <NumOpenPublicConnections>k__BackingField : UInt32
+    field <Settings>k__BackingField : def:SessionDetailsSettings
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsInfoInternal  : System.ValueType
+    public get_NumOpenPublicConnections()
+    public set_NumOpenPublicConnections(value:UInt32)
+    field m_ApiVersion : Int32
+    field m_SessionId : String
+    field m_HostAddress : String
+    field m_NumOpenPublicConnections : UInt32
+    field m_Settings : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsSettings  : System.Object
+    public get_NumPublicConnections()
+    public set_NumPublicConnections(value:UInt32)
+    public get_AllowJoinInProgress()
+    public set_AllowJoinInProgress(value:Boolean)
+    field <BucketId>k__BackingField : String
+    field <NumPublicConnections>k__BackingField : UInt32
+    field <AllowJoinInProgress>k__BackingField : Boolean
+    field <PermissionLevel>k__BackingField : def:OnlineSessionPermissionLevel
+    field <InvitesAllowed>k__BackingField : Boolean
+
+TYPE Epic.OnlineServices.Sessions.SessionDetailsSettingsInternal  : System.ValueType
+    public get_NumPublicConnections()
+    public set_NumPublicConnections(value:UInt32)
+    public get_AllowJoinInProgress()
+    public set_AllowJoinInProgress(value:Boolean)
+    field m_ApiVersion : Int32
+    field m_BucketId : String
+    field m_NumPublicConnections : UInt32
+    field m_AllowJoinInProgress : Int32
+    field m_PermissionLevel : def:OnlineSessionPermissionLevel
+    field m_InvitesAllowed : Int32
+
+TYPE Epic.OnlineServices.Sessions.SessionInviteAcceptedCallbackInfo  : System.Object
+    field <ClientData>k__BackingField : Object
+    field <SessionId>k__BackingField : String
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <TargetUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Sessions.SessionInviteAcceptedCallbackInfoInternal  : System.ValueType
+    field m_ClientData : IntPtr
+    field m_SessionId : String
+    field m_LocalUserId : IntPtr
+    field m_TargetUserId : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.SessionInviteReceivedCallbackInfo  : System.Object
+    field <ClientData>k__BackingField : Object
+    field <LocalUserId>k__BackingField : def:ProductUserId
+    field <TargetUserId>k__BackingField : def:ProductUserId
+    field <InviteId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.SessionInviteReceivedCallbackInfoInternal  : System.ValueType
+    field m_ClientData : IntPtr
+    field m_LocalUserId : IntPtr
+    field m_TargetUserId : IntPtr
+    field m_InviteId : String
+
+TYPE Epic.OnlineServices.Sessions.SessionModification  : Epic.OnlineServices.Handle
+    public SetJoinInProgressAllowed(options:def:SessionModificationSetJoinInProgressAllowedOptions)
+    private static EOS_SessionModification_SetJoinInProgressAllowed(handle:IntPtr, options:ref def:SessionModificationSetJoinInProgressAllowedOptionsInternal)
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationAddAttributeOptions  : System.Object
+    field <SessionAttribute>k__BackingField : def:AttributeData
+    field <AdvertisementType>k__BackingField : def:SessionAttributeAdvertisementType
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationAddAttributeOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionAttribute : IntPtr
+    field m_AdvertisementType : def:SessionAttributeAdvertisementType
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationRemoveAttributeOptions  : System.Object
+    field <Key>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationRemoveAttributeOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Key : String
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationSetBucketIdOptions  : System.Object
+    field <BucketId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationSetBucketIdOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_BucketId : String
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationSetHostAddressOptions  : System.Object
+    field <HostAddress>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationSetHostAddressOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_HostAddress : String
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationSetInvitesAllowedOptions  : System.Object
+    field <InvitesAllowed>k__BackingField : Boolean
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationSetInvitesAllowedOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_InvitesAllowed : Int32
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationSetJoinInProgressAllowedOptions  : System.Object
+    public get_AllowJoinInProgress()
+    public set_AllowJoinInProgress(value:Boolean)
+    field <AllowJoinInProgress>k__BackingField : Boolean
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationSetJoinInProgressAllowedOptionsInternal  : System.ValueType
+    public get_AllowJoinInProgress()
+    public set_AllowJoinInProgress(value:Boolean)
+    field m_ApiVersion : Int32
+    field m_AllowJoinInProgress : Int32
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationSetMaxPlayersOptions  : System.Object
+    field <MaxPlayers>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationSetMaxPlayersOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_MaxPlayers : UInt32
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationSetPermissionLevelOptions  : System.Object
+    field <PermissionLevel>k__BackingField : def:OnlineSessionPermissionLevel
+
+TYPE Epic.OnlineServices.Sessions.SessionModificationSetPermissionLevelOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_PermissionLevel : def:OnlineSessionPermissionLevel
+
+TYPE Epic.OnlineServices.Sessions.SessionSearch  : Epic.OnlineServices.Handle
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchCopySearchResultByIndexOptions  : System.Object
+    field <SessionIndex>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchCopySearchResultByIndexOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionIndex : UInt32
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchFindCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchFindCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchFindOptions  : System.Object
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchFindOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchGetSearchResultCountOptions  : System.Object
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchGetSearchResultCountOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchOnFindCallbackInternal  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchOnFindCallback  : System.MulticastDelegate
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchRemoveParameterOptions  : System.Object
+    field <Key>k__BackingField : String
+    field <ComparisonOp>k__BackingField : def:ComparisonOp
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchRemoveParameterOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Key : String
+    field m_ComparisonOp : def:ComparisonOp
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchSetMaxResultsOptions  : System.Object
+    field <MaxSearchResults>k__BackingField : UInt32
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchSetMaxResultsOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_MaxSearchResults : UInt32
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchSetParameterOptions  : System.Object
+    field <Parameter>k__BackingField : def:AttributeData
+    field <ComparisonOp>k__BackingField : def:ComparisonOp
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchSetParameterOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_Parameter : IntPtr
+    field m_ComparisonOp : def:ComparisonOp
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchSetSessionIdOptions  : System.Object
+    field <SessionId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchSetSessionIdOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionId : String
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchSetTargetUserIdOptions  : System.Object
+    field <TargetUserId>k__BackingField : def:ProductUserId
+
+TYPE Epic.OnlineServices.Sessions.SessionSearchSetTargetUserIdOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_TargetUserId : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.SessionsInterface  : Epic.OnlineServices.Handle
+    public JoinSession(options:def:JoinSessionOptions, clientData:Object, completionDelegate:def:OnJoinSessionCallback)
+    public SendInvite(options:def:SendInviteOptions, clientData:Object, completionDelegate:def:OnSendInviteCallback)
+    internal static OnSendInvite(address:IntPtr)
+    internal static OnJoinSession(address:IntPtr)
+    private static EOS_Sessions_SendInvite(handle:IntPtr, options:ref def:SendInviteOptionsInternal, clientData:IntPtr, completionDelegate:def:OnSendInviteCallbackInternal)
+    private static EOS_Sessions_JoinSession(handle:IntPtr, options:ref def:JoinSessionOptionsInternal, clientData:IntPtr, completionDelegate:def:OnJoinSessionCallbackInternal)
+
+TYPE Epic.OnlineServices.Sessions.StartSessionCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+
+TYPE Epic.OnlineServices.Sessions.StartSessionCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.StartSessionOptions  : System.Object
+    field <SessionName>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.StartSessionOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+
+TYPE Epic.OnlineServices.Sessions.UnregisterPlayersCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+
+TYPE Epic.OnlineServices.Sessions.UnregisterPlayersCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+
+TYPE Epic.OnlineServices.Sessions.UnregisterPlayersOptions  : System.Object
+    field <SessionName>k__BackingField : String
+    field <PlayersToUnregister>k__BackingField : def:ProductUserId[]
+
+TYPE Epic.OnlineServices.Sessions.UnregisterPlayersOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+    field m_PlayersToUnregister : IntPtr
+    field m_PlayersToUnregisterCount : UInt32
+
+TYPE Epic.OnlineServices.Sessions.UpdateSessionCallbackInfo  : System.Object
+    field <ResultCode>k__BackingField : def:Result
+    field <ClientData>k__BackingField : Object
+    field <SessionName>k__BackingField : String
+    field <SessionId>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.UpdateSessionCallbackInfoInternal  : System.ValueType
+    field m_ResultCode : def:Result
+    field m_ClientData : IntPtr
+    field m_SessionName : String
+    field m_SessionId : String
+
+TYPE Epic.OnlineServices.Sessions.UpdateSessionModificationOptions  : System.Object
+    field <SessionName>k__BackingField : String
+
+TYPE Epic.OnlineServices.Sessions.UpdateSessionModificationOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionName : String
+
+TYPE Epic.OnlineServices.Sessions.UpdateSessionOptions  : System.Object
+    field <SessionModificationHandle>k__BackingField : def:SessionModification
+
+TYPE Epic.OnlineServices.Sessions.UpdateSessionOptionsInternal  : System.ValueType
+    field m_ApiVersion : Int32
+    field m_SessionModificationHandle : IntPtr
+
+TYPE PS4Session  : UnityEngine.MonoBehaviour
+
+TYPE SessionType  : System.Enum
+    field value__ : Int32
+    field SESSION_TYPE_PUBLIC : def:SessionType
+    field SESSION_TYPE_PRIVATE : def:SessionType
+
+TYPE PlatformNetworkStatus  : System.Enum
+    field value__ : Int32
+    field Unknown : def:PlatformNetworkStatus
+    field Disconnected : def:PlatformNetworkStatus
+    field Connected : def:PlatformNetworkStatus
+
+TYPE OnNetworkEvent  : System.MulticastDelegate
+
+TYPE OnReadyToConnect  : System.MulticastDelegate
+
+TYPE ControllerDisconnectionInfo  : System.Object
+    field DialogBox : def:T17DialogBox
+    field RewiredPlayerIndex : Int32
+    field DisconnectedControllerType : Rewired.ControllerType
+    field ControllerID : Int32
+    field AttachedGamer : def:Gamer
+    field playerMapsSnapshot : def:PlayerMapsSnapshot
+
+TYPE LobbyData  : System.Object
+    field MAXPLAYERS : Int32
+    field m_MemberCount : Int32
+    field m_Members : def:MemberData[]
+
+TYPE SteamMatchmaking  : UnityEngine.MonoBehaviour
+    public OnJoinedSession(photonRoom:String, sessionType:def:SessionType, isMaster:Boolean, invitesEnabled:Boolean, configType:def:ConfigType)
+    public JoinPlatformLobby()
+    public SendInvite(OnlineID:String)
+    private OnLobbyCreated(pCallback:Steamworks.LobbyCreated_t, bFailure:Boolean)
+    private OnLobbyEnter(pCallback:Steamworks.LobbyEnter_t)
+    private OnLobbyEnter(pCallback:Steamworks.LobbyEnter_t, bFailure:Boolean)
+    private OnLobbyDataUpdate(pCallback:Steamworks.LobbyDataUpdate_t)
+    private OnLobbyMatch(pCallback:Steamworks.LobbyMatchList_t, bFailure:Boolean)
+    private OnLobbyKicked(pCallback:Steamworks.LobbyKicked_t)
+    private OnLobbyChatUpdate(pCallback:Steamworks.LobbyChatUpdate_t)
+    private OnLobbyInvite(pCallback:Steamworks.LobbyInvite_t)
+    private OnLobbyJoinRequested(pCallback:Steamworks.GameLobbyJoinRequested_t)
+    private OnRichPresenceJoinRequested(pCallback:Steamworks.GameRichPresenceJoinRequested_t)
+    public CreatePlatformLobbyForJoinedSession()
+    field LOBBYDATAKEY_PHOTON_ROOM : String
+    field m_CurrentLobbyData : def:LobbyData
+    field m_AspiringLobbyId : Steamworks.CSteamID
+    field m_LobbyEnteredCallback : Steamworks.Callback`1<Steamworks.LobbyEnter_t>
+    field m_LobbyDataUpdateCallback : Steamworks.Callback`1<Steamworks.LobbyDataUpdate_t>
+    field m_LobbyKickedCallback : Steamworks.Callback`1<Steamworks.LobbyKicked_t>
+    field m_LobbyUpdateCallback : Steamworks.Callback`1<Steamworks.LobbyChatUpdate_t>
+    field m_LobbyInviteCallback : Steamworks.Callback`1<Steamworks.LobbyInvite_t>
+    field m_LobbyJoinRequestedCallback : Steamworks.Callback`1<Steamworks.GameLobbyJoinRequested_t>
+    field m_RichPresenceJoinRequested : Steamworks.Callback`1<Steamworks.GameRichPresenceJoinRequested_t>
+    field m_LobbyCreatedResult : Steamworks.CallResult`1<Steamworks.LobbyCreated_t>
+    field m_LobbyEnterResult : Steamworks.CallResult`1<Steamworks.LobbyEnter_t>
+    field m_LobbyMatchResult : Steamworks.CallResult`1<Steamworks.LobbyMatchList_t>
+    field m_CheckedForBootInvite : Boolean
+    field m_PendingLobbyInvite : Steamworks.CSteamID
+    field m_bIsJoiningSessionAsMaster : Boolean
+    field m_CrossplayLobbyManager : def:CrossplayLobbyManager
+
+TYPE LobbyData  : System.Object
+    public SetToJoining(photonRoom:String, sessionType:def:SessionType, isMaster:Boolean, invitesEnabled:Boolean)
+    public SetToJoining(photonRoom:String, sessionType:def:SessionType, isMaster:Boolean, invitesEnabled:Boolean, lobbyId:Steamworks.CSteamID)
+    public SetToJoined(lobbyId:Steamworks.CSteamID)
+    public get_photonRoom()
+    public set_photonRoom(value:String)
+    field m_JoinedStatus : def:Status
+    field m_PhotonRoom : String
+    field m_IsMaster : Boolean
+    field m_SessionType : def:SessionType
+    field m_InvitesEnabled : Boolean
+    field m_LobbyId : Steamworks.CSteamID
+    field m_FriendToJoinID : Steamworks.CSteamID
+
+TYPE ConnectionData  : System.Object
+    field ID : Int32
+    field ConnectionCost : Single
+
+TYPE RoomLabel  : System.Enum
+    field value__ : Int32
+    field None : def:RoomLabel
+    field A : def:RoomLabel
+    field B : def:RoomLabel
+    field C : def:RoomLabel
+    field D : def:RoomLabel
+    field E : def:RoomLabel
+    field F : def:RoomLabel
+    field G : def:RoomLabel
+    field H : def:RoomLabel
+    field I : def:RoomLabel
+    field J : def:RoomLabel
+    field K : def:RoomLabel
+    field L : def:RoomLabel
+    field M : def:RoomLabel
+    field N : def:RoomLabel
+    field O : def:RoomLabel
+    field P : def:RoomLabel
+    field Q : def:RoomLabel
+    field R : def:RoomLabel
+    field S : def:RoomLabel
+    field T : def:RoomLabel
+    field U : def:RoomLabel
+    field V : def:RoomLabel
+    field W : def:RoomLabel
+    field X : def:RoomLabel
+    field Y : def:RoomLabel
+    field Z : def:RoomLabel
+    field COUNT : def:RoomLabel
+
+TYPE RoomBlob  : T17MonoBehaviour
+    public GetCharactersInRoom()
+    public EnterRoom(character:def:Character)
+    public ExitRoom(character:def:Character)
+    public GetRandomPositionInRoom(role:def:CharacterRole, position:ref UnityEngine.Vector3)
+    public ValidateRoomObjectLists()
+    public GetRoomBlobData()
+    public AutoSetupRoom(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers)
+    public SetupGuardRoom(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers)
+    public SetupGuardRoomZone(zone:ref def:Zone)
+    public SetupInfirmaryStockRoom(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers)
+    public SetupInfirmaryStockRoomZone(zone:ref def:Zone)
+    public SetRoomLocationWithRoomUtility(roomUtility:ref def:RoomUtility, setToLocation:def:eLocation)
+    public SetRoomLocation(setToLocation:def:eLocation)
+    private SetRoomLocationFromMap(roomDataMap:ref def:LocationRoomBlobMap, setToLocation:def:eLocation)
+    public FindAllObjectsInRoom()
+    public FindAllValidToiletPositionsInRoom()
+    public AutoPositionRoom()
+    field location : def:eLocation
+    field m_subLocation : def:RoomSubIdentity_Location
+    field m_subRules : def:RoomSubIdentity_Rules
+    field m_FloorMaterial : def:Player_Footsteps
+    field m_ID : Int32
+    field colour : UnityEngine.Color
+    field m_RoomAffinity : def:RoomAffinity
+    field m_RoomAffinityGuard : def:RoomAffinity
+    field m_RoomAffinitySupport : def:RoomAffinity
+    field m_InmateSafeSpace : Boolean
+    field m_GuardSafeSpace : Boolean
+    field m_SupportSafeSpace : Boolean
+    field m_AllowSniping : Boolean
+    field m_RoomLabel : def:RoomLabel
+    field m_bDisplayMapIcon : Boolean
+    field m_bPrevDisplayMapIcon : Boolean
+    field m_MapIcon : UnityEngine.Sprite
+    field m_MapIconToolTipTag : String
+    field m_CharactersInRoom : System.Collections.Generic.HashSet`1<def:Character>
+    field m_InmateRoomObjects : System.Collections.Generic.List`1<def:InteractiveObject>
+    field m_GuardRoomObjects : System.Collections.Generic.List`1<def:InteractiveObject>
+    field m_Waypoints : System.Collections.Generic.List`1<def:RoomWaypoint>
+    field m_CarryObjectInteractions : System.Collections.Generic.List`1<def:CarryObjectInteraction>
+    field position : UnityEngine.Vector3
+    field m_bManualPosition : Boolean
+    field m_bManualBuilderPosition : Boolean
+    field m_ManualBuilderArrowPosition : UnityEngine.Vector3
+    field m_ARoomConnections : System.Collections.Generic.List`1<def:RoomBlob>
+    field m_AVisited : Boolean
+    field m_APathID : UInt16
+    field m_ACostSoFar : Single
+    field m_FreeWaypoints : System.Collections.Generic.List`1<def:RoomWaypoint>
+    field m_TakenWaypoints : System.Collections.Generic.Dictionary`2<def:Character,def:RoomWaypoint>
+    field m_BlobData : def:RoomBlobData
+    field m_RoomFloor : def:RoomFloor
+    field m_fWalkableNodesPerRoom : Single
+    field m_TempRoomPositions : System.Collections.Generic.List`1<UnityEngine.Vector3>
+    field m_FirstRoomTiles : System.Collections.Generic.List`1<UnityEngine.Vector3>
+    field m_SomeRoomPosition : UnityEngine.Vector3
+    field m_ScrollPosition : UnityEngine.Vector2
+    field m_RoomPositionsChanged : Boolean
+    field m_bRoomObjectsFound : Boolean
+    field m_RoomObjects : System.Collections.Generic.List`1<UnityEngine.GameObject>
+    field m_iInmateSafeSpaceStartIndex : Int32
+    field m_iInmateSafeSpaceEndIndex : Int32
+    field m_iGuardSafeSpaceStartIndex : Int32
+    field m_iGuardSafeSpaceEndIndex : Int32
+    field m_iSupportSafeSpaceStartIndex : Int32
+    field m_iSupportSafeSpaceEndIndex : Int32
+
+TYPE RoomAffinity  : System.Enum
+    field value__ : Int32
+    field SuperPopular : def:RoomAffinity
+    field Interesting : def:RoomAffinity
+    field Meh : def:RoomAffinity
+    field Dull : def:RoomAffinity
+    field UtterlyBoring : def:RoomAffinity
+
+TYPE RoomSubIdentity_Location  : System.Enum
+    field value__ : Int32
+    field Indoors : def:RoomSubIdentity_Location
+    field Outdoors : def:RoomSubIdentity_Location
+
+TYPE RoomSubIdentity_Rules  : System.Enum
+    field value__ : Int32
+    field Inbounds : def:RoomSubIdentity_Rules
+    field OffLimits : def:RoomSubIdentity_Rules
+
+TYPE RoomBlobData  : T17MonoBehaviour
+    public GetRoomSpecificObjects()
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field m_RoomSpecificObjects : System.Collections.Generic.List`1<def:InteractiveObject>
+
+TYPE RoomBlob_Cell  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field c_CellSubKey : Int32
+    field m_SpawnPoints : System.Collections.Generic.List`1<def:SpawnPoint>
+    field m_Door : def:Door
+
+TYPE RoomBlob_ContrabandRoom  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field m_Desk : def:InteractiveObject
+
+TYPE RoomBlob_ControlRoom  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field Computer : def:InteractiveObject
+
+TYPE RoomBlob_CrowdSeating  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+
+TYPE RoomBlob_GuardQuarters  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field m_Crates : System.Collections.Generic.List`1<def:InteractiveObject>
+
+TYPE RoomBlob_Gym  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field GymEquipment : System.Collections.Generic.List`1<def:InteractiveObject>
+
+TYPE RoomBlob_Infirmary  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field m_MedicBeds : System.Collections.Generic.List`1<def:InteractiveObject>
+    field m_Medics : System.Collections.Generic.List`1<def:AICharacter>
+
+TYPE RoomBlob_JobOffice  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+
+TYPE RoomBlob_JobRoom  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field c_JobRoomSubKey : Int32
+    field m_JobType : def:JobType
+    field m_Door : def:Door
+    field m_Dispensers : System.Collections.Generic.List`1<def:InteractiveObject>
+    field m_Processors : System.Collections.Generic.List`1<def:InteractiveObject>
+    field m_Collectors : System.Collections.Generic.List`1<def:InteractiveObject>
+    field m_CustomerWaitObject : def:InteractiveObject
+    field m_CustomerWaitPosition : UnityEngine.GameObject
+    field m_CustomerPatronType : def:PatronTypes
+    field m_CustomerServicePointLinks : System.Collections.Generic.List`1<def:CustomerServicePointLinker>
+    field m_CustomerIdleActiveRooms : System.Collections.Generic.List`1<def:RoomBlob>
+    field m_CustomerNotActiveRoutinePosition : UnityEngine.GameObject
+    field m_BespokeJobObjects : System.Collections.Generic.List`1<UnityEngine.GameObject>
+    field m_JobTaunters : System.Collections.Generic.List`1<def:FakeCharacter>
+    field m_TutorialBoard : def:JobTutorialBoardInteraction
+    field m_JobBehaviour : def:BehaviourTree
+
+TYPE RoomBlob_Kennel  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field m_Bed : def:InteractiveObject
+    field m_bHandedOutPrimary : Boolean
+    field m_SecondaryBeds : System.Collections.Generic.List`1<def:InteractiveObject>
+    field m_NextSecondaryIndex : Int32
+
+TYPE RoomBlob_MealHall  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field Chairs : System.Collections.Generic.List`1<def:InteractiveObject>
+    field Tray : def:InteractiveObject
+
+TYPE RoomBlob_RollCall  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+
+TYPE RoomBlob_ShowTime  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field m_PerformanceInteractions : System.Collections.Generic.List`1<def:InteractiveObject>
+
+TYPE RoomBlob_Shower  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field Showers : System.Collections.Generic.List`1<def:InteractiveObject>
+
+TYPE RoomBlob_Solitary  : RoomBlobData
+    public AutoSetupRoomBlob(iLevelEditorRoomNumber:Int32, eLayer:def:LevelLayers, blob:ref def:RoomBlob)
+    field c_SolitarySubKey : Int32
+    field m_Door : def:Door
+    field m_Bed : def:InteractiveObject
+    field m_TaskObject : def:InteractiveObject
+    field m_CharacterInSolitary : def:Character
+
+TYPE RoomFloor  : UnityEngine.MonoBehaviour
+    public LookUpRoom(key:Int32)
+    public LookUpRoom(gridPos:UnityEngine.Vector2)
+    public LookUpRoom(x:Int32, y:Int32)
+    public LoadRooms(nextRoomID:ref Int32)
+    public GetAllRoomsOnThisFloorByLocation(location:def:eLocation)
+    public GetRoomKeys()
+    public AddRoom(roomKey:Int32, room:def:RoomBlob)
+    public RemoveRoom(roomKey:Int32)
+    public AutoChunkRoomBlob(room:def:RoomBlob, floorManager:ref def:FloorManager)
+    private CreateNewRoom(source:def:RoomBlob, iCount:ref Int32)
+    public PopulateRoomTempNodes()
+    public LoadAllInteractableObjectsForAllRooms()
+    public AutoPositionAllRooms()
+    public GenerateRoomGraph()
+    private CreateConnection(otherRoom:def:RoomBlob, room:def:RoomBlob)
+    field kFloorWidth : Int32
+    field kFloorHeight : Int32
+    field m_Rooms : System.Collections.Generic.Dictionary`2<Int32,def:RoomBlob>
+    field m_RoomTypeLookup : System.Collections.Generic.Dictionary`2<def:eLocation,System.Collections.Generic.List`1<def:RoomBlob>>
+    field m_FloorMap : Int32[]
+    field m_FloorWidth : Int32
+    field m_FloorHeight : Int32
+    field m_FloorIndex : Int32
+    field m_AssociatedNavGraph : def:NavGraph
+    field m_TempNodesGenerated : Boolean
+    field m_bRoomsLoaded : Boolean
+    field m_bRoomHits : Boolean[]
+    field m_bMaxXSizeReached : Boolean
+    field m_bMaxYSizeReached : Boolean
+    field m_iMinXPosition : Int32
+    field m_iMinYPosition : Int32
+    field m_iMaxXPosition : Int32
+    field m_iMaxYPosition : Int32
+    field m_iCurrentWidth : Int32
+    field m_iCurrentHeight : Int32
+    field c_iRoomMaxSize : Int32
+
+TYPE RoomManager  : T17MonoBehaviour
+    public LookUpRoom(key:Int32)
+    public LookUpRoom(key:Int32, floor:def:RoomFloor)
+    public LookUpRoom(gridPos:UnityEngine.Vector2, floor:def:RoomFloor)
+    public LookUpRoom(x:Int32, y:Int32, floor:def:RoomFloor)
+    public LookUpRoom(pos:UnityEngine.Vector3)
+    public LookUpRoom(pos:UnityEngine.Vector3, floor:def:Floor)
+    public GetFirstRoomByLocation(location:def:eLocation)
+    public GetAllRoomsByLocation(location:def:eLocation)
+    public static RegisterForRoomAssignment(character:def:Character)
+    public static UnregisterForRoomAssignment(character:def:Character)
+    public SendLoadDataToClientRPC(player:def:PhotonPlayer)
+    public RPC_SetSpawnPointsForCharacters(characterViewIds:Int32[], spawnPointIds:Int32[], info:def:PhotonMessageInfo)
+    private RPC_RequestStateResponce_No_RoomManager(info:def:PhotonMessageInfo)
+    public AssignNonPlayerCharactersToRoomSpawnPoints()
+    public CreateNewRoom(floor:def:RoomFloor)
+    public DeleteRoomFromFloor(roomKey:Int32, floor:def:RoomFloor)
+    field m_Floors : System.Collections.Generic.List`1<def:RoomFloor>
+    field roomUtil : def:RoomUtility
+    field nextRoomID : Int32
+    field defaultWidth : Int32
+    field defaultHeight : Int32
+    field m_AllowBuildingBoundariesToGenerateMeshes : Boolean
+    field m_iInmateSafeSpaceStartIndex : Int32[]
+    field m_iInmateSafeSpaceEndIndex : Int32[]
+    field m_iGuardSafeSpaceStartIndex : Int32[]
+    field m_iGuardSafeSpaceEndIndex : Int32[]
+    field m_iSupportSafeSpaceStartIndex : Int32[]
+    field m_iSupportSafeSpaceEndIndex : Int32[]
+    field m_CharactersForRoomAssignment : System.Collections.Generic.List`1<def:Character>
+    field m_SpawnPointsKeyForRandom : System.Collections.Generic.List`1<Int32>
+    field m_InmateSpawnPoints : System.Collections.Generic.Dictionary`2<Int32,def:SpawnPoint>
+    field m_SpawnPointForCharacter : System.Collections.Generic.Dictionary`2<Int32,def:SpawnPoint>
+    field m_Netview : def:T17NetView
+    field contrabandDesks : System.Collections.Generic.List`1<def:ItemContainer>
+    field m_SaveData : def:SaveDataRegister
+    field m_Instance : def:RoomManager
+    field m_LoadError : String
+    field m_LoadState : def:LOADSTATE
+
+TYPE RoomMeshGenerator  : UnityEngine.MonoBehaviour
+    public static GenerateRoomMesh(roomBlob:def:RoomBlob, roomFloor:def:RoomFloor)
+    public static HasRoomGotOcclusionMesh(roomBlob:def:RoomBlob)
+    public static CanTraceBetweenTilesInRoom(roomStartPos:UnityEngine.Vector3, searchTilePos:UnityEngine.Vector3, roomFloor:def:RoomFloor)
+    field m_clockWiseSearchDirections : UnityEngine.Vector3[]
+    field m_RoomManager : def:RoomManager
+    field m_Vertices : System.Collections.Generic.List`1<UnityEngine.Vector3>
+
+TYPE RoomOcclusionMesh  : UnityEngine.MonoBehaviour
+    field m_FloorIndex : Int32
+    field m_RoomMesh : UnityEngine.Mesh
+    field m_LightOcclusionManager : def:LightOcclusionManager
+
+TYPE RoomProcessingTool  : System.Object
+    private static SetUpRoomDistanceGraph()
+    private static SetRoomGraphPosition(room:ref def:RoomBlob)
+    public static SetUpRoomMeshes(scenePath:String, forceRegenerate:Boolean)
+    field m_Astar : def:AstarPath
+    field m_DeactivatedFloors : System.Collections.Generic.List`1<UnityEngine.GameObject>
+    field m_bForRunTime : Boolean
+    field m_CurrentScenePath : String
+    field m_SetupStage : def:SetupStage
+    field m_iStartPathCounter : Int32
+    field m_fDistance : Single
+    field m_startRoom : def:RoomBlob
+    field m_endRoom : def:RoomBlob
+    field <>f__mg$cache0 : def:OnPathDelegate
+
+TYPE RoomUtility  : UnityEngine.MonoBehaviour
+    public static WorldToRoomGrid(pos:UnityEngine.Vector3, roomFloor:def:RoomFloor)
+    public static RoomGridToWorld(pos:UnityEngine.Vector3, roomFloor:def:RoomFloor)
+    public HasConnection(a:ref def:RoomBlob, b:ref def:RoomBlob)
+    public RoomAStar(a:ref def:RoomBlob, b:ref def:RoomBlob)
+    public SetConnection(a:ref def:RoomBlob, b:ref def:RoomBlob, value:Single)
+    public SerialiseConnections()
+    field m_Connections : System.Collections.Generic.Dictionary`2<Int32,Single>
+    field m_ConnectionData : System.Collections.Generic.List`1<def:ConnectionData>
+    field m_pathID : UInt16
+    field m_InmateSafeSpaces : System.Collections.Generic.List`1<UnityEngine.Vector3>
+    field m_GuardSafeSpaces : System.Collections.Generic.List`1<UnityEngine.Vector3>
+    field m_SupportSafeSpaces : System.Collections.Generic.List`1<UnityEngine.Vector3>
+    field map : System.Collections.Generic.List`1<def:LocationRoomBlobMap>
+    field m_Instance : def:RoomUtility
+
+TYPE LocationRoomBlobMap  : System.Object
+    field m_Location : def:eLocation
+    field data : UnityEngine.Object
+    field m_ShowMapIcon : Boolean
+    field m_DefaultMapIcon : UnityEngine.Sprite
+    field m_DefaultMapToolTip : String
+
+TYPE VSyncOptionItem  : ToggleOptionItem
+
+TYPE RoomOrderings  : System.Enum
+    field value__ : Int32
+    field Unassigned : def:RoomOrderings
+    field GameName : def:RoomOrderings
+    field Prison : def:RoomOrderings
+    field Days : def:RoomOrderings
+    field CurrentPlayers : def:RoomOrderings
+
+TYPE <GetRooms>c__AnonStorey0  : System.Object
+    field comparisonMultiplier : Int32
+    field $this : def:BrowseGamesFrontendMenu
+
+TYPE <MatchmakeFriend>c__AnonStorey0  : System.Object
+    field friend : def:DisplayableFriend
+    field $this : def:CampaignFrontendMenu
+
+TYPE LobbyPlayerObject  : UnityEngine.MonoBehaviour
+    field m_Label : def:T17Text
+    field m_ReadyContainer : UnityEngine.GameObject
+    field m_SpinnerContainer : UnityEngine.GameObject
+    field m_FilledPlayer : UnityEngine.GameObject
+    field m_OutlinePlayer : UnityEngine.GameObject
+    field OnSlotPressed : UnityEngine.Events.UnityEvent
+    field m_UserTalkingIcon : UnityEngine.GameObject
+    field m_UserMutedIcon : UnityEngine.GameObject
+    field m_ContextMenu : def:FriendsContextMenu
+    field m_DisplayableFriend : def:DisplayableFriend
+
+TYPE LobbyRoomInfoObject  : UnityEngine.MonoBehaviour
+    public SetRoomInfo(info:def:NetPhotonRoom, index:Int32)
+    private OnJoinedRoomResult(isConnected:Boolean)
+    private T17NetManager_OnLeftRoomEvent()
+    private T17NetManager_OnPhotonCustomRoomPropertiesChangedHandlerEvent(propertiesThatChanged:ExitGames.Client.Photon.Hashtable)
+    field OnSelectedRoomEvent : def:OnSelectedRoom
+    field m_RoomName : def:T17Text
+    field m_PlayerCount : def:T17Text
+    field m_Visible : def:T17Text
+    field m_Open : def:T17Text
+    field m_Mode : def:T17Text
+    field m_LevelName : def:T17Text
+    field m_TierLevel : def:T17Text
+    field m_Platform : def:T17Text
+    field m_Full : def:T17Text
+    field m_PasswordIcon : def:T17Image
+    field m_Day : def:T17Text
+    field m_ActionOnSelect : UnityEngine.Events.UnityEvent
+    field m_Password : String
+    field m_Room : def:NetPhotonRoom
+    field m_GamePropertiesDialog : def:T17DialogBox
+
+TYPE OnSelectedRoom  : System.MulticastDelegate
+
+TYPE PhotonRegionOptionItem  : BaseOptionItem
+    field m_Option : def:PhotonRegionOptionSelector
+
+TYPE PhotonRegionOptionSelector  : UnityEngine.MonoBehaviour
+    field m_DefaultOption : Single
+    field m_LookupTable : def:LookupData[]
+    field m_UIObject : def:T17Text
+    field m_CurrentIndex : Int32
+    field m_TheOption : def:PhotonRegionOptionItem
+    field m_LeftButton : def:T17Button
+    field m_RightButton : def:T17Button
+
+TYPE VersusLobbyFEMenu  : FrontendMenuBehaviour
+    protected SetLobbyPlayerObjectToDefault(lpo:def:LobbyPlayerObject)
+    protected SetLobbyPlayerObjectForPlayer(lpo:def:LobbyPlayerObject, member:def:MemberData)
+    protected GetGameRoomType()
+    private T17NetManager_OnPhotonConnectionChangeEvent(isConnected:Boolean)
+    private T17NetRoomGameView_OnRoomSignalEvent(roomSignal:def:NetEventTypes, payload:Object, senderId:Int32, isUs:Boolean)
+    protected ClientUpdateLobby()
+    protected MasterUpdateLobby()
+    public StopCountdownRPC()
+    public SendLevelLoadSignalRPC()
+    protected UpdateLobbyGUI()
+    protected MarkLobbyForUpdate()
+    protected UpdateLobbyData()
+    protected GetLobbyPlayerCount()
+    private static <UpdateLobbyData>m__0(X:def:MemberData, Y:def:MemberData)
+    field m_MinRemotePlayersNeeded : Int32
+    field m_PlayerListParentObj : UnityEngine.GameObject
+    field m_LobbyFullCountdown : Single
+    field m_StartGameTimeLeft : Single
+    field m_bIsCountingDownGame : Boolean
+    field m_fNextSyncTime : Single
+    field m_fDeSyncBuffer : Single
+    field SyncDelay : Single
+    field m_bMasterLoadingSignalSent : Boolean
+    field m_bMasterCountdownSignalSent : Boolean
+    field m_GameCountdownLabel : def:T17Text
+    field m_GUILobbyPlayers : def:LobbyPlayerObject[]
+    field m_LobbyData : def:LobbyData
+    field m_SelectedPlaylist : def:PlaylistData
+    field m_buildLobbyDataInBaseShow : Boolean
+    field m_VoiceChatGamers : System.Collections.Generic.List`1<def:VoiceChatGamer>
+    field <>f__am$cache0 : System.Comparison`1<def:MemberData>
+
+TYPE NetCreateRoomHelper  : System.Object
+    public static RequestCreateRoom(roomType:def:GameRoomType, config:def:ConfigType, callback:def:RoomJoinedHandler, showDialogs:Boolean, password:String)
+    private static AddInitialRoomProperty(hashTable:ref ExitGames.Client.Photon.Hashtable, key:def:CustomProperty, value:Object)
+    public static CreateRoomMatchmakingProperties(configType:def:ConfigType, roomType:def:GameRoomType, customPropertyDefinitionsForLobby:ref String[], initialRoomPropertyValues:ref ExitGames.Client.Photon.Hashtable, password:String)
+    private T17NetManager_OnCreatedRoomEvent(result:Boolean)
+    private T17NetManager_OnJoinedRoomEvent(result:Int16)
+    field OnRoomJoined : def:RoomJoinedHandler
+    field m_GameSetupSpinner : def:T17DialogBox
+    field m_RoomTypeToCreate : def:GameRoomType
+    field m_PrisonConfigType : def:ConfigType
+    field m_RoomPassword : String
+    field m_ShownTimestamp : Single
+    field m_bRaisedEvent : Boolean
+    field m_MaxDisplayTime : Single
+    field m_ResolvingCount : Int32
+
+TYPE RoomJoinedHandler  : System.MulticastDelegate
+
+TYPE ConnectionHandler  : System.MulticastDelegate
+
+TYPE NetJoinRoomHelper  : System.Object
+    public static JoinRoomNoDialogs(roomName:String, connectionHandler:def:JoinRoomHandler)
+    public static JoinRoom(roomName:String, showReconnectPrompt:Boolean, connectionHandler:def:JoinRoomHandler, showConnectionFailedPrompts:Boolean, showConnectingDialog:Boolean)
+    public static FindAndJoinRoom(onlineID:String, showReconnectPrompt:Boolean, connectionHandler:def:JoinRoomHandler, showConnectionFailedPrompts:Boolean, showConnectingDialog:Boolean)
+    private OnRoomFound(roomName:String)
+    public StartJoinGameProcess()
+    private PhotonConnectionChangeEvent(isConnected:Boolean)
+    private T17NetManager_OnJoinedRoomEvent(result:Int16)
+    private HandleJoinRoomResult(result:Int16)
+    private <HandleJoinRoomResult>m__0(box:def:T17DialogBox)
+    field m_RoomName : String
+    field m_ShowReconnectPrompt : Boolean
+    field m_ShowConnectionFailedPrompts : Boolean
+    field m_ShowConnectingDialog : Boolean
+    field m_ConnectingDialog : def:T17DialogBox
+    field OnJoinedRoom : def:JoinRoomHandler
+    field m_ShownTimestamp : Single
+    field m_MinDisplayTime : Single
+    field m_MaxDisplayTime : Single
+    field m_JoinResult : Int16
+    field m_bRaisedEvent : Boolean
+    field m_bAnswerReceived : Boolean
+
+TYPE JoinRoomHandler  : System.MulticastDelegate
+
+TYPE AkConnectionType  : System.Enum
+    field value__ : Int32
+    field ConnectionType_Direct : def:AkConnectionType
+    field ConnectionType_GameDefSend : def:AkConnectionType
+    field ConnectionType_UserDefSend : def:AkConnectionType
+    field ConnectionType_CrossDeviceSend : def:AkConnectionType
+
+TYPE AkMusicSyncCallbackInfoBase  : System.Object
+    field pCookie : IntPtr
+    field gameObjID : IntPtr
+    field playingID : UInt32
+    field segmentInfo : def:AkSegmentInfo
+    field musicSyncType : def:AkCallbackType
+
+TYPE AkMusicSyncCallbackInfo  : AkMusicSyncCallbackInfoBase
+    field pszUserCueName : String
+

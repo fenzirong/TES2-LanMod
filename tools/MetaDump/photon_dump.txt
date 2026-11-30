@@ -1,0 +1,683 @@
+﻿total types=79  matched=79
+
+TYPE <Module>
+
+TYPE Photon.SocketServer.Security.OakleyGroups  : System.Object
+    field Generator : Int32
+    field OakleyPrime768 : Byte[]
+    field OakleyPrime1024 : Byte[]
+    field OakleyPrime1536 : Byte[]
+
+TYPE Photon.SocketServer.Security.ICryptoProvider
+
+TYPE Photon.SocketServer.Security.DiffieHellmanCryptoProvider  : System.Object
+    field primeRoot : def:BigInteger
+    field prime : def:BigInteger
+    field secret : def:BigInteger
+    field publicKey : def:BigInteger
+    field crypto : System.Security.Cryptography.Rijndael
+    field sharedKey : Byte[]
+
+TYPE Photon.SocketServer.Numeric.BigInteger  : System.Object
+    field maxLength : Int32
+    field primesBelow2000 : Int32[]
+    field data : UInt32[]
+    field dataLength : Int32
+
+TYPE ExitGames.Client.IProtocol  : System.Object
+
+TYPE ExitGames.Client.Photon.Version  : System.Object
+    field clientVersion : Byte[]
+
+TYPE ExitGames.Client.Photon.Hashtable  : System.Collections.Generic.Dictionary`2<Object,Object>
+
+TYPE ExitGames.Client.Photon.DictionaryEntryEnumerator  : System.Object
+    field enumerator : System.Collections.IDictionaryEnumerator
+
+TYPE ExitGames.Client.Photon.SupportClass  : System.Object
+    field IntegerMilliseconds : def:IntegerMillisecondsDelegate
+
+TYPE ExitGames.Client.Photon.StatusCode  : System.Enum
+    field value__ : Int32
+    field Connect : def:StatusCode
+    field Disconnect : def:StatusCode
+    field Exception : def:StatusCode
+    field ExceptionOnConnect : def:StatusCode
+    field SecurityExceptionOnConnect : def:StatusCode
+    field QueueOutgoingReliableWarning : def:StatusCode
+    field QueueOutgoingUnreliableWarning : def:StatusCode
+    field SendError : def:StatusCode
+    field QueueOutgoingAcksWarning : def:StatusCode
+    field QueueIncomingReliableWarning : def:StatusCode
+    field QueueIncomingUnreliableWarning : def:StatusCode
+    field QueueSentWarning : def:StatusCode
+    field ExceptionOnReceive : def:StatusCode
+    field InternalReceiveException : def:StatusCode
+    field TimeoutDisconnect : def:StatusCode
+    field DisconnectByServer : def:StatusCode
+    field DisconnectByServerUserLimit : def:StatusCode
+    field DisconnectByServerLogic : def:StatusCode
+    field TcpRouterResponseOk : def:StatusCode
+    field TcpRouterResponseNodeIdUnknown : def:StatusCode
+    field TcpRouterResponseEndpointUnknown : def:StatusCode
+    field TcpRouterResponseNodeNotReady : def:StatusCode
+    field EncryptionEstablished : def:StatusCode
+    field EncryptionFailedToEstablish : def:StatusCode
+
+TYPE ExitGames.Client.Photon.IPhotonPeerListener
+
+TYPE ExitGames.Client.Photon.StreamBuffer  : System.IO.Stream
+    field DefaultInitialSize : Int32
+    field pos : Int32
+    field len : Int32
+    field buf : Byte[]
+
+TYPE ExitGames.Client.Photon.PeerStateValue  : System.Enum
+    field value__ : Byte
+    field Disconnected : def:PeerStateValue
+    field Connecting : def:PeerStateValue
+    field InitializingApplication : def:PeerStateValue
+    field Connected : def:PeerStateValue
+    field Disconnecting : def:PeerStateValue
+
+TYPE ExitGames.Client.Photon.ConnectionProtocol  : System.Enum
+    field value__ : Byte
+    field Udp : def:ConnectionProtocol
+    field Tcp : def:ConnectionProtocol
+    field WebSocket : def:ConnectionProtocol
+    field WebSocketSecure : def:ConnectionProtocol
+
+TYPE ExitGames.Client.Photon.DebugLevel  : System.Enum
+    field value__ : Byte
+    field OFF : def:DebugLevel
+    field ERROR : def:DebugLevel
+    field WARNING : def:DebugLevel
+    field INFO : def:DebugLevel
+    field ALL : def:DebugLevel
+
+TYPE ExitGames.Client.Photon.PhotonPeer  : System.Object
+    public get_PeerState()
+    public get_PeerID()
+    public get_ServerTimeInMilliSeconds()
+    public get_ConnectionTime()
+    public get_LastSendAckTime()
+    public get_LastSendOutgoingTime()
+    public get_ServerAddress()
+    public set_ServerAddress(value:String)
+    public get_IsSendingOnlyAcks()
+    public set_IsSendingOnlyAcks(value:Boolean)
+    public Connect(serverAddress:String, applicationName:String)
+    public Connect(serverAddress:String, applicationName:String, custom:Object)
+    private CreatePeerBase()
+    public FetchServerTimestamp()
+    public SendOutgoingCommands()
+    public SendAcksOnly()
+    field NoSocket : Boolean
+    field NativeDatagramEncrypt : Boolean
+    field DebugBuild : Boolean
+    field ClientSdkId : Byte
+    field AsyncKeyExchange : Boolean
+    field clientVersion : String
+    field SocketImplementationConfig : System.Collections.Generic.Dictionary`2<def:ConnectionProtocol,System.Type>
+    field <SocketImplementation>k__BackingField : System.Type
+    field DebugOut : def:DebugLevel
+    field <Listener>k__BackingField : def:IPhotonPeerListener
+    field <TrafficStatsIncoming>k__BackingField : def:TrafficStats
+    field <TrafficStatsOutgoing>k__BackingField : def:TrafficStats
+    field <TrafficStatsGameLevel>k__BackingField : def:TrafficStatsGameLevel
+    field trafficStatsStopwatch : System.Diagnostics.Stopwatch
+    field trafficStatsEnabled : Boolean
+    field commandLogSize : Int32
+    field quickResendAttempts : Byte
+    field RhttpMinConnections : Int32
+    field RhttpMaxConnections : Int32
+    field <LimitOfUnreliableCommands>k__BackingField : Int32
+    field ChannelCount : Byte
+    field crcEnabled : Boolean
+    field SentCountAllowance : Int32
+    field TimePingInterval : Int32
+    field DisconnectTimeout : Int32
+    field <TransportProtocol>k__BackingField : def:ConnectionProtocol
+    field OutgoingStreamBufferSize : Int32
+    field mtu : Int32
+    field <IsSendingOnlyAcks>k__BackingField : Boolean
+    field peerBase : def:PeerBase
+    field SendOutgoingLockObject : Object
+    field DispatchLockObject : Object
+    field EnqueueLock : Object
+    field PayloadEncryptionSecret : Byte[]
+    field encryptor : def:Encryptor
+    field decryptor : def:Decryptor
+
+TYPE ExitGames.Client.Photon.PhotonCodes  : System.Object
+    field ClientKey : Byte
+    field ModeKey : Byte
+    field ServerKey : Byte
+    field InitEncryption : Byte
+    field Ping : Byte
+    field Ok : Byte
+
+TYPE ExitGames.Client.Photon.PeerBase  : System.Object
+    public get_ServerAddress()
+    internal set_ServerAddress(value:String)
+    public get_PeerID()
+    other get_TcpConnectionPrefix()
+    other set_TcpConnectionPrefix(value:Byte[])
+    internal Connect(serverAddress:String, appID:String, customData:Object)
+    public OnConnect()
+    internal PrepareConnectData(serverAddress:String, appID:String, custom:Object)
+    internal StopConnection()
+    internal FetchServerTimestamp()
+    internal SendOutgoingCommands()
+    internal SendAcksOnly()
+    internal get_IsSendingOnlyAcks()
+    internal get_rhttpMinConnections()
+    internal get_rhttpMaxConnections()
+    internal InitPeerBase()
+    internal SendNetworkSimulated(sendAction:def:MyAction)
+    field ppeer : def:PhotonPeer
+    field protocol : def:IProtocol
+    field usedProtocol : def:ConnectionProtocol
+    field rt : def:IPhotonSocket
+    field <ServerAddress>k__BackingField : String
+    field <HttpUrlParameters>k__BackingField : String
+    field ByteCountLastOperation : Int32
+    field ByteCountCurrentDispatch : Int32
+    field CommandInCurrentDispatch : def:NCommand
+    field TrafficPackageHeaderSize : Int32
+    field packetLossByCrc : Int32
+    field packetLossByChallenge : Int32
+    field ActionQueue : System.Collections.Generic.Queue`1<def:MyAction>
+    field peerID : Int16
+    field peerConnectionState : def:ConnectionStateValue
+    field serverTimeOffset : Int32
+    field serverTimeOffsetIsAvailable : Boolean
+    field roundTripTime : Int32
+    field roundTripTimeVariance : Int32
+    field lastRoundTripTime : Int32
+    field lowestRoundTripTime : Int32
+    field lastRoundTripTimeVariance : Int32
+    field highestRoundTripTimeVariance : Int32
+    field timestampOfLastReceive : Int32
+    field packetThrottleInterval : Int32
+    field peerCount : Int16
+    field bytesOut : Int64
+    field bytesIn : Int64
+    field commandBufferSize : Int32
+    field warningSize : Int32
+    field CryptoProvider : def:ICryptoProvider
+    field lagRandomizer : System.Random
+    field NetSimListOutgoing : System.Collections.Generic.LinkedList`1<def:SimulationItem>
+    field NetSimListIncoming : System.Collections.Generic.LinkedList`1<def:SimulationItem>
+    field networkSimulationSettings : def:NetworkSimulationSet
+    field CommandLog : System.Collections.Generic.Queue`1<def:CmdLogItem>
+    field InReliableLog : System.Collections.Generic.Queue`1<def:CmdLogItem>
+    field CustomInitData : Object
+    field AppId : String
+    field <TcpConnectionPrefix>k__BackingField : Byte[]
+    field timeBase : Int32
+    field timeInt : Int32
+    field timeoutInt : Int32
+    field timeLastAckReceive : Int32
+    field timeLastSendAck : Int32
+    field timeLastSendOutgoing : Int32
+    field ENET_PEER_PACKET_LOSS_SCALE : Int32
+    field ENET_PEER_DEFAULT_ROUND_TRIP_TIME : Int32
+    field ENET_PEER_PACKET_THROTTLE_INTERVAL : Int32
+    field ApplicationIsInitialized : Boolean
+    field isEncryptionAvailable : Boolean
+    field outgoingCommandsInStream : Int32
+    field SerializeMemStream : def:StreamBuffer
+
+TYPE ExitGames.Client.Photon.CmdLogItem  : System.Object
+    field TimeInt : Int32
+    field Channel : Int32
+    field SequenceNumber : Int32
+    field Rtt : Int32
+    field Variance : Int32
+
+TYPE ExitGames.Client.Photon.CmdLogReceivedReliable  : ExitGames.Client.Photon.CmdLogItem
+    field TimeSinceLastSend : Int32
+    field TimeSinceLastSendAck : Int32
+
+TYPE ExitGames.Client.Photon.CmdLogReceivedAck  : ExitGames.Client.Photon.CmdLogItem
+    field ReceivedSentTime : Int32
+
+TYPE ExitGames.Client.Photon.CmdLogSentReliable  : ExitGames.Client.Photon.CmdLogItem
+    field Resend : Int32
+    field RoundtripTimeout : Int32
+    field Timeout : Int32
+    field TriggeredTimeout : Boolean
+
+TYPE ExitGames.Client.Photon.EnetPeer  : ExitGames.Client.Photon.PeerBase
+    internal InitPeerBase()
+    internal Connect(ipport:String, appID:String, custom:Object)
+    public OnConnect()
+    internal StopConnection()
+    internal FetchServerTimestamp()
+    internal SendAcksOnly()
+    internal SendOutgoingCommands()
+    internal SendData(data:Byte[], length:Int32)
+    private SendToSocket(data:Byte[], length:Int32)
+    private SendDataEncrypted(data:Byte[], length:Int32)
+    field CRC_LENGTH : Int32
+    field HMAC_SIZE : Int32
+    field BLOCK_SIZE : Int32
+    field IV_SIZE : Int32
+    field EncryptedDataGramHeaderSize : Int32
+    field EncryptedHeaderSize : Int32
+    field channels : System.Collections.Generic.Dictionary`2<Byte,def:EnetChannel>
+    field sentReliableCommands : System.Collections.Generic.List`1<def:NCommand>
+    field outgoingAcknowledgementsList : System.Collections.Generic.Queue`1<def:NCommand>
+    field windowSize : Int32
+    field udpCommandCount : Byte
+    field udpBuffer : Byte[]
+    field udpBufferIndex : Int32
+    field udpBufferLength : Int32
+    field bufferForEncryption : Byte[]
+    field challenge : Int32
+    field reliableCommandsRepeated : Int32
+    field reliableCommandsSent : Int32
+    field serverSentTime : Int32
+    field udpHeader0xF3 : Byte[]
+    field messageHeader : Byte[]
+    field datagramEncryptedConnection : Boolean
+    field channelArray : def:EnetChannel[]
+    field commandsToRemove : System.Collections.Generic.Queue`1<Int32>
+
+TYPE ExitGames.Client.Photon.EnetChannel  : System.Object
+    field ChannelNumber : Byte
+    field incomingReliableCommandsList : System.Collections.Generic.Dictionary`2<Int32,def:NCommand>
+    field incomingUnreliableCommandsList : System.Collections.Generic.Dictionary`2<Int32,def:NCommand>
+    field outgoingReliableCommandsList : System.Collections.Generic.Queue`1<def:NCommand>
+    field outgoingUnreliableCommandsList : System.Collections.Generic.Queue`1<def:NCommand>
+    field incomingReliableSequenceNumber : Int32
+    field incomingUnreliableSequenceNumber : Int32
+    field outgoingReliableSequenceNumber : Int32
+    field outgoingUnreliableSequenceNumber : Int32
+
+TYPE ExitGames.Client.Photon.NCommand  : System.Object
+    field commandFlags : Byte
+    field FLAG_RELIABLE : Int32
+    field FLAG_UNSEQUENCED : Int32
+    field FV_UNRELIABLE : Byte
+    field FV_RELIABLE : Byte
+    field FV_UNRELIBALE_UNSEQUENCED : Byte
+    field commandType : Byte
+    field CT_NONE : Byte
+    field CT_ACK : Byte
+    field CT_CONNECT : Byte
+    field CT_VERIFYCONNECT : Byte
+    field CT_DISCONNECT : Byte
+    field CT_PING : Byte
+    field CT_SENDRELIABLE : Byte
+    field CT_SENDUNRELIABLE : Byte
+    field CT_SENDFRAGMENT : Byte
+    field CT_EG_SERVERTIME : Byte
+    field commandChannelID : Byte
+    field reliableSequenceNumber : Int32
+    field unreliableSequenceNumber : Int32
+    field unsequencedGroupNumber : Int32
+    field reservedByte : Byte
+    field startSequenceNumber : Int32
+    field fragmentCount : Int32
+    field fragmentNumber : Int32
+    field totalLength : Int32
+    field fragmentOffset : Int32
+    field fragmentsRemaining : Int32
+    field commandSentTime : Int32
+    field commandSentCount : Byte
+    field roundTripTimeout : Int32
+    field timeoutTime : Int32
+    field ackReceivedReliableSequenceNumber : Int32
+    field ackReceivedSentTime : Int32
+    field HEADER_UDP_PACK_LENGTH : Int32
+    field CmdSizeMinimum : Int32
+    field CmdSizeAck : Int32
+    field CmdSizeConnect : Int32
+    field CmdSizeVerifyConnect : Int32
+    field CmdSizeDisconnect : Int32
+    field CmdSizePing : Int32
+    field CmdSizeReliableHeader : Int32
+    field CmdSizeUnreliableHeader : Int32
+    field CmdSizeFragmentHeader : Int32
+    field CmdSizeMaxHeader : Int32
+    field Size : Int32
+    field commandHeader : Byte[]
+    field SizeOfHeader : Int32
+    field Payload : Byte[]
+
+TYPE ExitGames.Client.Photon.TPeer  : ExitGames.Client.Photon.PeerBase
+    internal InitPeerBase()
+    internal Connect(serverAddress:String, appID:String, customData:Object)
+    public OnConnect()
+    internal StopConnection()
+    internal FetchServerTimestamp()
+    internal SendOutgoingCommands()
+    internal SendAcksOnly()
+    internal SendPing()
+    internal SendData(data:Byte[])
+    field TCP_HEADER_BYTES : Int32
+    field MSG_HEADER_BYTES : Int32
+    field ALL_HEADER_BYTES : Int32
+    field incomingList : System.Collections.Generic.Queue`1<Byte[]>
+    field outgoingStream : System.Collections.Generic.List`1<Byte[]>
+    field lastPingResult : Int32
+    field pingRequest : Byte[]
+    field tcpFramedMessageHead : Byte[]
+    field tcpMsgHead : Byte[]
+    field messageHeader : Byte[]
+    field DoFraming : Boolean
+
+TYPE ExitGames.Client.Photon.InvocationCache  : System.Object
+    field cache : System.Collections.Generic.LinkedList`1<def:CachedOperation>
+    field nextInvocationId : Int32
+
+TYPE ExitGames.Client.Photon.OperationRequest  : System.Object
+    field OperationCode : Byte
+    field Parameters : System.Collections.Generic.Dictionary`2<Byte,Object>
+
+TYPE ExitGames.Client.Photon.OperationResponse  : System.Object
+    field OperationCode : Byte
+    field ReturnCode : Int16
+    field DebugMessage : String
+    field Parameters : System.Collections.Generic.Dictionary`2<Byte,Object>
+
+TYPE ExitGames.Client.Photon.EventData  : System.Object
+    field Code : Byte
+    field Parameters : System.Collections.Generic.Dictionary`2<Byte,Object>
+
+TYPE ExitGames.Client.Photon.SerializeMethod  : System.MulticastDelegate
+
+TYPE ExitGames.Client.Photon.SerializeStreamMethod  : System.MulticastDelegate
+
+TYPE ExitGames.Client.Photon.DeserializeMethod  : System.MulticastDelegate
+
+TYPE ExitGames.Client.Photon.DeserializeStreamMethod  : System.MulticastDelegate
+
+TYPE ExitGames.Client.Photon.CustomType  : System.Object
+    field Code : Byte
+    field Type : System.Type
+    field SerializeFunction : def:SerializeMethod
+    field DeserializeFunction : def:DeserializeMethod
+    field SerializeStreamFunction : def:SerializeStreamMethod
+    field DeserializeStreamFunction : def:DeserializeStreamMethod
+
+TYPE ExitGames.Client.Photon.Protocol  : System.Object
+    field GpBinaryV16 : def:IProtocol
+    field GpBinaryV18 : def:IProtocol
+    field ProtocolDefault : def:IProtocol
+    field TypeDict : System.Collections.Generic.Dictionary`2<System.Type,def:CustomType>
+    field CodeDict : System.Collections.Generic.Dictionary`2<Byte,def:CustomType>
+    field memFloatBlock : Single[]
+    field memDeserialize : Byte[]
+
+TYPE ExitGames.Client.Photon.Protocol16  : ExitGames.Client.IProtocol
+    field versionBytes : Byte[]
+    field memShort : Byte[]
+    field memLongBlock : Int64[]
+    field memLongBlockBytes : Byte[]
+    field memFloatBlock : Single[]
+    field memFloatBlockBytes : Byte[]
+    field memDoubleBlock : Double[]
+    field memDoubleBlockBytes : Byte[]
+    field memInteger : Byte[]
+    field memLong : Byte[]
+    field memFloat : Byte[]
+    field memDouble : Byte[]
+    field memString : Byte[]
+
+TYPE ExitGames.Client.Photon.PhotonPing  : System.Object
+    field DebugString : String
+    field Successful : Boolean
+    field GotResult : Boolean
+    field PingLength : Int32
+    field PingBytes : Byte[]
+    field PingId : Byte
+
+TYPE ExitGames.Client.Photon.PingMono  : ExitGames.Client.Photon.PhotonPing
+    field sock : System.Net.Sockets.Socket
+
+TYPE ExitGames.Client.Photon.PingWindowsStore  : ExitGames.Client.Photon.PhotonPing
+
+TYPE ExitGames.Client.Photon.PingNativeStatic  : ExitGames.Client.Photon.PhotonPing
+
+TYPE ExitGames.Client.Photon.PingNativeDynamic  : ExitGames.Client.Photon.PhotonPing
+
+TYPE ExitGames.Client.Photon.PhotonSocketState  : System.Enum
+    field value__ : Int32
+    field Disconnected : def:PhotonSocketState
+    field Connecting : def:PhotonSocketState
+    field Connected : def:PhotonSocketState
+    field Disconnecting : def:PhotonSocketState
+
+TYPE ExitGames.Client.Photon.PhotonDisconnectCause  : System.Enum
+    field value__ : Int32
+    field SecurityExceptionOnConnect : def:PhotonDisconnectCause
+    field ExceptionOnConnect : def:PhotonDisconnectCause
+    field Exception : def:PhotonDisconnectCause
+    field ReadException : def:PhotonDisconnectCause
+    field WriteException : def:PhotonDisconnectCause
+
+TYPE ExitGames.Client.Photon.PhotonSocketError  : System.Enum
+    field value__ : Int32
+    field Success : def:PhotonSocketError
+    field Skipped : def:PhotonSocketError
+    field NoData : def:PhotonSocketError
+    field Exception : def:PhotonSocketError
+
+TYPE ExitGames.Client.Photon.IPhotonSocket  : System.Object
+    public get_ServerAddress()
+    protected set_ServerAddress(value:String)
+    public get_ServerPort()
+    protected set_ServerPort(value:Int32)
+    public get_Connected()
+    public Connect()
+    public Send(data:Byte[], length:Int32)
+    field peerBase : def:PeerBase
+    field <Protocol>k__BackingField : def:ConnectionProtocol
+    field PollReceive : Boolean
+    field <State>k__BackingField : def:PhotonSocketState
+    field <ServerAddress>k__BackingField : String
+    field <ServerPort>k__BackingField : Int32
+    field <AddressResolvedAsIpv6>k__BackingField : Boolean
+    field <UrlProtocol>k__BackingField : String
+    field <UrlPath>k__BackingField : String
+
+TYPE ExitGames.Client.Photon.SocketUdp  : ExitGames.Client.Photon.IPhotonSocket
+    public Connect()
+    public Send(data:Byte[], length:Int32)
+    internal DnsAndConnect()
+    field sock : System.Net.Sockets.Socket
+    field syncer : Object
+
+TYPE ExitGames.Client.Photon.SocketTcp  : ExitGames.Client.Photon.IPhotonSocket
+    public Connect()
+    public Send(data:Byte[], length:Int32)
+    public DnsAndConnect()
+    field sock : System.Net.Sockets.Socket
+    field syncer : Object
+
+TYPE ExitGames.Client.Photon.SocketUdpNativeStatic  : ExitGames.Client.Photon.IPhotonSocket
+    public Send(data:Byte[], length:Int32)
+
+TYPE ExitGames.Client.Photon.SocketUdpNativeDynamic  : ExitGames.Client.Photon.IPhotonSocket
+    public Send(data:Byte[], length:Int32)
+
+TYPE ExitGames.Client.Photon.SimulationItem  : System.Object
+    field stopw : System.Diagnostics.Stopwatch
+    field TimeToExecute : Int32
+    field ActionToExecute : def:MyAction
+    field <Delay>k__BackingField : Int32
+
+TYPE ExitGames.Client.Photon.NetworkSimulationSet  : System.Object
+    field isSimulationEnabled : Boolean
+    field outgoingLag : Int32
+    field outgoingJitter : Int32
+    field outgoingLossPercentage : Int32
+    field incomingLag : Int32
+    field incomingJitter : Int32
+    field incomingLossPercentage : Int32
+    field peerBase : def:PeerBase
+    field netSimThread : System.Threading.Thread
+    field NetSimManualResetEvent : System.Threading.ManualResetEvent
+    field <LostPackagesOut>k__BackingField : Int32
+    field <LostPackagesIn>k__BackingField : Int32
+
+TYPE ExitGames.Client.Photon.TrafficStatsGameLevel  : System.Object
+    public get_LongestDeltaBetweenSending()
+    public set_LongestDeltaBetweenSending(value:Int32)
+    public get_SendOutgoingCommandsCalls()
+    public set_SendOutgoingCommandsCalls(value:Int32)
+    internal SendOutgoingCommandsCalled()
+    field timeOfLastDispatchCall : Int32
+    field timeOfLastSendCall : Int32
+    field <OperationByteCount>k__BackingField : Int32
+    field <OperationCount>k__BackingField : Int32
+    field <ResultByteCount>k__BackingField : Int32
+    field <ResultCount>k__BackingField : Int32
+    field <EventByteCount>k__BackingField : Int32
+    field <EventCount>k__BackingField : Int32
+    field <LongestOpResponseCallback>k__BackingField : Int32
+    field <LongestOpResponseCallbackOpCode>k__BackingField : Byte
+    field <LongestEventCallback>k__BackingField : Int32
+    field <LongestEventCallbackCode>k__BackingField : Byte
+    field <LongestDeltaBetweenDispatching>k__BackingField : Int32
+    field <LongestDeltaBetweenSending>k__BackingField : Int32
+    field <DispatchIncomingCommandsCalls>k__BackingField : Int32
+    field <SendOutgoingCommandsCalls>k__BackingField : Int32
+
+TYPE ExitGames.Client.Photon.TrafficStats  : System.Object
+    field <PackageHeaderSize>k__BackingField : Int32
+    field <ReliableCommandCount>k__BackingField : Int32
+    field <UnreliableCommandCount>k__BackingField : Int32
+    field <FragmentCommandCount>k__BackingField : Int32
+    field <ControlCommandCount>k__BackingField : Int32
+    field <TotalPacketCount>k__BackingField : Int32
+    field <TotalCommandsInPackets>k__BackingField : Int32
+    field <ReliableCommandBytes>k__BackingField : Int32
+    field <UnreliableCommandBytes>k__BackingField : Int32
+    field <FragmentCommandBytes>k__BackingField : Int32
+    field <ControlCommandBytes>k__BackingField : Int32
+    field <TimestampOfLastAck>k__BackingField : Int32
+    field <TimestampOfLastReliableCommand>k__BackingField : Int32
+
+TYPE ExitGames.Client.Photon.EncryptorManaged.CryptoBase  : System.Object
+    field BLOCK_SIZE : Int32
+    field IV_SIZE : Int32
+    field HMAC_SIZE : Int32
+    field encryptor : System.Security.Cryptography.Aes
+    field hmacsha256 : System.Security.Cryptography.HMACSHA256
+
+TYPE ExitGames.Client.Photon.EncryptorManaged.Encryptor  : ExitGames.Client.Photon.EncryptorManaged.CryptoBase
+    field zeroBytes : Byte[]
+
+TYPE ExitGames.Client.Photon.EncryptorManaged.Decryptor  : ExitGames.Client.Photon.EncryptorManaged.CryptoBase
+    field IV : Byte[]
+    field readBuffer : Byte[]
+
+TYPE <PrivateImplementationDetails>  : System.Object
+    field 4989E5469B40416DC5AFB739C747E32B40CC5C77 : def:__StaticArrayInitTypeSize=96
+    field 49ECABA9727A1AF0636082C467485A1A9A04B669 : def:__StaticArrayInitTypeSize=192
+    field 62AEDEA3FFDBDE692D4C88E789A6F77BD1E3CF1C : def:__StaticArrayInitTypeSize=65
+    field 6668D4903321030E42A6CE59AB96ADD9D0214FAC : def:__StaticArrayInitTypeSize=9
+    field 6A96864E0C5EC818540321921A0EE170A35E4284 : def:__StaticArrayInitTypeSize=64
+    field 70AE3F6F18539B6C47CFF9F0D9672AEEBDBCDB4C : def:__StaticArrayInitTypeSize=13
+    field 719166DE63E99E05DB1D2CD7C7D56171CAE8DD57 : def:__StaticArrayInitTypeSize=64
+    field 9E67619925CAB884D9ACE358E28598C42FF269E6 : def:__StaticArrayInitTypeSize=65
+    field A4A00BF1863BD0E24DB5234C6F1AF094AB0D8141 : Int32
+    field AEAF34DCCF141E917F02F7768DAEA80AA2B13B95 : def:__StaticArrayInitTypeSize=1212
+    field C033BD4351FBA3732545EA2E016D52B0FC3E69EC : def:__StaticArrayInitTypeSize=128
+
+TYPE IntegerMillisecondsDelegate  : System.MulticastDelegate
+
+TYPE ThreadSafeRandom  : System.Object
+    field _r : System.Random
+
+TYPE <>c__DisplayClass6_0  : System.Object
+    field millisecondsInterval : Int32
+    field myThread : System.Func`1<Boolean>
+
+TYPE <>c  : System.Object
+    field <>9 : def:<>c
+
+TYPE MyAction  : System.MulticastDelegate
+
+TYPE ConnectionStateValue  : System.Enum
+    field value__ : Byte
+    field Disconnected : def:ConnectionStateValue
+    field Connecting : def:ConnectionStateValue
+    field Connected : def:ConnectionStateValue
+    field Disconnecting : def:ConnectionStateValue
+    field AcknowledgingDisconnect : def:ConnectionStateValue
+    field Zombie : def:ConnectionStateValue
+
+TYPE EgMessageType  : System.Enum
+    field value__ : Byte
+    field Init : def:EgMessageType
+    field InitResponse : def:EgMessageType
+    field Operation : def:EgMessageType
+    field OperationResponse : def:EgMessageType
+    field Event : def:EgMessageType
+    field InternalOperationRequest : def:EgMessageType
+    field InternalOperationResponse : def:EgMessageType
+    field Message : def:EgMessageType
+    field RawMessage : def:EgMessageType
+
+TYPE <>c__DisplayClass146_0  : System.Object
+    field level : def:DebugLevel
+    field debugReturn : String
+    field <>4__this : def:PeerBase
+
+TYPE <>c__DisplayClass147_0  : System.Object
+    field statusValue : def:StatusCode
+    field <>4__this : def:PeerBase
+
+TYPE <>c__DisplayClass57_0  : System.Object
+    field readCommand : def:NCommand
+    field <>4__this : def:EnetPeer
+
+TYPE CachedOperation  : System.Object
+    field <InvocationId>k__BackingField : Int32
+    field <Action>k__BackingField : System.Action
+
+TYPE GpType  : System.Enum
+    field value__ : Byte
+    field Unknown : def:GpType
+    field Array : def:GpType
+    field Boolean : def:GpType
+    field Byte : def:GpType
+    field ByteArray : def:GpType
+    field ObjectArray : def:GpType
+    field Short : def:GpType
+    field Float : def:GpType
+    field Dictionary : def:GpType
+    field Double : def:GpType
+    field Hashtable : def:GpType
+    field Integer : def:GpType
+    field IntegerArray : def:GpType
+    field Long : def:GpType
+    field String : def:GpType
+    field StringArray : def:GpType
+    field Custom : def:GpType
+    field Null : def:GpType
+    field EventData : def:GpType
+    field OperationRequest : def:GpType
+    field OperationResponse : def:GpType
+
+TYPE __StaticArrayInitTypeSize=9  : System.ValueType
+
+TYPE __StaticArrayInitTypeSize=13  : System.ValueType
+
+TYPE __StaticArrayInitTypeSize=64  : System.ValueType
+
+TYPE __StaticArrayInitTypeSize=65  : System.ValueType
+
+TYPE __StaticArrayInitTypeSize=96  : System.ValueType
+
+TYPE __StaticArrayInitTypeSize=128  : System.ValueType
+
+TYPE __StaticArrayInitTypeSize=192  : System.ValueType
+
+TYPE __StaticArrayInitTypeSize=1212  : System.ValueType
+

@@ -1,0 +1,38 @@
+﻿=== ExitGames.Client.Photon.PeerBase::InitCallback() ===
+  IL_0000: ldarg.0      
+  IL_0001: ldfld        ExitGames.Client.Photon.PeerBase/ConnectionStateValue ExitGames.Client.Photon.PeerBase::peerConnectionState
+  IL_0006: ldc.i4.1     
+  IL_0007: bne.un.s     IL_0010
+  IL_0009: ldarg.0      
+  IL_000A: ldc.i4.3     
+  IL_000B: stfld        ExitGames.Client.Photon.PeerBase/ConnectionStateValue ExitGames.Client.Photon.PeerBase::peerConnectionState
+  IL_0010: ldarg.0      
+  IL_0011: ldc.i4.1     
+  IL_0012: stfld        System.Boolean ExitGames.Client.Photon.PeerBase::ApplicationIsInitialized
+  IL_0017: ldarg.0      
+  IL_0018: callvirt     System.Void ExitGames.Client.Photon.PeerBase::FetchServerTimestamp()
+  IL_001D: ldarg.0      
+  IL_001E: call         ExitGames.Client.Photon.IPhotonPeerListener ExitGames.Client.Photon.PeerBase::get_Listener()
+  IL_0023: ldc.i4       1024
+  IL_0028: callvirt     System.Void ExitGames.Client.Photon.IPhotonPeerListener::OnStatusChanged(ExitGames.Client.Photon.StatusCode)
+  IL_002D: ret          
+
+=== ENUM ExitGames.Client.Photon.PeerBase/ConnectionStateValue ===
+  Disconnected = 0
+  Connecting = 1
+  Connected = 3
+  Disconnecting = 4
+  AcknowledgingDisconnect = 5
+  Zombie = 6
+
+=== ENUM ExitGames.Client.Photon.PeerBase/EgMessageType ===
+  Init = 0
+  InitResponse = 1
+  Operation = 2
+  OperationResponse = 3
+  Event = 4
+  InternalOperationRequest = 6
+  InternalOperationResponse = 7
+  Message = 8
+  RawMessage = 9
+

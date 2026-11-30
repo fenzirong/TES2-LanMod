@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net35</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>EmbedServerTest</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <NoWarn>CS0168;CS0219;CS0649</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\..\src\Log.cs" Link="Log.cs" />
+    <Compile Include="..\..\src\PhotonServer\PhotonLiteServer.cs" Link="PhotonLiteServer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Photon3Unity3D">
+      <HintPath>$(PhotonDll)</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Target Name="CheckPhotonDll" BeforeTargets="ResolveAssemblyReferences">
+    <Message Importance="low" Text="EmbedServerTest Photon ref: $(PhotonDll)" />
+    <Error Condition="!Exists('$(PhotonDll)')"
+           Text="找不到 Photon3Unity3D.dll：$(PhotonDll)。请用 -p:GameDir=&quot;路径&quot; 或环境变量 TES2_GAME_DIR 指定游戏目录。" />
+  </Target>
+</Project>

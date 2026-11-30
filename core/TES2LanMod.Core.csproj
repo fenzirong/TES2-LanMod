@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 核心库：Entry / LanGUI + src 中的纯 .NET 网络模块。
+       GameDir / ManagedDir / BepInExDir 全部由 Directory.Build.props 统一发现。 -->
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>TES2LanMod.Core</AssemblyName>
+    <RootNamespace>TES2.LanMod</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <NoWarn>CS0168;CS0219;CS0649;CS0414;CS0618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Entry.cs" />
+    <Compile Include="LanGUI.cs" />
+    <Compile Include="..\src\Log.cs" />
+    <Compile Include="..\src\NetProbe.cs" />
+    <Compile Include="..\src\PhotonLan.cs" />
+    <Compile Include="..\src\Redirect.cs" />
+    <Compile Include="..\src\PhotonServer\PhotonLiteServer.cs" />
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCoreDir)0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Photon3Unity3D">
+      <HintPath>$(PhotonDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(UnityEngineDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Target Name="CheckCoreRefs" BeforeTargets="ResolveAssemblyReferences">
+    <Message Importance="low" Text="Core refs: $(BepInExCoreDir) / $(ManagedDir)" />
+    <Error Condition="!Exists('$(BepInExCoreDir)0Harmony.dll')"
+           Text="找不到 0Harmony.dll：$(BepInExCoreDir)0Harmony.dll。请先给游戏装 BepInEx 5，或用 -p:GameDir=&quot;路径&quot; / 环境变量 TES2_GAME_DIR 指定目录。" />
+    <Error Condition="!Exists('$(PhotonDll)')"
+           Text="找不到 Photon3Unity3D.dll：$(PhotonDll)。请检查 GameDir / ManagedDir。" />
+  </Target>
+</Project>

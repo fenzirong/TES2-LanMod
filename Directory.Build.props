@@ -1,0 +1,91 @@
+<!--
+  ============================================================================
+  TES2-LanMod 全局构建设置（对所有子工程自动生效）
+
+  集中管理游戏目录发现，避免每个 .csproj 里重复硬编码绝对路径：
+
+    GameDir     游戏根目录（含 TheEscapists2_Data 的那层）
+    ManagedDir  托管 DLL 目录（Photon3Unity3D.dll / UnityEngine.dll 所在）
+    BepInExDir  BepInEx 5 安装目录（core\BepInEx.dll、core\0Harmony.dll 所在）
+
+  优先级（高 到 低）：
+    1. 命令行显式传入   dotnet build -p:GameDir="D:\...\The Escapists 2"
+    2. 环境变量         $env:TES2_GAME_DIR = "D:\...\The Escapists 2"
+    3. 已知 Steam 路径  E:\yl\...  然后 D:\SteamLibrary\...  然后 C:\Program Files (x86)\Steam\...
+    4. 本仓库回退       <repo>\.build（离线 / 无游戏的机器，配合 stubcheck 用）
+
+  ManagedDir 额外回退：若 GameDir 下没有 Managed，但 .build 根目录里直接放着
+  Photon3Unity3D.dll / UnityEngine.dll，则用 .build 根目录。
+  ============================================================================
+-->
+<Project>
+
+  <PropertyGroup Label="Tes2Paths">
+    <!-- 仓库根目录（带尾部反斜杠）与本地回退目录 -->
+    <Tes2RepoRoot>$(MSBuildThisFileDirectory)</Tes2RepoRoot>
+    <Tes2LocalBuildDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory).build'))</Tes2LocalBuildDir>
+  </PropertyGroup>
+
+  <!-- ======================== 1. GameDir ======================== -->
+  <PropertyGroup Label="GameDirDiscovery">
+    <!-- 1) 环境变量 TES2_GAME_DIR（-p:GameDir=... 是全局属性，优先级天然更高） -->
+    <GameDir Condition="'$(GameDir)' == '' and '$(TES2_GAME_DIR)' != ''">$(TES2_GAME_DIR)</GameDir>
+
+    <!-- 2) 已知 Steam 安装路径，取第一个真实存在（DLL 到位）的 -->
+    <GameDir Condition="'$(GameDir)' == '' and Exists('E:\yl\steam\steamapps\common\The Escapists 2\TheEscapists2_Data\Managed\Photon3Unity3D.dll')">E:\yl\steam\steamapps\common\The Escapists 2</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' and Exists('D:\SteamLibrary\steamapps\common\The Escapists 2\TheEscapists2_Data\Managed\Photon3Unity3D.dll')">D:\SteamLibrary\steamapps\common\The Escapists 2</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' and Exists('C:\Program Files (x86)\Steam\steamapps\common\The Escapists 2\TheEscapists2_Data\Managed\Photon3Unity3D.dll')">C:\Program Files (x86)\Steam\steamapps\common\The Escapists 2</GameDir>
+
+    <!-- 3) 本地回退：<repo>\.build -->
+    <GameDir Condition="'$(GameDir)' == ''">$(Tes2LocalBuildDir)</GameDir>
+    <GameDir>$([MSBuild]::NormalizeDirectory('$(GameDir)'))</GameDir>
+    <!-- 无论 GameDir 是全局属性(-p:)还是这里推导的，统一成带尾部反斜杠，后续拼接安全 -->
+    <Tes2GameDir>$([MSBuild]::EnsureTrailingSlash('$(GameDir)'))</Tes2GameDir>
+  </PropertyGroup>
+
+  <!-- ======================== 2. ManagedDir ======================== -->
+  <PropertyGroup Label="ManagedDirDiscovery">
+    <!-- 游戏本体目录 -->
+    <ManagedDir Condition="'$(ManagedDir)' == '' and Exists('$(Tes2GameDir)TheEscapists2_Data\Managed\Photon3Unity3D.dll')">$(Tes2GameDir)TheEscapists2_Data\Managed</ManagedDir>
+    <ManagedDir Condition="'$(ManagedDir)' == '' and Exists('$(Tes2GameDir)TheEscapists2_Data\Managed\UnityEngine.dll')">$(Tes2GameDir)TheEscapists2_Data\Managed</ManagedDir>
+    <!-- 本地回退：DLL 直接躺在 .build 根目录 -->
+    <ManagedDir Condition="'$(ManagedDir)' == '' and Exists('$(Tes2LocalBuildDir)Photon3Unity3D.dll')">$(Tes2LocalBuildDir)</ManagedDir>
+    <ManagedDir Condition="'$(ManagedDir)' == '' and Exists('$(Tes2LocalBuildDir)UnityEngine.dll')">$(Tes2LocalBuildDir)</ManagedDir>
+    <!-- 兜底：保持路径可读，让缺 DLL 的报错指向预期位置 -->
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(Tes2GameDir)TheEscapists2_Data\Managed</ManagedDir>
+    <ManagedDir>$([MSBuild]::NormalizeDirectory('$(ManagedDir)'))</ManagedDir>
+    <Tes2ManagedDir>$([MSBuild]::EnsureTrailingSlash('$(ManagedDir)'))</Tes2ManagedDir>
+  </PropertyGroup>
+
+  <!-- ======================== 3. BepInExDir ======================== -->
+  <PropertyGroup Label="BepInExDirDiscovery">
+    <BepInExDir Condition="'$(BepInExDir)' == '' and Exists('$(Tes2GameDir)BepInEx\core\BepInEx.dll')">$(Tes2GameDir)BepInEx</BepInExDir>
+    <BepInExDir Condition="'$(BepInExDir)' == '' and Exists('$(Tes2GameDir)bepinex21\BepInEx\core\BepInEx.dll')">$(Tes2GameDir)bepinex21\BepInEx</BepInExDir>
+    <BepInExDir Condition="'$(BepInExDir)' == '' and Exists('$(Tes2GameDir)bepinex\BepInEx\core\BepInEx.dll')">$(Tes2GameDir)bepinex\BepInEx</BepInExDir>
+    <BepInExDir Condition="'$(BepInExDir)' == '' and Exists('$(Tes2GameDir)bepinex86\BepInEx\core\BepInEx.dll')">$(Tes2GameDir)bepinex86\BepInEx</BepInExDir>
+    <BepInExDir Condition="'$(BepInExDir)' == ''">$(Tes2GameDir)BepInEx</BepInExDir>
+    <BepInExDir>$([MSBuild]::NormalizeDirectory('$(BepInExDir)'))</BepInExDir>
+    <Tes2BepInExDir>$([MSBuild]::EnsureTrailingSlash('$(BepInExDir)'))</Tes2BepInExDir>
+
+    <!-- 常用 DLL 快捷属性（路径均已保证带尾部反斜杠） -->
+    <BepInExCoreDir>$(Tes2BepInExDir)core\</BepInExCoreDir>
+    <PhotonDll>$(Tes2ManagedDir)Photon3Unity3D.dll</PhotonDll>
+    <UnityEngineDll>$(Tes2ManagedDir)UnityEngine.dll</UnityEngineDll>
+
+    <!-- 游戏 + BepInEx 是否就绪（供工程做条件判断） -->
+    <GameDllsAvailable>false</GameDllsAvailable>
+    <GameDllsAvailable Condition="Exists('$(PhotonDll)') and Exists('$(UnityEngineDll)')">true</GameDllsAvailable>
+    <BepInExAvailable>false</BepInExAvailable>
+    <BepInExAvailable Condition="Exists('$(BepInExCoreDir)BepInEx.dll')">true</BepInExAvailable>
+  </PropertyGroup>
+
+  <!-- =================== 4. 路径回显（排错用） =================== -->
+  <!-- 用法：dotnet build <proj> -p:Tes2EchoPaths=true  或  -getProperty:GameDir -->
+  <Target Name="Tes2EchoPaths" Condition="'$(Tes2EchoPaths)' == 'true'">
+    <Message Importance="high" Text="GameDir      = $(GameDir)" />
+    <Message Importance="high" Text="ManagedDir   = $(ManagedDir)" />
+    <Message Importance="high" Text="BepInExDir   = $(BepInExDir)" />
+    <Message Importance="high" Text="Game DLLs    = $(GameDllsAvailable)   BepInEx = $(BepInExAvailable)" />
+  </Target>
+
+</Project>
