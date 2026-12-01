@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Track 3：多客户端协议测试套件（纯测试工程，不改动 src/ 与 core/）。
+       把共享实现链接进来，在本机跑一份内嵌 PhotonLiteServer，再用裸 UDP 手搓的
+       ENet + Protocol16 客户端从外部驱动它 —— 与真实 PUN 客户端走同一条链路。
+         ..\..\src\Log.cs                            （TES2.LanMod.ILog / NullLog）
+         ..\..\src\PhotonServer\PhotonLiteServer.cs  （TES2.LanMod.PhotonLiteServer）
+       Photon3Unity3D.dll 路径由 Directory.Build.props 的 $(PhotonDll) 提供（与 EmbedServerTest.csproj 一致）。 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>MultiClientTest</AssemblyName>
+    <RootNamespace>MultiClientTest</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <NoWarn>CS0168;CS0219;CS0649;CS0414;CS0162;CS0618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\..\src\Log.cs" Link="Log.cs" />
+    <Compile Include="..\..\src\PhotonServer\PhotonLiteServer.cs" Link="PhotonLiteServer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Photon3Unity3D">
+      <HintPath>$(PhotonDll)</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckPhotonDll" BeforeTargets="ResolveAssemblyReferences">
+    <Message Importance="low" Text="MultiClientTest Photon ref: $(PhotonDll)" />
+    <Error Condition="!Exists('$(PhotonDll)')"
+           Text="找不到 Photon3Unity3D.dll：$(PhotonDll)。请用 -p:GameDir=&quot;路径&quot; 或环境变量 TES2_GAME_DIR 指定游戏目录。" />
+  </Target>
+</Project>

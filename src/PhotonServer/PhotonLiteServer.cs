@@ -78,6 +78,7 @@ namespace TES2.LanMod
         const byte CmdPing = 5;
         const byte CmdSendReliable = 6;
         const byte CmdSendUnreliable = 7;
+        const byte CmdSendFragment = 8;      // ★ 大包（>1150B）在这里被 ENET 切成多片，必须重组
 
         // ================= ParameterCode（实测自 Assembly-CSharp.ParameterCode）=================
         const byte PEncryptionData = 192;
@@ -123,6 +124,17 @@ namespace TES2.LanMod
         const byte PProperties = 251;
         const byte PBroadcast = 250;
         const byte PReceiverGroup = 246;
+
+        // ---- RaiseEvent 的缓存策略（ParameterCode.Cache = 247）----
+        // PUN 的 PhotonNetwork.Instantiate / Buffered RPC 全部靠它：房主把 Ev 202/200 写进
+        // 房间缓存，后进房的玩家由服务端重放。不处理 247 时新玩家永远看不到已生成的物体。
+        const byte PCache = 247;
+        const byte CacheNone = 0;
+        const byte CacheAddToRoom = 4;              // AddToRoomCache
+        const byte CacheAddToRoomGlobal = 5;        // AddToRoomCacheGlobal
+        const byte CacheRemoveFromRoom = 6;         // RemoveFromRoomCache
+        const byte CacheRemoveForActorsLeft = 7;    // RemoveFromRoomCacheForActorsLeft
+        const int MaxCachedEventPerRoom = 512;      // 单房间缓存条数上限，防爆内存
 
         // ================= 超时 / 上限 =================
         const int IdleTimeoutMs = 30000;      // 空闲 30s 淘汰
@@ -219,14 +231,438 @@ namespace TES2.LanMod
         {
             _peers.Clear();
             _seqByPeer.Clear();
-            _freeActors.Clear();
+            _fragments.Clear();      // ★ 半成品分片随服务端重启一起作废
             _roomGrants.Clear();     // ★ 跨 socket 房间授权随服务端重启一起作废
-            _roomProps.Clear();
-            _nextActor = 0;
+            _rooms.Clear();          // ★ 房间状态（ActorNr 序列 / MasterClient / 属性 / 缓存）
             _tokenSeq = 0;
+            _peerSeq = 0;
         }
 
-        static readonly Dictionary<string, PhotonHashtable> _roomProps = new Dictionary<string, PhotonHashtable>();
+        // ================= 房间状态（per-room）=================
+        // ★ 为什么要 per-room：房间属性、房间内 ActorNr 序列、MasterClient 都是「房间内」概念。
+        //   原来用全局 _roomProps + 全局 _nextActor，实测两个客户端就翻车：
+        //   远端先连 MasterServer 拿到 actorNr=1 → 房主建房变成 2 → 远端入房又拿到 1
+        //   → 远端（actorNr 更小）被当成 MasterClient，房主的 PhotonView 归属全错。
+        sealed class RoomState
+        {
+            public string Name = "";
+            public string CreatorToken;              // 建房者的 Secret（锁住 1 号位：房主恒为 ActorNr=1）
+            public string CreatorUserId;             // ★ 建房者的 225(UserId)：Token 是 per-socket 生成的，
+                                                     //   MasterServer 与 GameServer 是两条不同 socket → Token 必然不同，
+                                                     //   只认 Token 的话房主在 GameServer 阶段拿不到 1 号位（实测拿到 2）。
+            public int NextActorNr = 2;              // 1 号位永远留给建房者，普通成员从 2 起
+            public int MasterClientId;
+            public PhotonHashtable Props = new PhotonHashtable();
+            public List<CachedEvent> EventCache = new List<CachedEvent>();
+        }
+
+        /// <summary>RaiseEvent 缓存条目（ParameterCode.Cache = 247 / 4,5）。</summary>
+        sealed class CachedEvent
+        {
+            public int ActorNr;      // 0 = 全局缓存（AddToRoomCacheGlobal）
+            public byte Code;
+            public object Data;
+            public byte Group;
+            public bool Global;
+        }
+
+        static readonly Dictionary<string, RoomState> _rooms =
+            new Dictionary<string, RoomState>(StringComparer.Ordinal);
+
+        static RoomState GetOrCreateRoomLocked(string roomName)
+        {
+            string name = string.IsNullOrEmpty(roomName) ? "lan" : roomName;
+            RoomState room;
+            if (!_rooms.TryGetValue(name, out room) || room == null)
+            {
+                room = new RoomState();
+                room.Name = name;
+                _rooms[name] = room;
+            }
+            return room;
+        }
+
+        static RoomState FindRoomLocked(string roomName)
+        {
+            if (string.IsNullOrEmpty(roomName)) return null;
+            RoomState room;
+            _rooms.TryGetValue(roomName, out room);
+            return room;
+        }
+
+        /// <summary>房间当前成员数。调用方必须持有 _sync。</summary>
+        static int CountRoomMembersLocked(string roomName)
+        {
+            int n = 0;
+            foreach (var kv in _peers)
+            {
+                PeerCtx p = kv.Value;
+                if (!p.InRoom || p.ActorNr <= 0) continue;
+                if (!string.IsNullOrEmpty(roomName) && p.RoomName != roomName) continue;
+                n++;
+            }
+            return n;
+        }
+
+        static bool ActorInRoomLocked(string roomName, int actorNr)
+        {
+            if (actorNr <= 0) return false;
+            foreach (var kv in _peers)
+            {
+                PeerCtx p = kv.Value;
+                if (!p.InRoom || p.ActorNr != actorNr) continue;
+                if (!string.IsNullOrEmpty(roomName) && p.RoomName != roomName) continue;
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>房间内 ActorNr 最小的成员（MasterClient 改选用）。调用方必须持有 _sync。</summary>
+        static PeerCtx FindLowestActorLocked(string roomName, int exceptActorNr)
+        {
+            PeerCtx best = null;
+            foreach (var kv in _peers)
+            {
+                PeerCtx p = kv.Value;
+                if (!p.InRoom || p.ActorNr <= 0) continue;
+                if (p.ActorNr == exceptActorNr) continue;
+                if (!string.IsNullOrEmpty(roomName) && p.RoomName != roomName) continue;
+                if (best == null || p.ActorNr < best.ActorNr) best = p;
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// 该 ActorNr 是否已被房间内某个 peer 占用。★ 判据是 ActorRoom/RoomName 而不是 InRoom：
+        /// GameServer 阶段 Authenticate 时就已分配号位，CreateGame/JoinGame 才置 InRoom，
+        /// 只认 InRoom 会让两个同时认证的连接抢到同一个号。调用方必须持有 _sync。
+        /// </summary>
+        static bool ActorSlotTakenLocked(string roomName, int actorNr)
+        {
+            if (actorNr <= 0) return false;
+            foreach (var kv in _peers)
+            {
+                PeerCtx p = kv.Value;
+                if (p == null || p.ActorNr != actorNr) continue;
+                string rn = !string.IsNullOrEmpty(p.ActorRoom) ? p.ActorRoom : p.RoomName;
+                if (string.IsNullOrEmpty(rn) || rn != roomName) continue;
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 该 peer 是不是本房间的建房者。★ 身份要同时认 Secret 与 UserId：
+        /// MasterServer 阶段建房的 socket 与 GameServer 阶段真正入房的 socket 是两条不同连接，
+        /// 各自生成的 Token 不同（只有客户端回传 221 时才可能相同），所以只比 Token 会让房主丢 1 号位。
+        /// 调用方必须持有 _sync。
+        /// </summary>
+        static bool IsCreatorLocked(RoomState room, PeerCtx ctx)
+        {
+            if (room == null || ctx == null) return false;
+            if (!string.IsNullOrEmpty(room.CreatorToken) && !string.IsNullOrEmpty(ctx.Token) &&
+                room.CreatorToken == ctx.Token) return true;
+            if (!string.IsNullOrEmpty(room.CreatorUserId) && !string.IsNullOrEmpty(ctx.UserId) &&
+                room.CreatorUserId == ctx.UserId) return true;
+            return false;
+        }
+
+        /// <summary>
+        /// 房间内 ActorNr 分配：房主（建房者，靠 CreatorToken / CreatorUserId 认人）恒为 1，其他人按入房顺序 2,3,4…
+        /// ★ 与旧的全局计数器相比，这里只看「本房间」的占用情况：大厅 / MasterServer 阶段的
+        ///   连接不参与房间号位，所以 2 一定属于第二个真正进房的人。调用方必须持有 _sync。
+        /// </summary>
+        static int AllocateRoomActorLocked(RoomState room, PeerCtx ctx)
+        {
+            if (room == null) return 0;
+
+            bool isCreator = IsCreatorLocked(room, ctx);
+
+            // 1 号位被 CreatorToken 预留：只有建房者能拿，且没被别人占着
+            if (isCreator && !ActorSlotTakenLocked(room.Name, 1)) return 1;
+
+            if (room.NextActorNr < 2) room.NextActorNr = 2;
+            int guard = 0;
+            while (ActorSlotTakenLocked(room.Name, room.NextActorNr) && guard++ < 256) room.NextActorNr++;
+            return room.NextActorNr++;
+        }
+
+        /// <summary>
+        /// 给 peer 补齐房间号位（幂等）：同一 peer 在同一房间重复调用只会得到同一个 ActorNr。
+        /// 顺手把房间的 MasterClientId(248) 补齐。调用方必须持有 _sync。
+        /// </summary>
+        static int ResolveRoomActorLocked(PeerCtx ctx, RoomState room)
+        {
+            if (ctx == null || room == null) return 0;
+
+            if (ctx.ActorNr > 0 && ctx.ActorRoom == room.Name)
+            {
+                if (room.MasterClientId <= 0) SetMasterLocked(room, ctx.ActorNr);
+                return ctx.ActorNr;
+            }
+
+            ctx.ActorNr = AllocateRoomActorLocked(room, ctx);
+            ctx.ActorRoom = room.Name;
+            if (room.MasterClientId <= 0) SetMasterLocked(room, ctx.ActorNr);
+            return ctx.ActorNr;
+        }
+
+        /// <summary>建立/接管的房间把建房者钉在 1 号位（1 号还没被别人占时才动手）。调用方必须持有 _sync。</summary>
+        static void ClaimCreatorSlotLocked(RoomState room, PeerCtx ctx)
+        {
+            if (room == null || ctx == null) return;
+
+            if (string.IsNullOrEmpty(room.CreatorToken)) room.CreatorToken = ctx.Token;
+            if (string.IsNullOrEmpty(room.CreatorUserId)) room.CreatorUserId = ctx.UserId;
+            if (!IsCreatorLocked(room, ctx)) return;
+            if (room.NextActorNr < 2) room.NextActorNr = 2;
+            if (ctx.ActorNr == 1) { ctx.ActorRoom = room.Name; SetMasterLocked(room, 1); return; }
+
+            foreach (var kv in _peers)
+            {
+                PeerCtx p = kv.Value;
+                if (p == null || p == ctx || p.ActorNr != 1) continue;
+                string rn = !string.IsNullOrEmpty(p.ActorRoom) ? p.ActorRoom : p.RoomName;
+                if (rn != room.Name) continue;
+                return;                       // 1 号已被别人（先入房的人）占着，让位保持稳定
+            }
+
+            ctx.ActorNr = 1;
+            ctx.ActorRoom = room.Name;
+            SetMasterLocked(room, 1);
+        }
+
+        /// <summary>写 MasterClientId(248)：房间状态与 Props 同步（客户端从 248 认房主）。调用方必须持有 _sync。</summary>
+        static void SetMasterLocked(RoomState room, int masterActorNr)
+        {
+            if (room == null) return;
+            room.MasterClientId = masterActorNr;
+            if (masterActorNr > 0) room.Props[PGameProperties] = masterActorNr;
+        }
+
+        /// <summary>MasterClient 缺失或已不在房间时，补成房间内 ActorNr 最小的成员。调用方必须持有 _sync。</summary>
+        static void EnsureMasterLocked(RoomState room)
+        {
+            if (room == null) return;
+            if (room.MasterClientId > 0 && ActorInRoomLocked(room.Name, room.MasterClientId)) return;
+
+            PeerCtx lowest = FindLowestActorLocked(room.Name, 0);
+            SetMasterLocked(room, lowest != null ? lowest.ActorNr : 0);
+        }
+
+        /// <summary>收回 peer 的房间号位（离房但连接仍在：OpLeave）。调用方必须持有 _sync。</summary>
+        static void ReleaseRoomActorLocked(PeerCtx ctx)
+        {
+            if (ctx == null) return;
+            ctx.ActorNr = 0;
+            ctx.ActorRoom = null;
+            ctx.InRoom = false;
+            ctx.JoinAnnounced = false;
+        }
+
+        /// <summary>房间空了出来就整体回收（属性 / 缓存 / ActorNr 序列一起丢掉）。调用方必须持有 _sync。</summary>
+        static void RemoveRoomLocked(string roomName)
+        {
+            if (string.IsNullOrEmpty(roomName)) return;
+            if (CountRoomMembersLocked(roomName) > 0) return;
+            if (_rooms.Remove(roomName)) Log("房间 \"" + roomName + "\" 已无成员，回收房间状态");
+        }
+
+        // ---- 房间事件缓存（ParameterCode.Cache = 247）----
+
+        /// <summary>写入房间缓存（超上限先丢最旧的一条）。调用方必须持有 _sync。</summary>
+        static void CacheEventLocked(RoomState room, CachedEvent ev)
+        {
+            if (room == null || ev == null) return;
+            while (room.EventCache.Count >= MaxCachedEventPerRoom) room.EventCache.RemoveAt(0);
+            room.EventCache.Add(ev);
+        }
+
+        /// <summary>Cache=6 RemoveFromRoomCache：按 Code / Data / ActorNr 过滤删除。调用方必须持有 _sync。</summary>
+        static int RemoveCachedEventsLocked(RoomState room, byte code, object data, int actorNr)
+        {
+            if (room == null || room.EventCache.Count == 0) return 0;
+            int removed = 0;
+            for (int i = room.EventCache.Count - 1; i >= 0; i--)
+            {
+                CachedEvent e = room.EventCache[i];
+                if (code != 0 && e.Code != code) continue;
+                if (data != null && !Equals(e.Data, data)) continue;
+                if (actorNr != 0 && e.ActorNr != actorNr) continue;
+                room.EventCache.RemoveAt(i);
+                removed++;
+            }
+            return removed;
+        }
+
+        /// <summary>玩家离场：清掉他的非全局缓存事件。调用方必须持有 _sync。</summary>
+        static int RemoveCachedEventsForActorLocked(RoomState room, int actorNr)
+        {
+            if (room == null || room.EventCache.Count == 0 || actorNr <= 0) return 0;
+            int removed = 0;
+            for (int i = room.EventCache.Count - 1; i >= 0; i--)
+            {
+                CachedEvent e = room.EventCache[i];
+                if (e.Global || e.ActorNr != actorNr) continue;
+                room.EventCache.RemoveAt(i);
+                removed++;
+            }
+            return removed;
+        }
+
+        /// <summary>Cache=7 RemoveFromRoomCacheForActorsLeft：清掉「已不在房间」的 actor 的非全局事件。</summary>
+        static int RemoveCachedEventsForActorsLeftLocked(RoomState room)
+        {
+            if (room == null || room.EventCache.Count == 0) return 0;
+            int removed = 0;
+            for (int i = room.EventCache.Count - 1; i >= 0; i--)
+            {
+                CachedEvent e = room.EventCache[i];
+                if (e.Global || e.ActorNr <= 0) continue;
+                if (ActorInRoomLocked(room.Name, e.ActorNr)) continue;
+                room.EventCache.RemoveAt(i);
+                removed++;
+            }
+            return removed;
+        }
+
+        /// <summary>
+        /// 玩家离场后统一维护房间状态：清其非全局缓存、必要时改选 MasterClient、空房间回收。
+        /// 返回被清掉的缓存条数；newMasterId &gt; 0 时 promo 是需要广播 EvPropertiesChanged 的成员快照。
+        /// 调用方必须持有 _sync。
+        /// </summary>
+        static int LeaveRoomStateLocked(string roomName, int leftActorNr, out int newMasterId, out List<PeerCtx> promo)
+        {
+            newMasterId = 0;
+            promo = null;
+
+            RoomState room = FindRoomLocked(roomName);
+            if (room == null) return 0;
+
+            int purged = leftActorNr > 0 ? RemoveCachedEventsForActorLocked(room, leftActorNr) : 0;
+
+            PeerCtx next = FindLowestActorLocked(roomName, 0);
+            if (next == null)
+            {
+                RemoveRoomLocked(roomName);     // 房间空了：MasterClient / 缓存 / 序列一起丢
+                return purged;
+            }
+
+            // 走的人正好是房主（或房主号位已失效）→ 提拔房间内 ActorNr 最小的成员
+            if (leftActorNr > 0 && room.MasterClientId == leftActorNr)
+            {
+                SetMasterLocked(room, next.ActorNr);       // 248 = MasterClientId，客户端据它认 master
+                newMasterId = next.ActorNr;
+                promo = SnapshotRoomLocked(roomName, null);
+            }
+            else
+            {
+                EnsureMasterLocked(room);
+            }
+            return purged;
+        }
+
+        /// <summary>MasterClient 改选后广播 EvPropertiesChanged(253)：251 = {(byte)248: 新 master}。</summary>
+        static void BroadcastMasterChanged(List<PeerCtx> targets, int newMasterId)
+        {
+            if (newMasterId <= 0 || targets == null || targets.Count == 0) return;
+
+            var props = new PhotonHashtable();
+            props[PGameProperties] = newMasterId;
+
+            var prm = new Dictionary<byte, object>();
+            prm[PActorNr] = newMasterId;
+            prm[PProperties] = props;
+
+            int sent = SendEventTo(targets, EvPropertiesChanged, prm, null);
+            Log("     MasterClient 改选 → actorNr=" + newMasterId + "（广播给 " + sent + " 个成员）");
+        }
+
+        // ================= ENet 分片重组 =================
+        // 客户端把 >1150B 的可靠包（例：SetProperties 里 2042B 的 NPC 数据）拆成
+        // CMD_SEND_FRAGMENT(8)。不重组就会在 Deserialize 处报 255 pos: 1150 bytes: 1150。
+        struct FragmentKey : IEquatable<FragmentKey>
+        {
+            public readonly IPEndPoint Ep;
+            public readonly byte Channel;
+            public readonly int StartSeqNum;
+
+            public FragmentKey(IPEndPoint ep, byte channel, int startSeqNum)
+            {
+                Ep = ep;
+                Channel = channel;
+                StartSeqNum = startSeqNum;
+            }
+
+            public bool Equals(FragmentKey other)
+            {
+                return StartSeqNum == other.StartSeqNum && Channel == other.Channel && Equals(Ep, other.Ep);
+            }
+
+            public override bool Equals(object obj)
+            {
+                return obj is FragmentKey && Equals((FragmentKey)obj);
+            }
+
+            public override int GetHashCode()
+            {
+                int h = StartSeqNum;
+                h = unchecked((h * 397) ^ Channel);
+                h = unchecked((h * 397) ^ (Ep == null ? 0 : Ep.GetHashCode()));
+                return h;
+            }
+        }
+
+        sealed class FragmentAssembly
+        {
+            public byte[] Buffer;
+            public bool[] Received;
+            public int FragmentCount;
+            public int ReceivedCount;
+            public int TotalLength;
+            public DateTime LastUpdateUtc = DateTime.UtcNow;
+        }
+
+        const int MaxFragmentCount = 128;
+        const int MaxFragmentTotalLength = 524288;      // 512KB 单包上限
+        const int MaxFragmentAssemblies = 256;          // 同时在拼的批次上限
+        const int FragmentAssemblyTimeoutMs = 15000;    // 15s 收不齐就丢
+        const int MaxFragmentPayload = 1100;            // 发送侧单片负载上限
+
+        static readonly Dictionary<FragmentKey, FragmentAssembly> _fragments =
+            new Dictionary<FragmentKey, FragmentAssembly>();
+
+        /// <summary>丢弃该 peer 的所有半成品分片（RemovePeer 用）。调用方必须持有 _sync。</summary>
+        static void DropFragmentsLocked(IPEndPoint ep)
+        {
+            if (_fragments.Count == 0) return;
+            List<FragmentKey> dead = null;
+            foreach (var kv in _fragments)
+            {
+                if (!Equals(kv.Key.Ep, ep)) continue;
+                if (dead == null) dead = new List<FragmentKey>();
+                dead.Add(kv.Key);
+            }
+            if (dead == null) return;
+            for (int i = 0; i < dead.Count; i++) _fragments.Remove(dead[i]);
+        }
+
+        /// <summary>丢弃超过 FragmentAssemblyTimeoutMs 没收齐的分片（EvictStalePeers 用）。调用方必须持有 _sync。</summary>
+        static void EvictStaleFragmentsLocked()
+        {
+            if (_fragments.Count == 0) return;
+            DateTime now = DateTime.UtcNow;
+            List<FragmentKey> dead = null;
+            foreach (var kv in _fragments)
+            {
+                if ((now - kv.Value.LastUpdateUtc).TotalMilliseconds < FragmentAssemblyTimeoutMs) continue;
+                if (dead == null) dead = new List<FragmentKey>();
+                dead.Add(kv.Key);
+            }
+            if (dead == null) return;
+            for (int i = 0; i < dead.Count; i++) _fragments.Remove(dead[i]);
+            Log("清理超时未收齐的分片批次 " + dead.Count + " 个");
+        }
 
         // ================= 接收循环 =================
         static void Loop()
@@ -318,15 +754,33 @@ namespace TES2.LanMod
 
                 // Size 字段包含命令头本身（NCommand.SerializeHeader 行为）
                 int headLen = 12;
-                if (cmdType == 7) { if (pos + 4 > b.Length) { Log("不可靠命令头截断"); break; } pos += 4; headLen = 16; }
-                else if (cmdType == 8) { if (pos + 20 > b.Length) { Log("分片命令头截断"); break; } pos += 20; headLen = 32; }
+                int fragStartSeqNum = 0, fragCount = 0, fragNumber = 0, fragTotal = 0, fragOffset = 0;
+
+                if (cmdType == CmdSendUnreliable)
+                {
+                    if (pos + 4 > b.Length) { if (_verbose) Log("不可靠命令头截断"); break; }
+                    pos += 4;                                   // unreliableSeq
+                    headLen = 16;
+                }
+                else if (cmdType == CmdSendFragment)
+                {
+                    // ★ 20 字节分片头（紧跟在 12 字节 ENet 命令头之后），不带它就是 255 vs 1150 的错位
+                    if (pos + 20 > b.Length) { if (_verbose) Log("分片命令头截断"); break; }
+                    fragStartSeqNum = ReadI32(b, ref pos);
+                    fragCount = ReadI32(b, ref pos);
+                    fragNumber = ReadI32(b, ref pos);
+                    fragTotal = ReadI32(b, ref pos);
+                    fragOffset = ReadI32(b, ref pos);
+                    headLen = 32;
+                }
 
                 int len = size - headLen;
                 bool reliable = (cmdFlags & 1) != 0;
 
                 if (len < 0 || pos + len > b.Length)
                 {
-                    Log("命令长度异常 size=" + size + " head=" + headLen + " 剩余=" + (b.Length - pos));
+                    if (_verbose)
+                        Log("命令长度异常 size=" + size + " head=" + headLen + " 剩余=" + (b.Length - pos));
                     break;
                 }
                 byte[] payload = new byte[len];
@@ -380,41 +834,127 @@ namespace TES2.LanMod
                     continue;   // 只靠 ACK 维持
                 }
 
-                if (len >= 2 && payload[0] == 0xF3)
+                if (cmdType == CmdSendFragment)
                 {
-                    byte msgType = (byte)(payload[1] & 0x7F);
-                    bool enc = (payload[1] & 0x80) != 0;
-                    byte[] body = Slice(payload, 2);
-                    if (enc)
-                    {
-                        object crypto = null;
-                        lock (_sync)
-                        {
-                            PeerCtx c;
-                            if (_peers.TryGetValue(from, out c)) crypto = c.Crypto;
-                        }
-                        if (crypto != null)
-                        {
-                            try
-                            {
-                                body = DecryptWithProvider(crypto, body);
-                            }
-                            catch (Exception de)
-                            {
-                                Log("     解密加密消息失败 (msgType=" + MsgName(msgType) + "): " + de.Message);
-                                continue;
-                            }
-                        }
-                        else
-                        {
-                            Log("     收到加密消息但未建立 DH 密钥，跳过 (msgType=" + MsgName(msgType) + ")");
-                            continue;
-                        }
-                    }
-                    if (_verbose) Log("     消息 msgType=" + MsgName(msgType) + " encrypted=" + enc +
-                                      " body=" + Hex(body));
-                    OnMessage(from, peerId, challenge, msgType, body);
+                    HandleFragment(from, peerId, challenge, channel,
+                                   fragStartSeqNum, fragCount, fragNumber, fragTotal, fragOffset, payload);
+                    continue;
                 }
+
+                ProcessPayload(from, peerId, challenge, payload);
+            }
+        }
+
+        /// <summary>
+        /// 0xF3 消息统一入口：解密（若加密）→ OnMessage。
+        /// 普通命令的 payload 直接进来；分片收齐后的整包也从这里进，行为与不分片时完全一致。
+        /// </summary>
+        static void ProcessPayload(IPEndPoint from, short peerId, int challenge, byte[] payload)
+        {
+            if (payload == null || payload.Length < 2 || payload[0] != 0xF3) return;
+
+            byte msgType = (byte)(payload[1] & 0x7F);
+            bool enc = (payload[1] & 0x80) != 0;
+            byte[] body = Slice(payload, 2);
+            if (enc)
+            {
+                object crypto = null;
+                lock (_sync)
+                {
+                    PeerCtx c;
+                    if (_peers.TryGetValue(from, out c)) crypto = c.Crypto;
+                }
+                if (crypto != null)
+                {
+                    try
+                    {
+                        body = DecryptWithProvider(crypto, body);
+                    }
+                    catch (Exception de)
+                    {
+                        Log("     解密加密消息失败 (msgType=" + MsgName(msgType) + "): " + de.Message);
+                        return;
+                    }
+                }
+                else
+                {
+                    Log("     收到加密消息但未建立 DH 密钥，跳过 (msgType=" + MsgName(msgType) + ")");
+                    return;
+                }
+            }
+            if (_verbose) Log("     消息 msgType=" + MsgName(msgType) + " encrypted=" + enc + " body=" + Hex(body));
+            OnMessage(from, peerId, challenge, msgType, body);
+        }
+
+        /// <summary>
+        /// CMD_SEND_FRAGMENT(8) 收片：按 (IPEndPoint, channel, startSeqNum) 归组，齐了整包送管线。
+        /// 典型来源：SetProperties 里 2042B 的 NPC 数据（客户端 >1150B 一律分片发）。
+        /// </summary>
+        static void HandleFragment(IPEndPoint from, short peerId, int challenge, byte channel,
+                                   int startSeqNum, int fragmentCount, int fragmentNumber,
+                                   int totalLength, int fragmentOffset, byte[] chunk)
+        {
+            int len = chunk != null ? chunk.Length : 0;
+
+            bool invalid =
+                fragmentCount < 1 || fragmentCount > MaxFragmentCount ||
+                fragmentNumber < 0 || fragmentNumber >= fragmentCount ||
+                totalLength <= 0 || totalLength > MaxFragmentTotalLength ||
+                fragmentOffset < 0 || (long)fragmentOffset + len > totalLength;
+
+            if (invalid)
+            {
+                Log("     分片头非法 startSeq=" + startSeqNum + " count=" + fragmentCount +
+                    " no=" + fragmentNumber + " total=" + totalLength + " off=" + fragmentOffset +
+                    " len=" + len + "，丢弃");
+                return;
+            }
+
+            byte[] complete = null;
+            var key = new FragmentKey(from, channel, startSeqNum);
+
+            lock (_sync)
+            {
+                FragmentAssembly asm;
+                if (!_fragments.TryGetValue(key, out asm) || asm == null ||
+                    asm.Buffer == null || asm.Received == null ||
+                    asm.TotalLength != totalLength || asm.FragmentCount != fragmentCount)
+                {
+                    if (_fragments.Count >= MaxFragmentAssemblies)
+                    {
+                        EvictStaleFragmentsLocked();
+                        if (_fragments.Count >= MaxFragmentAssemblies) _fragments.Clear();
+                    }
+                    asm = new FragmentAssembly();
+                    asm.Buffer = new byte[totalLength];
+                    asm.Received = new bool[fragmentCount];
+                    asm.FragmentCount = fragmentCount;
+                    asm.TotalLength = totalLength;
+                    _fragments[key] = asm;
+                }
+
+                asm.LastUpdateUtc = DateTime.UtcNow;
+                if (len > 0) Buffer.BlockCopy(chunk, 0, asm.Buffer, fragmentOffset, len);
+
+                if (!asm.Received[fragmentNumber])
+                {
+                    asm.Received[fragmentNumber] = true;
+                    asm.ReceivedCount++;
+                }
+
+                if (asm.ReceivedCount >= asm.FragmentCount)
+                {
+                    _fragments.Remove(key);
+                    complete = asm.Buffer;
+                }
+            }
+
+            if (complete != null)
+            {
+                if (_verbose)
+                    Log("     ≈ 分片重组完成 startSeq=" + startSeqNum + " " + fragmentCount + " 片 → " +
+                        complete.Length + "B，交给消息管线");
+                ProcessPayload(from, peerId, challenge, complete);
             }
         }
 
@@ -551,7 +1091,8 @@ namespace TES2.LanMod
             public IPEndPoint Ep;
             public short PeerId = -1;
             public int Challenge;
-            public int ActorNr;
+            public int Seq;               // ★ 连接序号（全局单调）：名字 / UserId 的兜底来源，不占房间号位
+            public int ActorNr;           // ★ 房间内号位：只在房间里才有值（0 = 还没进任何房间）
             public string Name = "";
             public string UserId;
             public string Token;
@@ -561,15 +1102,17 @@ namespace TES2.LanMod
             public bool InRoom;           // 只有 GameServer 阶段的建房/入房才算真正入房
             public bool JoinAnnounced;    // EvJoin 已广播过（Authenticate 与 227/226 走同一条路，别发两遍）
             public string RoomName = "";
+            public string ActorRoom;      // ★ 该 ActorNr 是在哪个房间分配的（per-room 号位，换房要重新分配）
             public object Crypto;         // Photon.SocketServer.Security.DiffieHellmanCryptoProvider 实例
         }
 
         static readonly Dictionary<IPEndPoint, PeerCtx> _peers = new Dictionary<IPEndPoint, PeerCtx>();
         static readonly Dictionary<IPEndPoint, Dictionary<byte, int>> _seqByPeer =
             new Dictionary<IPEndPoint, Dictionary<byte, int>>();
-        static readonly Stack<int> _freeActors = new Stack<int>();
-        static int _nextActor;
+        // ★ 全局 _freeActors / _nextActor 已删除：ActorNr 现在是 per-room 概念（见 RoomState/AllocateRoomActorLocked），
+        //   旧的全局计数器会让大厅连接也吃掉号位，两个客户端就会出现「房主拿到 2、外人拿到 1」。
         static int _tokenSeq;     // Secret 必须全程唯一：actorNr 会被回收复用，用 actorNr 派生 token 会撞车
+        static int _peerSeq;      // 连接序号：NameServer/MasterServer 阶段还没有 ActorNr，名字与 UserId 靠它区分
 
         // ================= 跨 socket 房间授权 =================
         // MasterServer 阶段回 230 之后，PUN 会断开并新开一个 UDP socket（新 IPEndPoint → 新 PeerCtx）
@@ -622,7 +1165,9 @@ namespace TES2.LanMod
         /// 新 socket 的 Authenticate 认领授权。**221(Secret) 是权威身份**：请求里只要带了 Secret
         /// 就只用 Secret 命中，绝不回退到 UserId —— 多个客户端可能共用同一个 UserId，回退会把
         /// 仍处于 MasterServer 阶段的连接误判成 GameServer 阶段（它就拿不到 230 了）。
-        /// 命中后条目**保留**（不删）：PUN 可能重发 Authenticate，过期交给 Purge 处理。
+        /// ★ 命中即**消费**（连同 Secret/UserId 两个键一起删）：授权是「一次性换乘票」，同一条
+        ///   连接上的重发 Authenticate 靠 ctx.RoomGranted 认，不需要再查表；不删的话同一个
+        ///   UserId 之后再开的新 socket 会被残留授权直接认成 GameServer 阶段，永远拿不到 230。
         /// </summary>
         static bool TryGetRoomGrantLocked(string secret, string userId, out RoomGrant grant)
         {
@@ -631,11 +1176,35 @@ namespace TES2.LanMod
 
             if (!string.IsNullOrEmpty(secret))
             {
-                _roomGrants.TryGetValue(SecretGrantKey(secret), out grant);
-                return grant != null;
+                if (!_roomGrants.TryGetValue(SecretGrantKey(secret), out grant) || grant == null) return false;
             }
-            if (!string.IsNullOrEmpty(userId)) _roomGrants.TryGetValue(UserGrantKey(userId), out grant);
-            return grant != null;
+            else if (!string.IsNullOrEmpty(userId))
+            {
+                if (!_roomGrants.TryGetValue(UserGrantKey(userId), out grant) || grant == null) return false;
+            }
+            else
+            {
+                return false;
+            }
+
+            ConsumeRoomGrantLocked(grant);
+            return true;
+        }
+
+        /// <summary>把指向同一个授权对象的所有键（s: / u:）一起摘掉。调用方必须持有 _sync。</summary>
+        static void ConsumeRoomGrantLocked(RoomGrant grant)
+        {
+            if (grant == null || _roomGrants.Count == 0) return;
+
+            List<string> dead = null;
+            foreach (var kv in _roomGrants)
+            {
+                if (!ReferenceEquals(kv.Value, grant)) continue;
+                if (dead == null) dead = new List<string>();
+                dead.Add(kv.Key);
+            }
+            if (dead == null) return;
+            for (int i = 0; i < dead.Count; i++) _roomGrants.Remove(dead[i]);
         }
 
         static bool HasPeer(IPEndPoint ep)
@@ -665,6 +1234,7 @@ namespace TES2.LanMod
                 if (_peers.Count >= MaxPeers) EvictOldestLocked();
                 ctx = new PeerCtx();
                 ctx.Ep = ep;
+                ctx.Seq = ++_peerSeq;
                 _peers[ep] = ctx;
             }
             if (peerId > 0) ctx.PeerId = peerId;
@@ -673,45 +1243,44 @@ namespace TES2.LanMod
             return ctx;
         }
 
-        static int AllocateActorLocked()
-        {
-            if (_freeActors.Count > 0) return _freeActors.Pop();
-            _nextActor++;
-            if (_nextActor > 250) _nextActor = 1;      // 循环复用，避免 actorNr 一路涨到 655
-            return _nextActor;
-        }
-
-        static void ReleaseActorLocked(int actorNr)
-        {
-            if (actorNr <= 0) return;
-            if (_freeActors.Contains(actorNr)) return;
-            _freeActors.Push(actorNr);
-        }
-
-        /// <summary>移除 peer：清 _peers / _seqByPeer / actorNr，必要时向房间其余成员广播 Leave 事件。</summary>
+        /// <summary>移除 peer：清 _peers / _seqByPeer / 半成品分片，维护房间号位与 MasterClient，并尽力广播 Leave。</summary>
         static void RemovePeer(IPEndPoint ep, string reason)
         {
             PeerCtx ctx;
             List<PeerCtx> others = null;
+            List<PeerCtx> promo = null;
+            string roomName = null;
+            int leftActor = 0;
+            int newMasterId = 0;
 
             lock (_sync)
             {
                 if (!_peers.TryGetValue(ep, out ctx))
                 {
                     _seqByPeer.Remove(ep);
+                    DropFragmentsLocked(ep);
                     return;
                 }
                 _peers.Remove(ep);
                 _seqByPeer.Remove(ep);
-                ReleaseActorLocked(ctx.ActorNr);
-                if (ctx.InRoom && ctx.ActorNr > 0) others = SnapshotOthersLocked(ep);
+                DropFragmentsLocked(ep);
+
+                roomName = ctx.RoomName;
+                if (ctx.InRoom && ctx.ActorNr > 0)
+                {
+                    leftActor = ctx.ActorNr;
+                    others = SnapshotRoomLocked(roomName, null);   // 走的人已从 _peers 里摘掉
+                    LeaveRoomStateLocked(roomName, leftActor, out newMasterId, out promo);
+                }
+                ReleaseRoomActorLocked(ctx);
             }
 
-            if (ctx.InRoom && ctx.ActorNr > 0 && others != null && others.Count > 0)
+            if (leftActor > 0 && others != null && others.Count > 0)
             {
-                Log("peer " + ep + " 离开房间（" + reason + "），广播 Leave actorNr=" + ctx.ActorNr +
+                Log("peer " + ep + " 离开房间（" + reason + "），广播 Leave actorNr=" + leftActor +
                     " 给 " + others.Count + " 个成员");
-                SendEventTo(others, EvLeave, BuildLeaveParameters(ctx.ActorNr), null);
+                SendEventTo(others, EvLeave, BuildLeaveParameters(leftActor), null);
+                if (newMasterId > 0) BroadcastMasterChanged(promo, newMasterId);
             }
             else
             {
@@ -725,7 +1294,7 @@ namespace TES2.LanMod
             foreach (var kv in _peers)
             {
                 if (kv.Key.Equals(except)) continue;
-                if (kv.Value.ActorNr <= 0) continue;
+                if (!kv.Value.InRoom || kv.Value.ActorNr <= 0) continue;
                 list.Add(kv.Value);
             }
             return list;
@@ -744,7 +1313,17 @@ namespace TES2.LanMod
             PeerCtx drop = _peers[oldestEp];
             _peers.Remove(oldestEp);
             _seqByPeer.Remove(oldestEp);
-            ReleaseActorLocked(drop.ActorNr);
+            DropFragmentsLocked(oldestEp);
+            // 房间号位 / MasterClient 必须跟着维护，否则被淘汰的房主会一直挂在 248 上
+            if (drop.InRoom && drop.ActorNr > 0)
+            {
+                string rn = drop.RoomName;
+                int newMasterId;
+                List<PeerCtx> promo;
+                LeaveRoomStateLocked(rn, drop.ActorNr, out newMasterId, out promo);
+                ReleaseRoomActorLocked(drop);
+                if (newMasterId > 0) BroadcastMasterChanged(promo, newMasterId);
+            }
             Log("peer 数达到上限，" + oldestEp + " 被强制淘汰");
         }
 
@@ -841,22 +1420,41 @@ namespace TES2.LanMod
                     {
                         PeerCtx ctxLeave = GetPeer(to, peerId, challenge);
                         List<PeerCtx> others = null;
+                        List<PeerCtx> promo = null;
                         int leaveActor = 0;
+                        int newMasterId = 0;
+                        int purged = 0;
                         lock (_sync)
                         {
-                            if (ctxLeave.InRoom)
+                            if (ctxLeave.InRoom && ctxLeave.ActorNr > 0)
                             {
-                                string rn = ctxLeave.RoomName;
-                                ctxLeave.InRoom = false;
-                                ctxLeave.JoinAnnounced = false;
                                 leaveActor = ctxLeave.ActorNr;
-                                others = SnapshotOthersLocked(to);
-                                CleanupEmptyRoomLocked(rn);
+                                string rn = ctxLeave.RoomName;
+                                // ★ 先回收号位再算「谁是下一个 master」：FindLowestActorLocked 遍历的是
+                                //   InRoom 的 peer，走的人还挂在 _peers 里，不先摘掉就会把自己抬成新房主。
+                                ReleaseRoomActorLocked(ctxLeave);
+                                others = SnapshotRoomLocked(rn, null);
+                                purged = LeaveRoomStateLocked(rn, leaveActor, out newMasterId, out promo);
+                            }
+                            else
+                            {
+                                ReleaseRoomActorLocked(ctxLeave);
                             }
                         }
-                        if (others != null && others.Count > 0 && leaveActor > 0)
-                            SendEventTo(others, EvLeave, BuildLeaveParameters(leaveActor), null);
+
                         SendOperationResponse(to, peerId, challenge, op, 0, null);
+
+                        if (leaveActor > 0 && others != null && others.Count > 0)
+                        {
+                            Log("OpLeave：actorNr=" + leaveActor + " 离房 → 广播 EvLeave(254) 给 " +
+                                others.Count + " 个成员（清缓存 " + purged + " 条）");
+                            SendEventTo(others, EvLeave, BuildLeaveParameters(leaveActor), null);
+                            if (newMasterId > 0) BroadcastMasterChanged(promo, newMasterId);
+                        }
+                        else if (leaveActor > 0)
+                        {
+                            Log("OpLeave：actorNr=" + leaveActor + " 离房，房间已无其他成员 → 回收房间状态");
+                        }
                         break;
                     }
 
@@ -894,15 +1492,11 @@ namespace TES2.LanMod
                             {
                                 if (targetActor <= 0 && !string.IsNullOrEmpty(ctxProp.RoomName))
                                 {
-                                    PhotonHashtable stored;
-                                    if (!_roomProps.TryGetValue(ctxProp.RoomName, out stored) || stored == null)
-                                    {
-                                        stored = new PhotonHashtable();
-                                        _roomProps[ctxProp.RoomName] = stored;
-                                    }
+                                    // ★ per-room 房间属性：不再写全局 _roomProps
+                                    RoomState propRoom = GetOrCreateRoomLocked(ctxProp.RoomName);
                                     // 走 CopyEntries 的双路枚举（真 DLL 是 DictionaryEntry，桩是 KeyValuePair），
                                     // 直接 foreach (DictionaryEntry ...) 会在 stubcheck 上 CS0030。
-                                    CopyEntries(props, stored);
+                                    CopyEntries(props, propRoom.Props);
                                 }
                                 else if (targetActor > 0 && props.ContainsKey((byte)255))
                                 {
@@ -954,6 +1548,7 @@ namespace TES2.LanMod
                         object data = null;
                         byte group = 0;
                         byte receiverGroup = 0; // 0=Others, 1=All, 2=MasterClient
+                        byte cache = 0;         // 247 = Cache 策略
                         int[] targetActors = null;
                         if (req.Parameters != null)
                         {
@@ -961,6 +1556,7 @@ namespace TES2.LanMod
                             if (req.Parameters.ContainsKey(PEventData)) data = req.Parameters[PEventData];
                             if (req.Parameters.ContainsKey(PGroupId)) group = Convert.ToByte(req.Parameters[PGroupId]);
                             if (req.Parameters.ContainsKey(PReceiverGroup)) receiverGroup = Convert.ToByte(req.Parameters[PReceiverGroup]);
+                            if (req.Parameters.ContainsKey(PCache)) cache = Convert.ToByte(req.Parameters[PCache]);
                             object al;
                             if (req.Parameters.TryGetValue(PActorList, out al) && al is int[]) targetActors = (int[])al;
                         }
@@ -1011,6 +1607,38 @@ namespace TES2.LanMod
                         int sent = SendEventTo(targets, code, prm, null);
                         Log("     RaiseEvent code=" + code + " rg=" + receiverGroup + " from actorNr=" + ctxEv.ActorNr +
                             " -> 广播给 " + sent + " 个 peer");
+
+                        // ★ Cache 策略（247）：不处理时后进房的玩家永远拿不到在他之前生成的物体。
+                        //   4/5 = 写进房间缓存（5 为全局缓存，不随 actor 离场丢弃）
+                        //   6   = 按 code/data 删缓存；7 = 清掉「已不在房间」的 actor 的缓存
+                        if (cache != CacheNone)
+                        {
+                            lock (_sync)
+                            {
+                                RoomState evRoom = FindRoomLocked(ctxEv.RoomName);
+                                if (evRoom != null)
+                                {
+                                    if (cache == CacheAddToRoom || cache == CacheAddToRoomGlobal)
+                                    {
+                                        var cev = new CachedEvent();
+                                        cev.Global = cache == CacheAddToRoomGlobal;
+                                        cev.ActorNr = cev.Global ? 0 : ctxEv.ActorNr;
+                                        cev.Code = code;
+                                        cev.Data = data;
+                                        cev.Group = group;
+                                        CacheEventLocked(evRoom, cev);
+                                    }
+                                    else if (cache == CacheRemoveFromRoom)
+                                    {
+                                        RemoveCachedEventsLocked(evRoom, code, data, 0);
+                                    }
+                                    else if (cache == CacheRemoveForActorsLeft)
+                                    {
+                                        RemoveCachedEventsForActorsLeftLocked(evRoom);
+                                    }
+                                }
+                            }
+                        }
                         break;
                     }
 
@@ -1029,11 +1657,12 @@ namespace TES2.LanMod
             {
                 ctx = GetPeerLocked(to, peerId, challenge);
                 ctx.AuthCount++;
-                if (ctx.ActorNr <= 0) ctx.ActorNr = AllocateActorLocked();
-                // ★ Secret 用单调递增序号而不是 actorNr：actorNr 会被 _freeActors 回收复用，
-                //   两个玩家拿到同一个 Secret 会让 _roomGrants 串味（A 建房，B 被当成已进 GameServer）。
+                // ★ 这里不再分配 ActorNr：号位是「房间内」概念，全局计数器已删除（见 AllocateRoomActorLocked）。
+                //   NameServer / MasterServer 阶段没有房间，ActorNr 保持 0，等 GameServer 阶段拿到房间授权再补齐。
+                // ★ Secret / UserId / Name 的兜底改用连接序号 _peerSeq：ActorNr 会随房间变化，不能拿来派生身份。
                 if (string.IsNullOrEmpty(ctx.Token)) ctx.Token = "lan_token_" + (++_tokenSeq);
-                if (string.IsNullOrEmpty(ctx.UserId)) ctx.UserId = "lan_user_" + ctx.ActorNr;
+                if (string.IsNullOrEmpty(ctx.UserId)) ctx.UserId = "lan_user_" + ctx.Seq;
+                if (string.IsNullOrEmpty(ctx.Name)) ctx.Name = "Inmate" + ctx.Seq;
             }
 
             Dictionary<byte, object> p = req.Parameters;
@@ -1047,7 +1676,7 @@ namespace TES2.LanMod
                 if (string.IsNullOrEmpty(ctx.Name) && p.TryGetValue(PPlayerName, out v) &&
                     v is string && ((string)v).Length > 0) ctx.Name = (string)v;
             }
-            if (string.IsNullOrEmpty(ctx.Name)) ctx.Name = "Inmate" + ctx.ActorNr;
+            if (string.IsNullOrEmpty(ctx.Name)) ctx.Name = "Inmate" + ctx.Seq;
 
             // ★ 跨 socket 认领：客户端在 GameServer 的新 socket 上重发 Authenticate 时会带回
             //   221(Secret) / 225(UserId)。命中 MasterServer 阶段登记的授权，这条新连接就是
@@ -1111,6 +1740,20 @@ namespace TES2.LanMod
                     break;
 
                 case AuthStage.GameServer:
+                    // ★ GameServer 阶段这条连接已经在房间里（授权里有 RoomName），这里按「本房间」补号位：
+                    //   房主（CreatorToken 命中）钉在 1，其余成员 2,3,4…，254 才有正确值。
+                    //   房间状态一定已在 MasterServer 阶段建好，所以这里只用 FindRoom，绝不新建空房间。
+                    lock (_sync)
+                    {
+                        RoomState authRoom = FindRoomLocked(ctx.RoomName);
+                        if (authRoom != null)
+                        {
+                            if (IsCreatorLocked(authRoom, ctx))
+                                ClaimCreatorSlotLocked(authRoom, ctx);
+                            else
+                                ResolveRoomActorLocked(ctx, authRoom);
+                        }
+                    }
                     prm[PActorNr] = ctx.ActorNr;                    // 254（int）
                     prm[PPlayerName] = ctx.Name;                     // 255（Auth 分支不读，留作对齐）
                     prm[PPlayerProperties] = BuildPlayerProperties(ctx.RoomName);   // 249
@@ -1158,6 +1801,41 @@ namespace TES2.LanMod
             int sent = SendEventTo(allInRoom, EvJoin, joinPrm, null);
             Log("     广播 EvJoin(255) actorNr=" + ctx.ActorNr + " actors=" + actorList.Length +
                 " → 发给 " + sent + " 个 peer（含自己，触发 OnJoinedRoom）");
+
+            ReplayRoomCache(ctx);
+        }
+
+        /// <summary>
+        /// 把房间缓存里的事件补发给刚入房的 peer（Cache=4/5 记录的那些）。
+        /// PUN 的 AddToRoomCache 语义就是「后进房的人也要看到」，所以只发给新人，不重播给老成员。
+        /// </summary>
+        static void ReplayRoomCache(PeerCtx joiner)
+        {
+            if (joiner == null || joiner.ActorNr <= 0) return;
+
+            List<CachedEvent> snapshot = null;
+            lock (_sync)
+            {
+                RoomState room = FindRoomLocked(joiner.RoomName);
+                if (room != null && room.EventCache.Count > 0) snapshot = new List<CachedEvent>(room.EventCache);
+            }
+            if (snapshot == null || snapshot.Count == 0) return;
+
+            var only = new List<PeerCtx>();
+            only.Add(joiner);
+
+            int replayed = 0;
+            for (int i = 0; i < snapshot.Count; i++)
+            {
+                CachedEvent cev = snapshot[i];
+                if (cev == null) continue;
+                var prm = new Dictionary<byte, object>();
+                if (cev.Data != null) prm[PEventData] = cev.Data;
+                prm[PActorNr] = cev.ActorNr > 0 ? cev.ActorNr : joiner.ActorNr;
+                if (cev.Group != 0) prm[PGroupId] = cev.Group;
+                replayed += SendEventTo(only, cev.Code, prm, null);
+            }
+            Log("     房间缓存重放：给 actorNr=" + joiner.ActorNr + " 补发 " + replayed + " 个事件");
         }
 
         // ================= 建房 / 入房 =================
@@ -1177,7 +1855,6 @@ namespace TES2.LanMod
             string roomName;
             lock (_sync)
             {
-                if (ctx.ActorNr <= 0) ctx.ActorNr = AllocateActorLocked();
                 if (!string.IsNullOrEmpty(reqRoomName)) ctx.RoomName = reqRoomName;
                 if (string.IsNullOrEmpty(ctx.RoomName)) ctx.RoomName = "lan";
 
@@ -1190,13 +1867,25 @@ namespace TES2.LanMod
                     // ★ MasterServer 阶段：把房间授权按 Secret / UserId 记下来。
                     //   客户端马上会断开这条 socket，换一个新端口重连到 230 里的 GameServer 地址；
                     //   新连接就是靠这份授权把自己认成 GameServer 阶段的。
+                    // ★ 同时把「谁建的房」钉在房间状态上（CreatorToken）：房主在 GameServer 阶段
+                    //   靠它拿回 1 号位，别的人一律从 2 起。旧代码没有这层，房主和外人会互相抢占 1。
+                    RoomState masterRoom = GetOrCreateRoomLocked(roomName);
+                    if (op == OpCreateGame && string.IsNullOrEmpty(masterRoom.CreatorToken))
+                        masterRoom.CreatorToken = ctx.Token;
+                    if (op == OpCreateGame && string.IsNullOrEmpty(masterRoom.CreatorUserId))
+                        masterRoom.CreatorUserId = ctx.UserId;
                     RecordRoomGrantLocked(ctx, roomName);
                 }
                 else
                 {
                     // ★ GameServer 阶段才是真正入房：EvJoin / EvLeave / OpRaiseEvent 都以它为准。
                     //   MasterServer 阶段那条 socket 建完房立刻被客户端关闭，标记 InRoom 会往外广播
-                    //   一条莫名其妙的 Leave。
+                    //   一条莫名其妙的 Leave。号位也在这里补齐（幂等，Authenticate 已经发过就拿同一个）。
+                    RoomState room = GetOrCreateRoomLocked(roomName);
+                    if (IsCreatorLocked(room, ctx))
+                        ClaimCreatorSlotLocked(room, ctx);
+                    else
+                        ResolveRoomActorLocked(ctx, room);
                     ctx.InRoom = true;
                 }
             }
@@ -1224,38 +1913,38 @@ namespace TES2.LanMod
 
                 if (!masterStage)
                 {
-                    PhotonHashtable stored;
-                    if (!_roomProps.TryGetValue(roomName, out stored) || stored == null)
-                    {
-                        stored = new PhotonHashtable();
-                        _roomProps[roomName] = stored;
-                    }
+                    // ★ 房间属性挂在 RoomState 上（per-room）：旧的全局 _roomProps 会让 A 房间的属性
+                    //   出现在 B 房间，GetGameList 还会把没人的房间列出来。
+                    RoomState propRoom = GetOrCreateRoomLocked(roomName);
                     if (reqGameProps != null)
                     {
-                        CopyEntries(reqGameProps, stored);
+                        CopyEntries(reqGameProps, propRoom.Props);
                     }
-                    mergedGameProps = CloneHashtable(stored);
+                    mergedGameProps = CloneHashtable(propRoom.Props);
                 }
             }
 
             var prm = new Dictionary<byte, object>();
-            prm[PActorNr] = ctx.ActorNr;                                  // 254 (int)
             prm[PActorList] = BuildActorList(roomName, ctx.ActorNr);      // 252 (int[] — GameEnteredOnGameServer 强转 int[])
             prm[PPlayerProperties] = BuildPlayerProperties(roomName);     // 249 (Hashtable: actorNr -> props)
 
             if (masterStage)
             {
+                // ★ 254(ActorNr) 只在 GameServer 阶段给：MasterServer 阶段这条 socket 根本没有号位
+                //   （ActorNr 恒为 0），塞一个 254=0 出去既自相矛盾，也会让「按有没有 254 判断阶段」
+                //   的客户端/测试误判成已经入房。
                 // ★ MasterServer 阶段的 227/225/226 用 get_Item 读 255(string RoomName) 与 230(下一跳 GameServer)
                 prm[PRoomName] = roomName;
                 prm[PAddress] = AdvertiseAddress(to);
                 Log("     " + OpName(op) + "（MasterServer 阶段）→ 回 255=\"" + roomName +
-                    "\" 230=" + prm[PAddress] + " 254=" + ctx.ActorNr +
-                    " 252(int[]) 249(props)（已登记房间授权）");
+                    "\" 230=" + prm[PAddress] +
+                    " 252(int[]) 249(props)（不回 254，已登记房间授权）");
             }
             else
             {
                 // ★ GameServer 阶段：PUN 的 NetworkingPeer.GameEnteredOnGameServer 读 254(int)、252(int[])、
                 //   249(Hashtable actorNr->props)、248(Hashtable gameProps)
+                prm[PActorNr] = ctx.ActorNr;                              // 254 (int)
                 prm[PGameProperties] = mergedGameProps != null ? mergedGameProps : new PhotonHashtable();
                 Log("     " + OpName(op) + "（GameServer 阶段）→ 回 254=" + ctx.ActorNr +
                     " 252(int[]) 249(props) 248(gameProps=" + ((PhotonHashtable)prm[PGameProperties]).Count +
@@ -1321,17 +2010,15 @@ namespace TES2.LanMod
             var games = new PhotonHashtable();
             lock (_sync)
             {
-                foreach (var kv in _roomProps)
+                foreach (var kv in _rooms)
                 {
-                    int count = 0;
-                    foreach (var pkv in _peers)
-                    {
-                        if (pkv.Value.InRoom && pkv.Value.RoomName == kv.Key) count++;
-                    }
-                    if (count <= 0) continue;
-                    var info = CloneHashtable(kv.Value);
+                    RoomState room = kv.Value;
+                    if (room == null) continue;
+                    int count = CountRoomMembersLocked(room.Name);
+                    if (count <= 0) continue;                      // 空房间不列（旧代码靠 _roomProps 会残留）
+                    var info = CloneHashtable(room.Props);
                     info[(byte)252] = (byte)Math.Min(count, 255);  // PlayerCount
-                    games[kv.Key] = info;
+                    games[room.Name] = info;
                 }
             }
             return games;
@@ -1352,14 +2039,10 @@ namespace TES2.LanMod
             return list;
         }
 
+        /// <summary>房间空了出来就整体回收（属性 / 缓存 / ActorNr 序列一起丢掉）。调用方必须持有 _sync。</summary>
         static void CleanupEmptyRoomLocked(string roomName)
         {
-            if (string.IsNullOrEmpty(roomName)) return;
-            foreach (var kv in _peers)
-            {
-                if (kv.Value.InRoom && kv.Value.RoomName == roomName) return;
-            }
-            _roomProps.Remove(roomName);
+            RemoveRoomLocked(roomName);
         }
 
         static PhotonHashtable CloneHashtable(PhotonHashtable src)
@@ -1421,8 +2104,7 @@ namespace TES2.LanMod
                 PeerCtx ctx = targets[i];
                 if (ctx.PeerId <= 0) continue;
                 if (except != null && ctx.Ep.Equals(except)) continue;
-                byte[] cmd = BuildCommand(CmdSendReliable, 0, 1, NextSeq(ctx.Ep, 0), payload);
-                SendCommand(ctx.Ep, ctx.PeerId, ctx.Challenge, cmd);
+                SendPayloadReliable(ctx.Ep, ctx.PeerId, ctx.Challenge, payload);
                 sent++;
             }
             return sent;
@@ -1481,9 +2163,59 @@ namespace TES2.LanMod
             payload[0] = 0xF3;
             payload[1] = msgType;
             Buffer.BlockCopy(body, 0, payload, 2, body.Length);
-            byte cmdType = reliable ? CmdSendReliable : CmdSendUnreliable;
-            byte[] cmd = BuildCommand(cmdType, 0, (byte)(reliable ? 1 : 0), NextSeq(to, 0), payload);
+            if (reliable) { SendPayloadReliable(to, peerId, challenge, payload); return; }
+
+            byte[] cmd = BuildCommand(CmdSendUnreliable, 0, 0, NextSeq(to, 0), payload);
             SendCommand(to, peerId, challenge, cmd);
+        }
+
+        /// <summary>
+        /// 发一整条消息体：超过 MaxFragmentPayload 自动切成 CMD_SEND_FRAGMENT(8)。
+        /// ★ ENET 的 MTU 让 &gt;1150B 的包根本装不进一个 UDP 数据报；真实客户端（Photon3Unity3D 的
+        ///   ClientPeer）收到 8 号命令会自己按 startSeqNum/fragCount/fragNum/fragOffset 重组。
+        ///   之前事件 / 操作响应一律用 CmdSendReliable 单包直发：2500B 的负载照样写进一个包，
+        ///   线下回环能收，真实链路会被 IP 分片或直接丢，而且接收端永远不走重组路径。
+        /// </summary>
+        static void SendPayloadReliable(IPEndPoint to, short peerId, int challenge, byte[] payload)
+        {
+            if (payload == null || payload.Length == 0) return;
+
+            if (payload.Length <= MaxFragmentPayload)
+            {
+                SendCommand(to, peerId, challenge,
+                            BuildCommand(CmdSendReliable, 0, 1, NextSeq(to, 0), payload));
+                return;
+            }
+
+            int count = (payload.Length + MaxFragmentPayload - 1) / MaxFragmentPayload;
+            if (count > MaxFragmentCount)
+            {
+                Log("     负载 " + payload.Length + "B 需要 " + count + " 片，超过上限 " +
+                    MaxFragmentCount + " 片，丢弃");
+                return;
+            }
+
+            int startSeq = NextSeq(to, 0);          // 首片序号 = startSeqNum（接收端按它归组）
+            for (int i = 0; i < count; i++)
+            {
+                int off = i * MaxFragmentPayload;
+                int len = Math.Min(MaxFragmentPayload, payload.Length - off);
+                byte[] cmd = new byte[32 + len];
+                int p = 0;
+                cmd[p++] = CmdSendFragment;
+                cmd[p++] = 0;                                    // channel
+                cmd[p++] = 1;                                    // flags：reliable（接收端必须回 ACK）
+                cmd[p++] = 0;                                    // reserved
+                WriteI32(cmd, ref p, 32 + len);                  // size = 32B 分片头 + 负载
+                WriteI32(cmd, ref p, i == 0 ? startSeq : NextSeq(to, 0));   // 本片自身的可靠序号
+                WriteI32(cmd, ref p, startSeq);                  // startSeqNum
+                WriteI32(cmd, ref p, count);                     // fragCount
+                WriteI32(cmd, ref p, i);                         // fragNum
+                WriteI32(cmd, ref p, payload.Length);            // totalLen
+                WriteI32(cmd, ref p, off);                       // fragOffset
+                Buffer.BlockCopy(payload, off, cmd, 32, len);
+                SendCommand(to, peerId, challenge, cmd);
+            }
         }
 
         /// <summary>内部操作（Ping / InitEncryption）的响应，走 msgType=7。</summary>
@@ -1525,9 +2257,7 @@ namespace TES2.LanMod
             payload[0] = 0xF3;
             payload[1] = MsgOperationResponse;
             Buffer.BlockCopy(bodyBytes, 0, payload, 2, bodyBytes.Length);
-
-            byte[] cmd = BuildCommand(CmdSendReliable, 0, 1, NextSeq(to, 0), payload);
-            SendCommand(to, peerId, challenge, cmd);
+            SendPayloadReliable(to, peerId, challenge, payload);
         }
 
         /// <summary>每个 peer、每个 channel 独立的可靠序号（多客户端共用一个计数器会互相跳号）。</summary>

@@ -33,6 +33,18 @@ namespace TES2.LanMod.Core
         /// <summary>实际生效的 ini 路径；null 表示未找到、走默认值。</summary>
         public static string ConfigPath { get; private set; }
 
+        // ---------------- 服务端详细日志（默认关闭！） ----------------
+        /// <summary>
+        /// 内嵌服务端的逐包详细日志开关。默认 false：绝不能在正常对局里打开 ——
+        /// 真机 2 人联机复盘里 verbose=true 让 PhotonLiteServer 在 UDP 收包线程上同步
+        /// File.AppendAllText 刷出 77MB 的 LanMod.Core.log，把 PING/ACK 的时序全堵死，
+        /// 两名玩家被同时踢下线。需要抓包时改 tes2_lanmod.ini 里的 VerboseLog=true。
+        /// </summary>
+        private static bool _verboseLog = false;
+
+        /// <summary>当前是否开启服务端详细日志（诊断用）。</summary>
+        public static bool VerboseLog { get { return _verboseLog; } }
+
         // ---------------- 生命周期状态 ----------------
         static bool _installed;
         static readonly object _gate = new object();
@@ -104,6 +116,22 @@ namespace TES2.LanMod.Core
         /// <summary>最后一次日志落盘错误。</summary>
         public static string LastLogError { get { return _lastLogError; } }
 
+        // ---------------- 日志体积守卫（防 77MB 落在 UDP 收包线程上堵死 I/O） ----------------
+        /// <summary>每写多少行才 stat 一次文件（stat 本身也有开销，不能每行做）。</summary>
+        const int LogSizeCheckEveryWrites = 200;
+
+        /// <summary>单文件体积上限 2MB；超过就轮转，LanMod.Core.log 永不会无界增长。</summary>
+        const long LogMaxBytes = 2L * 1024 * 1024;
+
+        /// <summary>轮转后备文件名后缀（覆盖式，只保留一份历史）。</summary>
+        const string LogRotationSuffix = ".old";
+
+        static int _logWriteCount;
+        static int _logRotations;
+
+        /// <summary>日志轮转次数（诊断用）。</summary>
+        public static int LogRotations { get { return _logRotations; } }
+
         public static void Install()
         {
             lock (_gate)
@@ -131,9 +159,11 @@ namespace TES2.LanMod.Core
                 // 0) 先挂退出钩子，保证进程结束时能停掉监视线程
                 HookProcessExit();
 
-                // 1) 可选配置（AppId / ServerIp / ServerPort / Enabled）
+                // 1) 可选配置（AppId / ServerIp / ServerPort / Enabled / VerboseLog）
                 LoadConfig();
                 Write("enabled=" + _enabled + "（Enabled=false 时完全走原版 Photon Cloud）");
+                Write("verboseLog=" + _verboseLog +
+                      "（false = 不在 UDP 收包线程上逐包落盘；ini 里 VerboseLog=true 可开）");
 
                 // 2) 探测传输层
                 TransportKind kind = Redirect.Detect(_log);
@@ -159,8 +189,11 @@ namespace TES2.LanMod.Core
                 // 4) 内嵌服务端
                 if (_enabled)
                 {
-                    bool srv = PhotonLiteServer.Start(ServerPort, _log, true);
-                    Write("embedded server = " + srv + " on " + ServerHost + ":udp/" + ServerPort);
+                    // ★ verbose 必须是 _verboseLog（默认 false）。硬编码 true 会让 PhotonLiteServer
+                    //   在 UDP 收包线程上同步刷文件，真机 2 人局直接刷到 77MB 堵死 PING/ACK。
+                    bool srv = PhotonLiteServer.Start(ServerPort, _log, _verboseLog);
+                    Write("embedded server = " + srv + " on " + ServerHost + ":udp/" + ServerPort +
+                          "  verbose=" + _verboseLog);
                 }
                 else
                 {
@@ -256,9 +289,11 @@ namespace TES2.LanMod.Core
                     try { RestoreOriginalSettings(); }
                     catch (Exception e) { LogDiagThrottled("toggle.error", "还原原版 Photon 配置异常: " + e.Message, 10000); }
 
-                    // 3) 断开仍挂在「本机内嵌服务端」上的那条连接
+                    // 3) 断开仍挂在「本机内嵌服务端」上的那条连接，并清理 peer 缓存的局域网 MasterServerAddress
                     try { TryDisconnectIfBusy(); }
                     catch (Exception e) { LogDiagThrottled("toggle.error", "断开本机连接异常: " + e.Message, 5000); }
+                    try { ClearPeerLanMasterAddress(); }
+                    catch (Exception e) { LogDiagThrottled("toggle.error", "清理 MasterServerAddress 异常: " + e.Message, 5000); }
 
                     // 4) 面板状态
                     PostStatusSafe("模组已关闭（原版模式）");
@@ -272,8 +307,9 @@ namespace TES2.LanMod.Core
                 {
                     if (!PhotonLiteServer.Running)
                     {
-                        bool srv = PhotonLiteServer.Start(ServerPort, _log, true);
-                        Write("[toggle] 内嵌服务端 = " + srv + " on " + ServerHost + ":udp/" + ServerPort);
+                        bool srv = PhotonLiteServer.Start(ServerPort, _log, _verboseLog);
+                        Write("[toggle] 内嵌服务端 = " + srv + " on " + ServerHost + ":udp/" + ServerPort +
+                              "  verbose=" + _verboseLog);
                     }
                 }
                 catch (Exception e) { LogDiagThrottled("toggle.error", "启动内嵌服务端失败: " + e.Message, 10000); }
@@ -333,20 +369,30 @@ namespace TES2.LanMod.Core
                 {
                     if (PhotonLan.Applied)
                     {
-                        LogDiagThrottled("toggle", "Photon 已被重定向，原版配置无法再完整捕获（关闭时只还原已记录部分）", 60000);
+                        LogDiagThrottled("toggle", "Photon 已被重定向，原版配置无法再完整捕获（关闭时使用兜底还原）", 60000);
                         return false;
                     }
 
-                    object addr = _ssServerAddrField != null ? _ssServerAddrField.GetValue(ss) : null;
-                    string addrStr = addr as string;
-                    if (string.IsNullOrEmpty(addrStr))
+                    string appId = PhotonLan.ReadAppId();
+                    if (string.IsNullOrEmpty(appId))
                     {
-                        LogDiagThrottled("toggle", "ServerAddress 为空（游戏尚未初始化），稍后重试抓取", 30000);
+                        LogDiagThrottled("toggle", "AppID 为空（PhotonServerSettings 尚未初始化），稍后重试抓取", 30000);
+                        return false;
+                    }
+
+                    // 注意：原版 Photon Cloud / BestRegion 模式下 ServerAddress 本来就是空串 ""，
+                    // 不能因为空串就拒绝捕获！但要避免误抓已经写进去的局域网地址。
+                    object addr = _ssServerAddrField != null ? _ssServerAddrField.GetValue(ss) : null;
+                    string addrStr = (addr as string) ?? string.Empty;
+                    if (addrStr == "127.0.0.1" || (!string.IsNullOrEmpty(ServerHost) && addrStr == ServerHost))
+                    {
+                        LogDiagThrottled("toggle", "ServerAddress 已是局域网地址(" + addrStr + ")，跳过捕获原版快照", 60000);
                         return false;
                     }
 
                     _origHostType = _ssHostTypeField != null ? _ssHostTypeField.GetValue(ss) : null;
                     _origServerAddress = addrStr;
+                    _origAppId = appId;
 
                     _origPortCaptured = false;
                     if (_ssPortField != null)
@@ -363,7 +409,7 @@ namespace TES2.LanMod.Core
                     _origCaptured = true;
 
                     Write("[toggle] 已记录原版 Photon 配置：HostType=" + (_origHostType ?? "(空)") +
-                          " ServerAddress=" + _origServerAddress +
+                          " ServerAddress=" + (_origServerAddress.Length == 0 ? "(空/云模式)" : _origServerAddress) +
                           " ServerPort=" + (_origPortCaptured ? _origServerPort.ToString() : "(空)") +
                           " EncryptionMode=" + DescribeEncSnapshot());
                     return true;
@@ -424,17 +470,11 @@ namespace TES2.LanMod.Core
             }
         }
 
-        /// <summary>把快照写回 Photon（关闭模组时调用）；返回 true 表示至少写回了地址。</summary>
+        /// <summary>把快照写回 Photon（关闭模组时调用）；即使未捕获到快照也会兜底恢复 Photon Cloud 模式。</summary>
         static bool RestoreOriginalSettings()
         {
             lock (_origGate)
             {
-                if (!_origCaptured)
-                {
-                    LogDiagThrottled("toggle", "没有原版 Photon 配置快照，跳过还原（保持当前设置）", 60000);
-                    return false;
-                }
-
                 object ss = GetSettingsObject();
                 if (ss == null)
                 {
@@ -444,36 +484,61 @@ namespace TES2.LanMod.Core
 
                 try
                 {
-                    if (_ssHostTypeField != null && _origHostType != null)
-                        _ssHostTypeField.SetValue(ss, _origHostType);
-                    if (_ssServerAddrField != null && !string.IsNullOrEmpty(_origServerAddress))
-                        _ssServerAddrField.SetValue(ss, _origServerAddress);
-                    if (_ssPortField != null && _origPortCaptured)
-                        _ssPortField.SetValue(ss, _origServerPort);
+                    if (_origCaptured)
+                    {
+                        if (_ssHostTypeField != null && _origHostType != null)
+                            _ssHostTypeField.SetValue(ss, _origHostType);
+                        // 必须无条件写回（包含空串 ""），否则官方 Photon Cloud 模式下仍残留 127.0.0.1
+                        if (_ssServerAddrField != null)
+                            _ssServerAddrField.SetValue(ss, _origServerAddress ?? string.Empty);
+                        if (_ssPortField != null && _origPortCaptured)
+                            _ssPortField.SetValue(ss, _origServerPort);
+                        if (_ssAppIdField != null && !string.IsNullOrEmpty(_origAppId))
+                            _ssAppIdField.SetValue(ss, _origAppId);
 
-                    if (_origEncSource == EncSourceSettings && _origEncValue != null)
-                    {
-                        if (_ssEncProp != null) _ssEncProp.SetValue(ss, _origEncValue, null);
-                        else if (_ssEncField != null) _ssEncField.SetValue(ss, _origEncValue);
-                    }
-                    else if (_origEncSource == EncSourcePeer && _origEncValue != null)
-                    {
-                        object peer = GetNetworkingPeer();
-                        if (peer != null)
+                        if (_origEncSource == EncSourceSettings && _origEncValue != null)
                         {
-                            if (_peerEncProp != null) _peerEncProp.SetValue(peer, _origEncValue, null);
-                            else if (_peerEncField != null) _peerEncField.SetValue(peer, _origEncValue);
+                            if (_ssEncProp != null) _ssEncProp.SetValue(ss, _origEncValue, null);
+                            else if (_ssEncField != null) _ssEncField.SetValue(ss, _origEncValue);
                         }
+                        else if (_origEncSource == EncSourcePeer && _origEncValue != null)
+                        {
+                            object peer = GetNetworkingPeer();
+                            if (peer != null)
+                            {
+                                if (_peerEncProp != null) _peerEncProp.SetValue(peer, _origEncValue, null);
+                                else if (_peerEncField != null) _peerEncField.SetValue(peer, _origEncValue);
+                            }
+                        }
+
+                        PhotonLan.ResetAppliedFlag();
+
+                        Write("[toggle] 已还原原版 Photon 配置：HostType=" + (_origHostType ?? "(空)") +
+                              " ServerAddress=" + (string.IsNullOrEmpty(_origServerAddress) ? "(空/云模式)" : _origServerAddress) +
+                              " ServerPort=" + (_origPortCaptured ? _origServerPort.ToString() : "(空)") +
+                              " EncryptionMode=" + DescribeEncSnapshot());
+                        return true;
                     }
 
-                    // 还原后 ApplyTo 的幂等缓存（ip/port/appId）已过期：不清掉的话，
-                    // 下次开启会以为「已经指向过」而跳过真正的写入。
+                    // 兜底：若此前未能抓到快照，仍把 HostType 切回 BestRegion/PhotonCloud 并清空 ServerAddress，
+                    // 绝不能把游戏留在 SelfHosted + 127.0.0.1:5055
+                    object fallbackHost = null;
+                    if (_ssHostTypeField != null && _ssHostTypeField.FieldType.IsEnum)
+                    {
+                        try { fallbackHost = Enum.Parse(_ssHostTypeField.FieldType, "BestRegion", true); }
+                        catch (Exception)
+                        {
+                            try { fallbackHost = Enum.Parse(_ssHostTypeField.FieldType, "PhotonCloud", true); }
+                            catch (Exception) { fallbackHost = null; }
+                        }
+                        if (fallbackHost != null) _ssHostTypeField.SetValue(ss, fallbackHost);
+                    }
+                    if (_ssServerAddrField != null) _ssServerAddrField.SetValue(ss, string.Empty);
+                    if (_ssPortField != null) _ssPortField.SetValue(ss, 5055);
                     PhotonLan.ResetAppliedFlag();
 
-                    Write("[toggle] 已还原原版 Photon 配置：HostType=" + (_origHostType ?? "(空)") +
-                          " ServerAddress=" + (_origServerAddress ?? "(空)") +
-                          " ServerPort=" + (_origPortCaptured ? _origServerPort.ToString() : "(空)") +
-                          " EncryptionMode=" + DescribeEncSnapshot());
+                    Write("[toggle] 无原版快照，已按兜底恢复 Photon Cloud：HostType=" + (fallbackHost ?? "(未改)") +
+                          " ServerAddress=(空/云模式) ServerPort=5055");
                     return true;
                 }
                 catch (Exception e)
@@ -482,6 +547,32 @@ namespace TES2.LanMod.Core
                     return false;
                 }
             }
+        }
+
+        /// <summary>清理 NetworkingPeer.MasterServerAddress 里残留的局域网地址，避免关闭模组后重连继续找 127.0.0.1。</summary>
+        static void ClearPeerLanMasterAddress()
+        {
+            object peer = GetNetworkingPeer();
+            if (peer == null) return;
+            try
+            {
+                string cur = null;
+                if (_peerMasterAddrProp != null) cur = _peerMasterAddrProp.GetValue(peer, null) as string;
+                else if (_peerMasterAddrField != null) cur = _peerMasterAddrField.GetValue(peer) as string;
+
+                if (string.IsNullOrEmpty(cur)) return;
+                if (cur.IndexOf("127.0.0.1", StringComparison.OrdinalIgnoreCase) < 0 &&
+                    (string.IsNullOrEmpty(ServerHost) || cur.IndexOf(ServerHost, StringComparison.OrdinalIgnoreCase) < 0))
+                    return;
+
+                if (_peerMasterAddrProp != null && _peerMasterAddrProp.CanWrite)
+                    _peerMasterAddrProp.SetValue(peer, string.Empty, null);
+                else if (_peerMasterAddrField != null)
+                    _peerMasterAddrField.SetValue(peer, string.Empty);
+
+                Write("[toggle] 已清理 networkingPeer.MasterServerAddress（原值=" + cur + "）");
+            }
+            catch (Exception) { }
         }
 
         static string DescribeEncSnapshot()
@@ -501,6 +592,7 @@ namespace TES2.LanMod.Core
             ServerPort = DefaultServerPort;
             AppId = DefaultAppId;
             _enabled = true;      // 缺省启用；只有显式 Enabled=false/0 才进原版模式
+            _verboseLog = false;  // ★ 缺省关闭：详细日志会把 UDP 收包线程拖死
             ConfigPath = null;
 
             string path = FindIni();
@@ -508,7 +600,7 @@ namespace TES2.LanMod.Core
             {
                 Write("config=默认值（未找到 " + IniFileName +
                       "：AppId=" + Mask(AppId) + " Host=" + ServerHost + " Port=" + ServerPort +
-                      " Enabled=" + _enabled + "）");
+                      " Enabled=" + _enabled + " VerboseLog=" + _verboseLog + "）");
                 return;
             }
 
@@ -551,7 +643,7 @@ namespace TES2.LanMod.Core
 
             Write("config=" + ConfigPath + "  生效=" + accepted + " 跳过=" + skipped +
                   "  AppId=" + Mask(AppId) + " Host=" + ServerHost + " Port=" + ServerPort +
-                  " Enabled=" + _enabled);
+                  " Enabled=" + _enabled + " VerboseLog=" + _verboseLog);
         }
 
         static bool ApplySetting(string key, string val)
@@ -593,6 +685,15 @@ namespace TES2.LanMod.Core
                     bool on;
                     if (!TryParseBool(val, out on)) return false;
                     _enabled = on;
+                    return true;
+
+                case "verboselog":
+                case "verbose":
+                case "logverbose":
+                case "serververbose":
+                    bool vlog;
+                    if (!TryParseBool(val, out vlog)) return false;
+                    _verboseLog = vlog;
                     return true;
             }
             return false;
@@ -892,9 +993,6 @@ namespace TES2.LanMod.Core
                         continue;
                     }
 
-                    // 每次重连都会被重置，所以持续维持
-                    TryDisableEncryption();
-
                     string appId = PhotonLan.ReadAppId();
                     if (string.IsNullOrEmpty(appId))
                     {
@@ -907,6 +1005,12 @@ namespace TES2.LanMod.Core
                     }
                     else
                     {
+                        // 必须在第一次改写 EncryptionMode / ServerSettings 之前抓好原版快照
+                        EnsureOriginalSettingsCaptured();
+
+                        // 每次重连都会被重置，所以持续维持
+                        TryDisableEncryption();
+
                         // 定时强制重放：游戏重连可能把 settings 改回去，而 ApplyTo 的幂等缓存看不到这点
                         if (PhotonLan.Applied && unchecked(Environment.TickCount - _nextReapplyTick) >= 0)
                         {
@@ -1006,6 +1110,8 @@ namespace TES2.LanMod.Core
         static Type _peerType;                    // NetworkingPeer
         static PropertyInfo _peerAddrProp;        // NetworkingPeer.ServerAddress（继承自 PhotonPeer）
         static FieldInfo _peerAddrField;
+        static PropertyInfo _peerMasterAddrProp;  // NetworkingPeer.MasterServerAddress
+        static FieldInfo _peerMasterAddrField;
         static PropertyInfo _peerEncProp;         // NetworkingPeer.EncryptionMode
         static FieldInfo _peerEncField;
         static MethodInfo _peerDisconnect;        // NetworkingPeer.Disconnect()
@@ -1016,6 +1122,7 @@ namespace TES2.LanMod.Core
         static FieldInfo _ssHostTypeField;        // ServerSettings.HostType
         static FieldInfo _ssServerAddrField;      // ServerSettings.ServerAddress
         static FieldInfo _ssPortField;            // ServerSettings.ServerPort
+        static FieldInfo _ssAppIdField;           // ServerSettings.AppID
         static PropertyInfo _ssEncProp;           // 个别 PUN 版本的 ServerSettings 也带 EncryptionMode
         static FieldInfo _ssEncField;
 
@@ -1027,6 +1134,7 @@ namespace TES2.LanMod.Core
         static bool _origCaptured;                // 快照是否已落地（只抓一次）
         static object _origHostType;
         static string _origServerAddress;
+        static string _origAppId;
         static int _origServerPort;
         static bool _origPortCaptured;
         static int _origEncSource = EncSourceNone;
@@ -1080,6 +1188,8 @@ namespace TES2.LanMod.Core
                     {
                         _peerAddrProp = SafeGetProperty(_peerType, "ServerAddress", BfInstance);
                         if (_peerAddrProp == null) _peerAddrField = SafeGetField(_peerType, "ServerAddress", BfInstance);
+                        _peerMasterAddrProp = SafeGetProperty(_peerType, "MasterServerAddress", BfInstance);
+                        if (_peerMasterAddrProp == null) _peerMasterAddrField = SafeGetField(_peerType, "MasterServerAddress", BfInstance);
                         _peerEncProp = SafeGetProperty(_peerType, "EncryptionMode", BfInstance);
                         if (_peerEncProp == null) _peerEncField = SafeGetField(_peerType, "EncryptionMode", BfInstance);
                         _peerDisconnect = SafeGetMethod(_peerType, "Disconnect", BfInstance, true);
@@ -1098,6 +1208,7 @@ namespace TES2.LanMod.Core
                         _ssHostTypeField = SafeGetField(_ssType, "HostType", BfInstance);
                         _ssServerAddrField = SafeGetField(_ssType, "ServerAddress", BfInstance);
                         _ssPortField = SafeGetField(_ssType, "ServerPort", BfInstance);
+                        _ssAppIdField = SafeGetField(_ssType, "AppID", BfInstance);
                         _ssEncProp = SafeGetProperty(_ssType, "EncryptionMode", BfInstance);
                         if (_ssEncProp == null) _ssEncField = SafeGetField(_ssType, "EncryptionMode", BfInstance);
                     }
@@ -1414,15 +1525,49 @@ namespace TES2.LanMod.Core
                 return;
             }
 
-            Write("ConnectTo(" + ip + ":" + port + ")");
+            // ---------------- 先把「用户选的地址」变成唯一权威地址 ----------------
+            // 真机复盘（Round 3）：客户端在面板里填房主的局域网 IP（如 192.168.1.23）点连接，
+            // 但 ConnectTo 只把 ip/port 传给了 ConnectNow，没动 Entry.ServerHost/ServerPort。
+            // 于是 15 秒后 RedirectLoop 的定时重放、以及 PumpMainThreadRedirect 的改道，
+            // 全都按默认的 127.0.0.1:5055 把玩家拽回本机 —— 远程连接 15 秒后必被"自动回退"。
+            // 所以这里必须在任何重定向逻辑之前就更新全局目标。
+            if (string.IsNullOrEmpty(ip)) ip = ServerHost;
+            if (port <= 0 || port > 65535) port = ServerPort;
+
+            string target = ip;
+            int targetPort = port;
+
+            ServerHost = target;
+            ServerPort = targetPort;
+
+            // 面板也要同步：LanGUI 的 F7 / 端口下拉都读自己的 ServerIp / ServerPort
             try
             {
-                if (string.IsNullOrEmpty(ip)) ip = ServerHost;
+                LanGUI.ServerIp = target;
+                LanGUI.ServerPort = targetPort;
+            }
+            catch (Exception e)
+            {
+                LogDiagThrottled("photon.connect", "同步面板地址失败（忽略）: " + e.Message, 30000);
+            }
 
-                // 不再硬编码 AppId：优先游戏自身的，其次 ini/默认值
-                string appId = PhotonLan.ReadAppId();
-                if (string.IsNullOrEmpty(appId)) appId = AppId;
-                if (string.IsNullOrEmpty(appId)) appId = DefaultAppId;
+            Write("ConnectTo(" + target + ":" + targetPort + ")");
+            try
+            {
+                // 先清掉 ApplyTo 的幂等缓存再把目标地址重新打进去：
+                // 不清缓存的话，从 127.0.0.1:5055 换到 192.168.1.x:5055 会被判成"已应用"而跳过，
+                // 监视线程随后的重放又会把旧地址写回去。
+                try
+                {
+                    PhotonLan.ResetAppliedFlag();
+                    bool applied = PhotonLan.ApplyTo(ServerHost, ServerPort, EffectiveAppId(), true);
+                    Write("[photon.connect] ApplyTo " + ServerHost + ":" + ServerPort +
+                          " ok=" + applied + (applied ? "" : "  err=" + (PhotonLan.LastError ?? "未知")));
+                }
+                catch (Exception e)
+                {
+                    LogDiagThrottled("photon.connect", "ApplyTo 指向异常（继续尝试连接）: " + e.Message, 5000);
+                }
 
                 // 关键：游戏进主菜单时自己会 ConnectToRegion(cn)，把 Photon 卡在 Connecting；
                 // PUN 只允许从 Disconnected 发起 ConnectToMaster，所以先把状态清干净再连，
@@ -1441,11 +1586,13 @@ namespace TES2.LanMod.Core
                     LogDiagThrottled("photon.connect", "断开旧连接异常（继续尝试连接）: " + e.Message, 5000);
                 }
 
-                bool ok = PhotonLan.ConnectNow(ip, port, appId, "1.0");
+                bool ok = PhotonLan.ConnectNow(target, targetPort, EffectiveAppId(), "1.0");
                 Write("ConnectToMaster -> " + ok + "  " + (PhotonLan.LastError ?? ""));
 
                 // LanGUI.SetStatus 本身线程安全（纯 lock，不碰 Unity API）
-                LanGUI.SetStatus(ok ? ("已连接请求 " + ip + ":" + port) : ("失败 " + (PhotonLan.LastError ?? "未知错误")));
+                LanGUI.SetStatus(ok
+                    ? ("已连接请求 " + target + ":" + targetPort)
+                    : ("失败 " + (PhotonLan.LastError ?? "未知错误")));
             }
             catch (Exception e)
             {
@@ -1488,6 +1635,19 @@ namespace TES2.LanMod.Core
             {
                 lock (_logLock)
                 {
+                    // 体积守卫放在写入前：先轮转，让本次写入落进全新的小文件
+                    if (MaybeRotateLog(path))
+                    {
+                        try
+                        {
+                            File.AppendAllText(path,
+                                "[" + DateTime.Now.ToString("HH:mm:ss.fff") + "] [log] 已轮转到 " +
+                                path + LogRotationSuffix + "（超过 " + (LogMaxBytes / 1024 / 1024) +
+                                "MB，重新开始写）" + Environment.NewLine);
+                        }
+                        catch (Exception) { }
+                    }
+
                     File.AppendAllText(path, "[" + DateTime.Now.ToString("HH:mm:ss.fff") + "] " + line + Environment.NewLine);
                 }
             }
@@ -1501,6 +1661,60 @@ namespace TES2.LanMod.Core
                     try { Console.Error.WriteLine("[LanMod.Core] 日志写入失败 x" + n + ": " + e.Message); }
                     catch (Exception) { }
                 }
+            }
+        }
+
+        /// <summary>
+        /// 轻量体积守卫：每 <see cref="LogSizeCheckEveryWrites"/> 次写入才 FileInfo 一次，
+        /// 超过 <see cref="LogMaxBytes"/> 就把当前日志覆盖搬到 ".old" 并重新开始写。
+        /// 调用方必须已持有 _logLock（保证 stat/搬移/续写三者不打架）。
+        /// 返回 true 表示刚刚发生过轮转。
+        /// </summary>
+        static bool MaybeRotateLog(string path)
+        {
+            _logWriteCount++;
+            if (_logWriteCount < LogSizeCheckEveryWrites) return false;
+            _logWriteCount = 0;
+
+            try
+            {
+                FileInfo fi = new FileInfo(path);
+                if (!fi.Exists || fi.Length <= LogMaxBytes) return false;
+
+                string old = path + LogRotationSuffix;
+
+                // 1) 先清掉上一份历史（覆盖式，磁盘上最多两份日志）
+                try { if (File.Exists(old)) File.Delete(old); }
+                catch (Exception) { }
+
+                // 2) 搬移；搬不动（被占用/Mono 限制）时退化为复制 + 截断
+                bool moved = false;
+                try
+                {
+                    File.Move(path, old);
+                    moved = true;
+                }
+                catch (Exception)
+                {
+                    try
+                    {
+                        File.Copy(path, old, true);
+                        File.Delete(path);
+                        moved = true;
+                    }
+                    catch (Exception) { moved = false; }
+                }
+
+                if (!moved) return false;
+
+                try { Interlocked.Increment(ref _logRotations); }
+                catch (Exception) { }
+                return true;
+            }
+            catch (Exception)
+            {
+                // stat 失败（文件被独占等）时静默放过，下次再判
+                return false;
             }
         }
     }
